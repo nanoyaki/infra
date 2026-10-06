@@ -1,0 +1,5 @@
+{
+  configurations.nixos.sentinel = {
+
+  };
+}
