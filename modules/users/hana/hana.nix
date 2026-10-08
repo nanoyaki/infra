@@ -1,15 +1,7 @@
 { withSystem, config, ... }:
 
 {
-  configurations.nixos.himawari = {
-    imports = [ config.modules.nixos.hana ];
-  };
-
-  configurations.nixos.kanokoyuri = {
-    imports = [ config.modules.nixos.hana ];
-  };
-
-  configurations.nixos.shirayuri = {
+  configurations.nixos.sentinel = {
     imports = [ config.modules.nixos.hana ];
   };
 
