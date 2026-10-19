@@ -64,11 +64,10 @@
             && config.services.minecraft-servers.secrets != { }
           )
           {
-            sops.secrets."minecraft.env".sopsFile = ./secrets.yaml;
-            sops.secrets."minecraft.env".file =
+            sops.templates."minecraft.env".file =
               format.generate "minecraft.env.tpl" config.services.minecraft-servers.secrets;
 
-            services.minecraft-servers.environmentFile = config.sops.secrets."minecraft.env".path;
+            services.minecraft-servers.environmentFile = config.sops.templates."minecraft.env".path;
           }
       );
     };

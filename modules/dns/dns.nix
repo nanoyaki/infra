@@ -552,6 +552,7 @@ in
                       };
                     }
                   );
+                  default = [ ];
                 };
 
                 txt = mkOption {

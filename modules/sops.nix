@@ -4,9 +4,11 @@
   flake-file.inputs.sops-nix.url = "github:Mic92/sops-nix";
 
   configurations.nixos.sentinel = {
-    imports = [ config.modules.nixos.sops ];
+    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  };
 
-    sops.age.keyFile = "/home/hana/.config/sops/age/keys.txt";
+  modules.nixos.server = {
+    imports = [ config.modules.nixos.sops ];
   };
 
   modules.nixos.sops =

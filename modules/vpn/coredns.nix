@@ -1,4 +1,10 @@
+{ config, ... }:
+
 {
+  configurations.nixos.sentinel = {
+    imports = [ config.modules.nixos.coredns ];
+  };
+
   modules.nixos.coredns =
     { lib, config, ... }:
 
@@ -16,7 +22,7 @@
     {
       options.services.coredns.tailnetHosts = mkOption {
         type = types.attrsOf (
-          types.subdomain {
+          types.submodule {
             options.ipv4 = mkOption {
               type = types.strMatching "^100\.64\.[0-9]+.[0-9]+$";
             };
@@ -26,6 +32,7 @@
             };
           }
         );
+        default = { };
       };
 
       config.services.coredns = {

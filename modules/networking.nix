@@ -1,9 +1,7 @@
 { config, ... }:
 
 {
-  configurations.nixos.sentinel = {
-    imports = [ config.modules.nixos.networking ];
-
+  configurations.nixos.sentinel = _: {
     networking = {
       hostId = "3077d2d8";
       hostName = "sentinel";
@@ -49,6 +47,12 @@
 
   configurations.dns."theless.one" = {
     domains."theless.one".cname.de01.value = "nanoyaki.space.";
+  };
+
+  modules.nixos.server = {
+    imports = [ config.modules.nixos.networking ];
+
+    networking.networkmanager.enable = false;
   };
 
   modules.nixos.networking =

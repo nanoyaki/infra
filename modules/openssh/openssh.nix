@@ -2,6 +2,11 @@
 
 {
   configurations.nixos.sentinel = {
+    sops.secrets.ssh_host_ed25519_key.path = "/etc/ssh/ssh_host_ed25519_key";
+    sops.secrets.ssh_host_ed25519_key.sopsFile = ./secrets.yaml;
+  };
+
+  modules.nixos.server = {
     imports = [ config.modules.nixos.openssh ];
   };
 

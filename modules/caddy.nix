@@ -31,55 +31,18 @@
   };
 
   modules.nixos.acme =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) mkIf mkMerge optionalAttrs;
+      inherit (lib) mkIf;
     in
 
     {
-      config = mkIf config.services.caddy.enable (mkMerge [
-        (optionalAttrs (options ? domains."nanoyaki.space".enable) (
-          mkIf (config.domains."nanoyaki.space".enable && config.services.bluesky-pds.enable) {
-            services.caddy.virtualHosts."pds.nanoyaki.space".useACMEHost = "nanoyaki.space";
-          }
-        ))
-      ]);
-    };
-
-  modules.nixos.pds =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
-
-    let
-      inherit (lib) mkIf optionalAttrs;
-    in
-
-    {
-      config = optionalAttrs (options ? domains."nanoyaki.space".enable) (
-        mkIf (config.domains."nanoyaki.space".enable && config.services.caddy.enable) {
-          services.caddy.virtualHosts."pds.nanoyaki.space" = {
-            listenAddresses = [
-              "0.0.0.0"
-              "::"
-            ];
-
-            extraConfig = ''
-              import default_error_handler
-
-              reverse_proxy 127.0.0.1:${toString config.services.bluesky-pds.settings.PDS_PORT}
-            '';
-          };
-        }
-      );
+      config = mkIf config.services.caddy.enable {
+        security.acme.defaults = {
+          inherit (config.services.caddy) group;
+          reloadServices = [ "caddy.service" ];
+        };
+      };
     };
 }

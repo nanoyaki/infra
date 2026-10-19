@@ -1,4 +1,10 @@
+{ config, ... }:
+
 {
+  configurations.nixos.sentinel = {
+    imports = [ config.modules.nixos.headscale ];
+  };
+
   modules.nixos.headscale =
     {
       lib,
@@ -141,13 +147,10 @@
 
     {
       config = mkIf (config.services.headscale.enable && config.services.kanidm.server.enable) {
-        sops.secrets."headscale/oidc-secret" = {
-          sopsFile = ./secrets.yaml;
-          owner = config.services.headscale.user;
-        };
+        # First defined in kanidm.nix
+        sops.secrets."kanidm/headscale".owner = config.services.headscale.user;
 
-        services.headscale.settings.oidc.client_secret_path =
-          config.sops.secrets."headscale/oidc-secret".path;
+        services.headscale.settings.oidc.client_secret_path = config.sops.secrets."kanidm/headscale".path;
       };
     };
 
@@ -170,5 +173,56 @@
           "100.64.0.4"
         ];
       };
+    };
+
+  modules.nixos.caddy =
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
+
+    let
+      inherit (lib) optionalAttrs mkIf;
+    in
+
+    {
+      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
+        mkIf (config.domains.nanoyaki-space.enable && config.services.headscale.enable) {
+          services.caddy.virtualHosts."headscale.nanoyaki.space" = {
+            listenAddresses = [
+              "0.0.0.0"
+              "::"
+            ];
+
+            extraConfig = ''
+              import default_error_handler
+
+              reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
+            '';
+          };
+        }
+      );
+    };
+
+  modules.nixos.acme =
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
+
+    let
+      inherit (lib) mkIf optionalAttrs;
+    in
+
+    {
+      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
+        mkIf (config.domains.nanoyaki-space.enable && config.services.headscale.enable) {
+          services.caddy.virtualHosts."headscale.nanoyaki.space".useACMEHost = "nanoyaki.space";
+        }
+      );
     };
 }

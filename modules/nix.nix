@@ -43,7 +43,7 @@ in
       }
     ) config.configurations.nixos;
 
-    configurations.nixos.sentinel = {
+    modules.nixos.server = {
       imports = [ config.modules.nixos.nix ];
     };
 
