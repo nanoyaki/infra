@@ -1,10 +1,34 @@
 { config, ... }:
 
 {
-  configurations.nixos.sentinel = {
-    sops.secrets.ssh_host_ed25519_key.path = "/etc/ssh/ssh_host_ed25519_key";
-    sops.secrets.ssh_host_ed25519_key.sopsFile = ./secrets.yaml;
-  };
+  configurations.nixos.sentinel =
+    { config, ... }:
+
+    {
+      sops.secrets."ssh/sentinel/ed25519".sopsFile = ./secrets.yaml;
+
+      services.openssh.hostKeys = [
+        {
+          type = "ed25519";
+          path = config.sops.secrets."ssh/sentinel/ed25519".path;
+        }
+      ];
+    };
+
+  configurations.nixos.sumire =
+    { config, ... }:
+
+    {
+      sops.secrets."ssh/sumire/ed25519".sopsFile = ./secrets.yaml;
+
+      services.openssh.generateHostKeys = false;
+      services.openssh.hostKeys = [
+        {
+          type = "ed25519";
+          path = config.sops.secrets."ssh/sumire/ed25519".path;
+        }
+      ];
+    };
 
   modules.nixos.server = {
     imports = [ config.modules.nixos.openssh ];

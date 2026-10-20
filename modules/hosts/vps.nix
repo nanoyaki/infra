@@ -5,6 +5,10 @@
     imports = [ config.modules.nixos.vps ];
   };
 
+  configurations.nixos.sumire = {
+    imports = [ config.modules.nixos.vps ];
+  };
+
   modules.nixos.vps =
     {
       modulesPath,

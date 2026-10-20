@@ -7,6 +7,10 @@
     sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
   };
 
+  configurations.nixos.sumire = {
+    sops.age.sshKeyPaths = [ "/root/id_sumire" ];
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.sops ];
   };
@@ -22,6 +26,10 @@
     };
 
   configurations.home."hana@sentinel" = {
+    imports = [ config.modules.home.sops ];
+  };
+
+  configurations.home."hana@sumire" = {
     imports = [ config.modules.home.sops ];
   };
 

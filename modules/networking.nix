@@ -49,6 +49,49 @@
     domains."theless.one".cname.de01.value = "nanoyaki.space.";
   };
 
+  configurations.nixos.sumire = {
+    networking = {
+      hostId = "b4bd4c12";
+      hostName = "sumire";
+      domain = "serdexmethylpheni.date";
+      fqdn = "serdexmethylpheni.date";
+    };
+
+    networking.interfaces.ens18 = {
+      ipv6.addresses = [
+        {
+          address = "2a0f:6284:4300:101::110d";
+          prefixLength = 64;
+        }
+      ];
+
+      ipv4.addresses = [
+        {
+          address = "5.175.180.4";
+          prefixLength = 32;
+        }
+      ];
+    };
+
+    networking.defaultGateway = {
+      address = "5.175.180.1";
+      interface = "ens18";
+    };
+
+    networking.defaultGateway6 = {
+      address = "fe80::1";
+      interface = "ens18";
+    };
+  };
+
+  configurations.dns."serdexmethylpheni.date" = {
+    domains."serdexmethylpheni.date" = {
+      a."@".address = "5.175.180.4";
+      aaaa."@".address = "2a0f:6284:4300:101::110d";
+      cname.de01.value = "@";
+    };
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.networking ];
 

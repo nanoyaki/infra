@@ -129,6 +129,10 @@ in
       imports = [ config.modules.home.nix ];
     };
 
+    configurations.home."hana@sumire" = {
+      imports = [ config.modules.home.nix ];
+    };
+
     modules.home.nix = {
       programs.git.enable = true;
       programs.git.lfs.enable = true;

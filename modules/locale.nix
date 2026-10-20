@@ -5,6 +5,10 @@
     time.timeZone = "Europe/Berlin";
   };
 
+  configurations.nixos.sumire = {
+    time.timeZone = "Europe/Berlin";
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.english ];
   };

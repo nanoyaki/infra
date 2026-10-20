@@ -68,6 +68,10 @@
     imports = [ config.modules.home.shell ];
   };
 
+  configurations.home."hana@sumire" = {
+    imports = [ config.modules.home.shell ];
+  };
+
   modules.home.shell =
     { config, ... }:
 

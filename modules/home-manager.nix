@@ -127,6 +127,10 @@ in
           sentinel = {
             imports = [ config.modules.nixos.home-manager ];
           };
+
+          sumire = {
+            imports = [ config.modules.nixos.home-manager ];
+          };
         }
       ]
     );
@@ -143,6 +147,10 @@ in
     };
 
     configurations.home."hana@sentinel" = {
+      imports = [ config.modules.home.home-manager ];
+    };
+
+    configurations.home."hana@sumire" = {
       imports = [ config.modules.home.home-manager ];
     };
 

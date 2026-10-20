@@ -5,6 +5,10 @@
     imports = [ config.modules.nixos.hana ];
   };
 
+  configurations.nixos.sumire = {
+    imports = [ config.modules.nixos.hana ];
+  };
+
   modules.nixos.hana =
     {
       lib,
@@ -65,6 +69,12 @@
     imports = [ config.modules.home.hana ];
 
     home.stateVersion = "26.05";
+  };
+
+  configurations.home."hana@sumire" = {
+    imports = [ config.modules.home.hana ];
+
+    home.stateVersion = "26.11";
   };
 
   modules.home.hana =

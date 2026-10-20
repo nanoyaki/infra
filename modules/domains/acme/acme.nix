@@ -5,20 +5,20 @@
     imports = [ config.modules.nixos.acme ];
   };
 
-  modules.nixos.acme =
-    { config, ... }:
+  configurations.nixos.sumire = {
+    imports = [ config.modules.nixos.acme ];
+  };
 
-    {
-      security.acme.acceptTerms = true;
-      security.acme.defaults = {
-        inherit (config.services.caddy) group;
-        email = "contact@nanoyaki.space";
+  modules.nixos.acme = {
+    security.acme.acceptTerms = true;
+    security.acme.defaults = {
+      email = "contact@nanoyaki.space";
 
-        dnsProvider = "porkbun";
-        dnsResolver = "173.245.58.37:53";
-        dnsPropagationCheck = true;
-      };
+      dnsProvider = "porkbun";
+      dnsResolver = "173.245.58.37:53";
+      dnsPropagationCheck = true;
     };
+  };
 
   modules.nixos.caddy =
     {
@@ -33,7 +33,10 @@
 
     {
       config = mkIf config.security.acme.acceptTerms {
-        security.acme.defaults.reloadServices = [ "caddy.service" ];
+        security.acme.defaults = {
+          inherit (config.services.caddy) group;
+          reloadServices = [ "caddy.service" ];
+        };
       };
     };
 
@@ -60,6 +63,19 @@
     {
       config = mkIf (config.domains.theless-one.enable && config.security.acme.acceptTerms) {
         security.acme.certs."theless.one".extraDomainNames = [ "*.theless.one" ];
+      };
+    };
+
+  modules.nixos.serdexmethylpheni-date =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf (config.domains.serdexmethylpheni-date.enable && config.security.acme.acceptTerms) {
+        security.acme.certs."serdexmethylpheni.date".extraDomainNames = [ "*.serdexmethylpheni.date" ];
       };
     };
 
@@ -92,6 +108,22 @@
 
             security.acme.certs."nanoyaki.space".environmentFile =
               config.sops.templates."nanoyaki.space-acme.env".path;
+          }
+        ))
+        (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
+          mkIf (config.domains.serdexmethylpheni-date.enable) {
+            sops.secrets."porkbun/serdexmethylphenidate/api-key".sopsFile = ./secrets.yaml;
+            sops.secrets."porkbun/serdexmethylphenidate/secret-api-key".sopsFile = ./secrets.yaml;
+
+            sops.templates."serdexmethylpheni.date-acme.env".file =
+              (pkgs.formats.keyValue { }).generate "serdexmethylpheni.date-acme.env.tpl"
+                {
+                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/api-key";
+                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/secret-api-key";
+                };
+
+            security.acme.certs."serdexmethylpheni.date".environmentFile =
+              config.sops.templates."serdexmethylpheni.date-acme.env".path;
           }
         ))
         (optionalAttrs (options ? domains.theless-one.enable) (

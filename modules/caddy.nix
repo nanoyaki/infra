@@ -5,6 +5,10 @@
     imports = [ config.modules.nixos.caddy ];
   };
 
+  configurations.nixos.sumire = {
+    imports = [ config.modules.nixos.caddy ];
+  };
+
   modules.nixos.caddy = {
     networking.firewall.allowedTCPPorts = [
       80
