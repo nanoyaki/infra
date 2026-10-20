@@ -39,7 +39,6 @@
             incomingServer = {
               "@type" = "imap";
 
-              hostname = "mail.%EMAILDOMAIN%";
               port = 993;
               socketType = "SSL";
               username = "%EMAILADDRESS%";
@@ -49,7 +48,6 @@
             outgoingServer = {
               "@type" = "smtp";
 
-              hostname = "mail.%EMAILDOMAIN%";
               port = 465;
               socketType = "SSL";
               username = "%EMAILADDRESS%";
@@ -88,18 +86,18 @@
     let
       inherit (lib)
         optionalAttrs
-        mkMerge
         mkIf
         mkOrder
         ;
     in
 
     {
-      config = optionalAttrs (options ? services.thunderbird-autoconfig.enable) (
-        mkIf config.services.thunderbird-autoconfig.enable (mkMerge [
-          {
-            services.caddy.extraConfig = ''
-              (thunderbird_autoconfig) {
+      config =
+        optionalAttrs
+          ((options ? services.thunderbird-autoconfig.enable) && (options ? domains.nanoyaki-space.enable))
+          (
+            mkIf (config.domains.nanoyaki-space.enable && config.services.thunderbird-autoconfig.enable) {
+              services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
                 @thunderbird {
                   method GET
                   path /mail/config-v1.1.xml
@@ -111,32 +109,9 @@
                     .outPath
                   }
                 }
-              }
-            '';
-          }
-          (optionalAttrs (options ? domains.theless-one.enable) (
-            mkIf config.domains.theless-one.enable {
-              services.caddy.virtualHosts."mail.theless.one".extraConfig = mkOrder 500 ''
-                import thunderbird_autoconfig
               '';
             }
-          ))
-          (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-            mkIf config.domains.nanoyaki-space.enable {
-              services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
-                import thunderbird_autoconfig
-              '';
-            }
-          ))
-          (optionalAttrs (options ? domains.aslija-com.enable) (
-            mkIf config.domains.aslija-com.enable {
-              services.caddy.virtualHosts."mail.aslija.com".extraConfig = mkOrder 500 ''
-                import thunderbird_autoconfig
-              '';
-            }
-          ))
-        ])
-      );
+          );
     };
 
   modules.nixos.nanoyaki-space =
@@ -161,6 +136,9 @@
 
             displayName = "Nanoyaki.Space Mail";
             displayShortName = "Nanoyaki.Space";
+
+            incomingServer.hostname = "mail.nanoyaki.space";
+            outgoingServer.hostname = "mail.nanoyaki.space";
           };
         }
       );

@@ -44,56 +44,33 @@
     }:
 
     let
-      inherit (lib) optionalAttrs mkIf mkMerge;
+      inherit (lib) optionalAttrs mkIf;
     in
 
     {
-      config = mkIf config.services.roundcube.enable (mkMerge [
-        {
+      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
+        mkIf (config.domains.nanoyaki-space.enable && config.services.roundcube.enable) {
           services.phpfpm.pools.roundcube.settings."listen.owner" = "caddy";
           services.phpfpm.pools.roundcube.settings."listen.group" = "caddy";
 
-          services.caddy.extraConfig = ''
-            (roundcube) {
-              handle {
-                root * ${config.services.roundcube.package}/public_html
+          services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = ''
+            handle {
+              root * ${config.services.roundcube.package}/public_html
 
-                encode zstd gzip
-                file_server
+              encode zstd gzip
+              file_server
 
-                php_fastcgi unix/${config.services.phpfpm.pools.roundcube.socket} {
-                  root ${config.services.roundcube.package}/public_html
-                  resolve_root_symlink
-                  capture_stderr
-                }
+              php_fastcgi unix/${config.services.phpfpm.pools.roundcube.socket} {
+                root ${config.services.roundcube.package}/public_html
+                resolve_root_symlink
+                capture_stderr
               }
-
-              import default_error_handler
             }
+
+            import default_error_handler
           '';
         }
-        (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-          mkIf config.domains.nanoyaki-space.enable {
-            services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = ''
-              import roundcube
-            '';
-          }
-        ))
-        (optionalAttrs (options ? domains.aslija-com.enable) (
-          mkIf config.domains.aslija-com.enable {
-            services.caddy.virtualHosts."mail.aslija.com".extraConfig = ''
-              import roundcube
-            '';
-          }
-        ))
-        (optionalAttrs (options ? domains.theless-one.enable) (
-          mkIf config.domains.theless-one.enable {
-            services.caddy.virtualHosts."mail.theless.one".extraConfig = ''
-              import roundcube
-            '';
-          }
-        ))
-      ]);
+      );
     };
 
   modules.nixos.nanoyaki-space =

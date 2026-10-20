@@ -136,7 +136,7 @@
         services.kanidm.provision.systems.oauth2.headscale = {
           displayName = "Headscale VPN Authority";
           originUrl = "https://headscale.nanoyaki.space/oidc/callback";
-          imageFile = ../vpn/headscale.svg;
+          imageFile = ../../vpn/headscale.svg;
           originLanding = "https://headscale.nanoyaki.space";
 
           scopeMaps.headscale_users = [

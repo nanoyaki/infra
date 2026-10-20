@@ -217,34 +217,21 @@
     let
       inherit (lib)
         optionalAttrs
-        mkMerge
         mkIf
         ;
     in
 
     {
-      config =
+      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
         mkIf
           (
             config.security.acme.acceptTerms
             && (config.services.thunderbird-autoconfig.enable || config.services.roundcube.enable)
+            && config.domains.nanoyaki-space.enable
           )
-          (mkMerge [
-            (optionalAttrs (options ? domains.theless-one.enable) (
-              mkIf config.domains.theless-one.enable {
-                services.caddy.virtualHosts."mail.theless.one".useACMEHost = "theless.one";
-              }
-            ))
-            (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-              mkIf config.domains.nanoyaki-space.enable {
-                services.caddy.virtualHosts."mail.nanoyaki.space".useACMEHost = "nanoyaki.space";
-              }
-            ))
-            (optionalAttrs (options ? domains.aslija-com.enable) (
-              mkIf config.domains.aslija-com.enable {
-                services.caddy.virtualHosts."mail.aslija.com".useACMEHost = "aslija.com";
-              }
-            ))
-          ]);
+          {
+            services.caddy.virtualHosts."mail.nanoyaki.space".useACMEHost = "nanoyaki.space";
+          }
+      );
     };
 }
