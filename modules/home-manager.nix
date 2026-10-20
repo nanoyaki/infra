@@ -131,6 +131,10 @@ in
           sumire = {
             imports = [ config.modules.nixos.home-manager ];
           };
+
+          tubaki = {
+            imports = [ config.modules.nixos.home-manager ];
+          };
         }
       ]
     );
@@ -151,6 +155,10 @@ in
     };
 
     configurations.home."hana@sumire" = {
+      imports = [ config.modules.home.home-manager ];
+    };
+
+    configurations.home."hana@tubaki" = {
       imports = [ config.modules.home.home-manager ];
     };
 

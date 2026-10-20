@@ -9,6 +9,10 @@
     imports = [ config.modules.nixos.hana ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.hana ];
+  };
+
   modules.nixos.hana =
     {
       lib,
@@ -72,6 +76,12 @@
   };
 
   configurations.home."hana@sumire" = {
+    imports = [ config.modules.home.hana ];
+
+    home.stateVersion = "26.11";
+  };
+
+  configurations.home."hana@tubaki" = {
     imports = [ config.modules.home.hana ];
 
     home.stateVersion = "26.11";

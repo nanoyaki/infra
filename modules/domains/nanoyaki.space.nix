@@ -33,6 +33,12 @@
 
   configurations.nixos.sentinel = {
     imports = [ config.modules.nixos.nanoyaki-space ];
+
+    services.nanoyaki-space.enable = true;
+  };
+
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.nanoyaki-space ];
   };
 
   modules.nixos.nanoyaki-space =
@@ -52,7 +58,9 @@
         default = true;
       };
 
-      config = mkIf config.domains.nanoyaki-space.enable {
+      options.services.nanoyaki-space.enable = mkEnableOption "the nanoyaki.space web-server";
+
+      config = mkIf config.services.nanoyaki-space.enable {
         nixpkgs.overlays = [ self.overlays.nanoyaki-space ];
 
         systemd.services.nanoyaki-space = {
@@ -120,7 +128,7 @@
 
     {
       config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
-        mkIf config.domains.nanoyaki-space.enable {
+        mkIf (config.domains.nanoyaki-space.enable && config.services.nanoyaki-space.enable) {
           sops.secrets."nanoyaki-space/steam-api-key".sopsFile = ./secrets.yaml;
           sops.templates."nanoyaki-space.env".file =
             (pkgs.formats.keyValue { }).generate "nanoyaki-space.env.tpl"
@@ -149,9 +157,15 @@
     {
       config = mkIf config.services.caddy.enable (mkMerge [
         (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-          mkIf (config.domains.nanoyaki-space.enable && config.services.bluesky-pds.enable) {
-            services.caddy.virtualHosts."nanoyaki.space".useACMEHost = "nanoyaki.space";
-          }
+          mkIf
+            (
+              config.domains.nanoyaki-space.enable
+              && config.services.nanoyaki-space.enable
+              && config.services.bluesky-pds.enable
+            )
+            {
+              services.caddy.virtualHosts."nanoyaki.space".useACMEHost = "nanoyaki.space";
+            }
         ))
       ]);
     };
@@ -170,7 +184,7 @@
 
     {
       config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
-        mkIf (config.domains.nanoyaki-space.enable) {
+        mkIf (config.domains.nanoyaki-space.enable && config.services.nanoyaki-space.enable) {
           services.caddy.virtualHosts."nanoyaki.space" = {
             listenAddresses = [
               "0.0.0.0"

@@ -20,6 +20,10 @@
     imports = [ config.modules.nixos.serdexmethylpheni-date ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.serdexmethylpheni-date ];
+  };
+
   modules.nixos.serdexmethylpheni-date =
     { lib, ... }:
 

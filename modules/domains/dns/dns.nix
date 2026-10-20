@@ -1,6 +1,4 @@
 {
-  inputs,
-  self,
   lib,
   moduleLocation,
   config,
@@ -35,138 +33,145 @@ in
   };
 
   config = {
-    flake.lib.dnscontrol =
-      let
-        inherit (self.lib.dnscontrol)
-          coerceTtl
-          coerceRecordList
-          mkMailRecord
-          mkA
-          mkAAAA
-          mkSPF
-          mkSRV
-          mkCNAME
-          mkALIAS
-          mkURL
-          mkURL301
-          mkDKIM
-          mkDMARC
-          mkTXT
-          mkMX
-          ;
-        inherit (builtins)
-          attrValues
-          toJSON
-          isInt
-          attrNames
-          ;
-        inherit (inputs.nixpkgs.lib)
-          foldl'
-          toUpper
-          optionalString
-          concatStringsSep
-          filterAttrs
-          mapAttrs
-          replaceString
-          mapAttrs'
-          ;
-      in
+    lib.overlays = [
+      (
+        final: prev:
 
-      {
-        mkDomainValues =
-          domains: attr: fn:
-          attrValues (
-            foldl' (
-              acc: entry:
+        let
+          inherit (final.dnscontrol)
+            coerceTtl
+            coerceRecordList
+            mkMailRecord
+            mkA
+            mkAAAA
+            mkSPF
+            mkSRV
+            mkCNAME
+            mkALIAS
+            mkURL
+            mkURL301
+            mkDKIM
+            mkDMARC
+            mkTXT
+            mkMX
+            ;
+          inherit (builtins)
+            attrValues
+            toJSON
+            isInt
+            attrNames
+            ;
+          inherit (final)
+            foldl'
+            toUpper
+            optionalString
+            concatStringsSep
+            filterAttrs
+            mapAttrs
+            replaceString
+            mapAttrs'
+            ;
+        in
+
+        {
+          dnscontrol = {
+            mkDomainValues =
+              domains: attr: fn:
+              attrValues (
+                foldl' (
+                  acc: entry:
+
+                  let
+                    value = entry.${attr};
+                  in
+
+                  if acc ? ${value} then acc else acc // { ${value} = fn value; }
+                ) { } (attrValues domains)
+              );
+
+            mkProvider =
+              provider:
+
+              "var DSP_${
+                toUpper (replaceString "-" "_" provider)
+              } = NewDnsProvider(\"${replaceString "-" "_" provider}\");";
+            mkRegistrar =
+              registrar:
+
+              "var REG_${toUpper (replaceString "-" "_" registrar)} = NewRegistrar(\"${
+                replaceString "-" "_" registrar
+              }\");";
+
+            coerceRecordList =
+              fn: records: map (record: fn ({ subdomain = record; } // records.${record})) (attrNames records);
+            coerceTtl =
+              value:
+              optionalString (value != null) ", TTL(${if isInt value then toString value else "${value}"})";
+            mkA = a: ''A("${a.subdomain}", IP("${a.address}")${coerceTtl a.ttl})'';
+            mkAAAA = aaaa: ''AAAA("${aaaa.subdomain}", "${aaaa.address}"${coerceTtl aaaa.ttl})'';
+            mkMX = mx: ''MX("${mx.subdomain}", ${toString mx.priority}, "${mx.value}"${coerceTtl mx.ttl})'';
+            mkCNAME = cname: ''CNAME("${cname.subdomain}", "${cname.value}"${coerceTtl cname.ttl})'';
+            mkURL = url: ''URL("${url.subdomain}", "${url.target}"${coerceTtl url.ttl})'';
+            mkURL301 = url301: ''URL301("${url301.subdomain}", "${url301.target}"${coerceTtl url301.ttl})'';
+            mkALIAS = alias: ''ALIAS("${alias.subdomain}", "${alias.value}"${coerceTtl alias.ttl})'';
+            mkSRV =
+              srv:
+              ''SRV("_${srv.service}._${srv.protocol}${
+                optionalString (srv.subdomain != null) ".${srv.subdomain}"
+              }", ${toString srv.priority}, ${toString srv.weight}, ${toString srv.port}, "${toString srv.target}")'';
+            mkTXT = txt: ''TXT("${txt.subdomain}", "${txt.value}"${coerceTtl txt.ttl})'';
+            mkMailRecord =
+              record: fn:
+              let
+                options = filterAttrs (_: value: value != null && value != [ ]) (
+                  removeAttrs record [ "recordTtl" ]
+                );
+              in
+              fn "${toJSON options}${coerceTtl record.recordTtl}";
+            mkDKIM = dkim: mkMailRecord dkim (options: "DKIM_BUILDER(${options})");
+            mkSPF = spf: mkMailRecord spf (options: "SPF_BUILDER(${options})");
+            mkDMARC = dmarc: mkMailRecord dmarc (options: "DMARC_BUILDER(${options})");
+
+            mkEntry =
+              name: entry:
 
               let
-                value = entry.${attr};
+                args = concatStringsSep ",\n  " (
+                  [ ''DefaultTTL("${entry.defaultTtl}")'' ]
+                  ++ (coerceRecordList mkA entry.a)
+                  ++ (coerceRecordList mkAAAA entry.aaaa)
+                  ++ (map mkMX entry.mx)
+                  ++ (coerceRecordList mkCNAME entry.cname)
+                  ++ (coerceRecordList mkALIAS entry.alias)
+                  ++ (coerceRecordList mkURL entry.url)
+                  ++ (coerceRecordList mkURL301 entry.url301)
+                  ++ (map mkSRV entry.srv)
+                  ++ (map mkDKIM entry.dkim)
+                  ++ (map mkDMARC entry.dmarc)
+                  ++ (map mkSPF entry.spf)
+                  ++ (map mkTXT entry.txt)
+                );
               in
 
-              if acc ? ${value} then acc else acc // { ${value} = fn value; }
-            ) { } (attrValues domains)
-          );
+              ''''\nD("${name}", REG_${toUpper entry.registrar}, DnsProvider(DSP_${toUpper entry.provider}),''\n  ${args}''\n);'';
 
-        mkProvider =
-          provider:
+            mkCredsJson =
+              credentials:
 
-          "var DSP_${
-            toUpper (replaceString "-" "_" provider)
-          } = NewDnsProvider(\"${replaceString "-" "_" provider}\");";
-        mkRegistrar =
-          registrar:
-
-          "var REG_${toUpper (replaceString "-" "_" registrar)} = NewRegistrar(\"${
-            replaceString "-" "_" registrar
-          }\");";
-
-        coerceRecordList =
-          fn: records: map (record: fn ({ subdomain = record; } // records.${record})) (attrNames records);
-        coerceTtl =
-          value:
-          optionalString (value != null) ", TTL(${if isInt value then toString value else "${value}"})";
-        mkA = a: ''A("${a.subdomain}", IP("${a.address}")${coerceTtl a.ttl})'';
-        mkAAAA = aaaa: ''AAAA("${aaaa.subdomain}", "${aaaa.address}"${coerceTtl aaaa.ttl})'';
-        mkMX = mx: ''MX("${mx.subdomain}", ${toString mx.priority}, "${mx.value}"${coerceTtl mx.ttl})'';
-        mkCNAME = cname: ''CNAME("${cname.subdomain}", "${cname.value}"${coerceTtl cname.ttl})'';
-        mkURL = url: ''URL("${url.subdomain}", "${url.target}"${coerceTtl url.ttl})'';
-        mkURL301 = url301: ''URL301("${url301.subdomain}", "${url301.target}"${coerceTtl url301.ttl})'';
-        mkALIAS = alias: ''ALIAS("${alias.subdomain}", "${alias.value}"${coerceTtl alias.ttl})'';
-        mkSRV =
-          srv:
-          ''SRV("_${srv.service}._${srv.protocol}${
-            optionalString (srv.subdomain != null) ".${srv.subdomain}"
-          }", ${toString srv.priority}, ${toString srv.weight}, ${toString srv.port}, "${toString srv.target}")'';
-        mkTXT = txt: ''TXT("${txt.subdomain}", "${txt.value}"${coerceTtl txt.ttl})'';
-        mkMailRecord =
-          record: fn:
-          let
-            options = filterAttrs (_: value: value != null && value != [ ]) (
-              removeAttrs record [ "recordTtl" ]
-            );
-          in
-          fn "${toJSON options}${coerceTtl record.recordTtl}";
-        mkDKIM = dkim: mkMailRecord dkim (options: "DKIM_BUILDER(${options})");
-        mkSPF = spf: mkMailRecord spf (options: "SPF_BUILDER(${options})");
-        mkDMARC = dmarc: mkMailRecord dmarc (options: "DMARC_BUILDER(${options})");
-
-        mkEntry =
-          name: entry:
-
-          let
-            args = concatStringsSep ",\n  " (
-              [ ''DefaultTTL("${entry.defaultTtl}")'' ]
-              ++ (coerceRecordList mkA entry.a)
-              ++ (coerceRecordList mkAAAA entry.aaaa)
-              ++ (map mkMX entry.mx)
-              ++ (coerceRecordList mkCNAME entry.cname)
-              ++ (coerceRecordList mkALIAS entry.alias)
-              ++ (coerceRecordList mkURL entry.url)
-              ++ (coerceRecordList mkURL301 entry.url301)
-              ++ (map mkSRV entry.srv)
-              ++ (map mkDKIM entry.dkim)
-              ++ (map mkDMARC entry.dmarc)
-              ++ (map mkSPF entry.spf)
-              ++ (map mkTXT entry.txt)
-            );
-          in
-
-          ''''\nD("${name}", REG_${toUpper entry.registrar}, DnsProvider(DSP_${toUpper entry.provider}),''\n  ${args}''\n);'';
-
-        mkCredsJson =
-          credentials:
-
-          toJSON (
-            mapAttrs' (name: endpoint: {
-              name = replaceString "-" "_" name;
-              # Make sure to prefix the value and uppercase the type
-              value = {
-                TYPE = toUpper endpoint.type;
-              }
-              // (mapAttrs (_: value: "$" + value) (removeAttrs endpoint [ "type" ]));
-            }) credentials
-          );
-      };
+              toJSON (
+                mapAttrs' (name: endpoint: {
+                  name = replaceString "-" "_" name;
+                  # Make sure to prefix the value and uppercase the type
+                  value = {
+                    TYPE = toUpper endpoint.type;
+                  }
+                  // (mapAttrs (_: value: "$" + value) (removeAttrs endpoint [ "type" ]));
+                }) credentials
+              );
+          };
+        }
+      )
+    ];
 
     modules.dns.base =
       {

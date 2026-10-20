@@ -16,6 +16,10 @@
           value = "placeholder-cause-alias-record-causes-bugs";
         }
       ];
+
+      cname.de01.value = "l2vn6xe7fds8kwk9.myfritz.net.";
+      a.vpn.address = "100.64.0.11";
+      cname.zuhause.value = "vpn";
     };
 
     credentials.porkbun = {
@@ -24,4 +28,21 @@
       secret_key = "PORKBUN_SECRET_API_KEY";
     };
   };
+
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.hanakretzer-de ];
+  };
+
+  modules.nixos.hanakretzer-de =
+    { lib, ... }:
+
+    let
+      inherit (lib) mkEnableOption;
+    in
+
+    {
+      options.domains.hanakretzer-de.enable = mkEnableOption "the hanakretzer.de domain" // {
+        default = true;
+      };
+    };
 }

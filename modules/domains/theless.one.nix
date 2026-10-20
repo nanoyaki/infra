@@ -20,6 +20,10 @@
     imports = [ config.modules.nixos.theless-one ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.theless-one ];
+  };
+
   modules.nixos.theless-one =
     { lib, ... }:
 

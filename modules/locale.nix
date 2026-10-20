@@ -9,6 +9,10 @@
     time.timeZone = "Europe/Berlin";
   };
 
+  configurations.nixos.tubaki = {
+    time.timeZone = "Europe/Berlin";
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.english ];
   };

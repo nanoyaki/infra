@@ -9,6 +9,13 @@
     imports = [ config.modules.nixos.server ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.server ];
+  };
+
   # Basically imports a bunch of stuff
-  modules.nixos.server = { };
+  modules.nixos.server = {
+    hardware.graphics.enable = false;
+    hardware.graphics.enable32Bit = false;
+  };
 }

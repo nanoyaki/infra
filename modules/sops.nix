@@ -4,11 +4,15 @@
   flake-file.inputs.sops-nix.url = "github:Mic92/sops-nix";
 
   configurations.nixos.sentinel = {
-    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    sops.age.sshKeyPaths = [ "/root/id_sentinel" ];
   };
 
   configurations.nixos.sumire = {
     sops.age.sshKeyPaths = [ "/root/id_sumire" ];
+  };
+
+  configurations.nixos.tubaki = {
+    sops.age.sshKeyPaths = [ "/root/id_tubaki" ];
   };
 
   modules.nixos.server = {
@@ -30,6 +34,10 @@
   };
 
   configurations.home."hana@sumire" = {
+    imports = [ config.modules.home.sops ];
+  };
+
+  configurations.home."hana@tubaki" = {
     imports = [ config.modules.home.sops ];
   };
 

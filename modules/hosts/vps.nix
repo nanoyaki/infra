@@ -9,6 +9,10 @@
     imports = [ config.modules.nixos.vps ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.vps ];
+  };
+
   modules.nixos.vps =
     {
       modulesPath,

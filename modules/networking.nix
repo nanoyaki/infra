@@ -42,6 +42,12 @@
       a."*".address = "85.215.152.236";
       aaaa."@".address = "2a01:239:454:9300::1";
       aaaa."*".address = "2a01:239:454:9300::1";
+      cname.de01.value = "@";
+
+      # tubaki
+      cname.de02.value = "mail";
+      a.mail.address = "31.70.93.127";
+      aaaa.mail.address = "2a01:239:43e:2c00::1";
     };
   };
 
@@ -89,6 +95,41 @@
       a."@".address = "5.175.180.4";
       aaaa."@".address = "2a0f:6284:4300:101::110d";
       cname.de01.value = "@";
+    };
+  };
+
+  configurations.nixos.tubaki = {
+    networking = {
+      hostId = "3b14ec24";
+      hostName = "tubaki";
+      domain = "nanoyaki.space";
+      fqdn = "mail.nanoyaki.space";
+    };
+
+    networking.interfaces.ens6 = {
+      ipv6.addresses = [
+        {
+          address = "2a01:239:43e:2c00::1";
+          prefixLength = 64;
+        }
+      ];
+
+      ipv4.addresses = [
+        {
+          address = "31.70.93.127";
+          prefixLength = 32;
+        }
+      ];
+    };
+
+    networking.defaultGateway = {
+      address = "31.70.93.1";
+      interface = "ens6";
+    };
+
+    networking.defaultGateway6 = {
+      address = "fe80::1";
+      interface = "ens6";
     };
   };
 
