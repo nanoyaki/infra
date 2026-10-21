@@ -13,6 +13,10 @@
     imports = [ config.modules.nixos.server ];
   };
 
+  configurations.nixos.thelessnas = {
+    imports = [ config.modules.nixos.server ];
+  };
+
   # Basically imports a bunch of stuff
   modules.nixos.server = {
     hardware.graphics.enable = false;

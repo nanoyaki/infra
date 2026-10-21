@@ -1,50 +1,6 @@
 { config, ... }:
 
 {
-  configurations.nixos.sentinel =
-    { config, ... }:
-
-    {
-      sops.secrets."ssh/sentinel/ed25519".sopsFile = ./secrets.yaml;
-
-      services.openssh.hostKeys = [
-        {
-          type = "ed25519";
-          path = config.sops.secrets."ssh/sentinel/ed25519".path;
-        }
-      ];
-    };
-
-  configurations.nixos.sumire =
-    { config, ... }:
-
-    {
-      sops.secrets."ssh/sumire/ed25519".sopsFile = ./secrets.yaml;
-
-      services.openssh.generateHostKeys = false;
-      services.openssh.hostKeys = [
-        {
-          type = "ed25519";
-          path = config.sops.secrets."ssh/sumire/ed25519".path;
-        }
-      ];
-    };
-
-  configurations.nixos.tubaki =
-    { config, ... }:
-
-    {
-      sops.secrets."ssh/tubaki/ed25519".sopsFile = ./secrets.yaml;
-
-      services.openssh.generateHostKeys = false;
-      services.openssh.hostKeys = [
-        {
-          type = "ed25519";
-          path = config.sops.secrets."ssh/tubaki/ed25519".path;
-        }
-      ];
-    };
-
   modules.nixos.server = {
     imports = [ config.modules.nixos.openssh ];
   };
@@ -84,6 +40,27 @@
         extraConfig = ''
           AddKeysToAgent yes
         '';
+      };
+    };
+
+  modules.nixos.sops =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.openssh.enable {
+        sops.secrets."ssh/${config.networking.hostName}/ed25519".sopsFile = ./secrets.yaml;
+
+        services.openssh.generateHostKeys = false;
+        services.openssh.hostKeys = [
+          {
+            type = "ed25519";
+            path = config.sops.secrets."ssh/${config.networking.hostName}/ed25519".path;
+          }
+        ];
       };
     };
 }

@@ -13,6 +13,10 @@
     imports = [ config.modules.nixos.users ];
   };
 
+  configurations.nixos.thelessnas = {
+    imports = [ config.modules.nixos.users ];
+  };
+
   modules.nixos.users = {
     users.mutableUsers = false;
   };

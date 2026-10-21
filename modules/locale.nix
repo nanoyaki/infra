@@ -13,6 +13,10 @@
     time.timeZone = "Europe/Berlin";
   };
 
+  configurations.nixos.thelessnas = {
+    time.timeZone = "Europe/Vienna";
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.english ];
   };

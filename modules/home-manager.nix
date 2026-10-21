@@ -135,6 +135,10 @@ in
           tubaki = {
             imports = [ config.modules.nixos.home-manager ];
           };
+
+          thelessnas = {
+            imports = [ config.modules.nixos.home-manager ];
+          };
         }
       ]
     );

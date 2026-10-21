@@ -1,22 +1,12 @@
 { config, ... }:
 
-let
-  flakeCfg = config;
-in
-
 {
-  configurations.nixos.sentinel =
-    { config, ... }:
-
-    {
-      imports = [
-        flakeCfg.modules.nixos.tailscale
-        flakeCfg.modules.nixos.exit-node
-      ];
-
-      sops.secrets."tailscale/sentinel".sopsFile = ./secrets.yaml;
-      services.tailscale.authKeyFile = config.sops.secrets."tailscale/sentinel".path;
-    };
+  configurations.nixos.sentinel = {
+    imports = [
+      config.modules.nixos.tailscale
+      config.modules.nixos.exit-node
+    ];
+  };
 
   modules.nixos.tailscale = {
     services.tailscale = {
@@ -30,6 +20,20 @@ in
       ];
     };
   };
+
+  modules.nixos.sops =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.tailscale.enable {
+        sops.secrets."tailscale/${config.networking.hostName}".sopsFile = ./secrets.yaml;
+        services.tailscale.authKeyFile = config.sops.secrets."tailscale/${config.networking.hostName}".path;
+      };
+    };
 
   modules.nixos.exit-node =
     {

@@ -15,6 +15,10 @@
     sops.age.sshKeyPaths = [ "/root/id_tubaki" ];
   };
 
+  configurations.nixos.thelessnas = {
+    sops.age.sshKeyPaths = [ "/root/id_thelessnas" ];
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.sops ];
   };
