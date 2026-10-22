@@ -25,6 +25,10 @@
     import-tree = {
       url = "github:denful/import-tree";
     };
+    mediamanager-nix = {
+      url = "github:strangeglyph/mediamanager-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nanoyaki-space = {
       url = "git+https://git.theless.one/nanoyaki/nanoyaki.space.git?ref=refs/tags/v1.0.0";
       inputs = {
@@ -44,6 +48,10 @@
         systems.follows = "systems";
       };
     };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs = {
       url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     };
@@ -58,6 +66,13 @@
     systems = {
       url = "github:nix-systems/default-linux";
       flake = false;
+    };
+    valheim-server = {
+      url = "github:hamburger1984/valheim-server-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    vpn-confinement = {
+      url = "github:Maroka-chan/VPN-Confinement";
     };
   };
 }

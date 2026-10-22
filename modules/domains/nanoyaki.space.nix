@@ -117,92 +117,86 @@
     {
       lib,
       pkgs,
-      options,
       config,
       ...
     }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
-        mkIf (config.domains.nanoyaki-space.enable && config.services.nanoyaki-space.enable) {
-          sops.secrets."nanoyaki-space/steam-api-key".sopsFile = ./secrets.yaml;
-          sops.templates."nanoyaki-space.env".file =
-            (pkgs.formats.keyValue { }).generate "nanoyaki-space.env.tpl"
-              {
-                STEAM_API_KEY = config.sops.placeholder."nanoyaki-space/steam-api-key";
-              };
+      config =
+        mkIf
+          (
+            (config.domains.nanoyaki-space.enable or false) && (config.services.nanoyaki-space.enable or false)
+          )
+          {
+            sops.secrets."nanoyaki-space/steam-api-key".sopsFile = ./secrets.yaml;
+            sops.templates."nanoyaki-space.env".file =
+              (pkgs.formats.keyValue { }).generate "nanoyaki-space.env.tpl"
+                {
+                  STEAM_API_KEY = config.sops.placeholder."nanoyaki-space/steam-api-key";
+                };
 
-          systemd.services.nanoyaki-space.serviceConfig.EnvironmentFile =
-            config.sops.templates."nanoyaki-space.env".path;
-        }
-      );
+            systemd.services.nanoyaki-space.serviceConfig.EnvironmentFile =
+              config.sops.templates."nanoyaki-space.env".path;
+          };
     };
 
   modules.nixos.acme =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) mkIf mkMerge optionalAttrs;
+      inherit (lib) mkIf;
     in
 
     {
-      config = mkIf config.services.caddy.enable (mkMerge [
-        (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-          mkIf
-            (
-              config.domains.nanoyaki-space.enable
-              && config.services.nanoyaki-space.enable
-              && config.services.bluesky-pds.enable
-            )
-            {
-              services.caddy.virtualHosts."nanoyaki.space".useACMEHost = "nanoyaki.space";
-            }
-        ))
-      ]);
+      config =
+        mkIf
+          (
+            config.services.caddy.enable
+            && (config.domains.nanoyaki-space.enable or false)
+            && config.services.nanoyaki-space.enable
+            && config.services.bluesky-pds.enable
+          )
+          {
+            services.caddy.virtualHosts."nanoyaki.space".useACMEHost = "nanoyaki.space";
+          };
     };
 
   modules.nixos.caddy =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
-        mkIf (config.domains.nanoyaki-space.enable && config.services.nanoyaki-space.enable) {
-          services.caddy.virtualHosts."nanoyaki.space" = {
-            listenAddresses = [
-              "0.0.0.0"
-              "::"
-            ];
+      config =
+        mkIf
+          (
+            (config.domains.nanoyaki-space.enable or false) && (config.services.nanoyaki-space.enable or false)
+          )
+          {
+            services.caddy.virtualHosts."nanoyaki.space" = {
+              listenAddresses = [
+                "0.0.0.0"
+                "::"
+              ];
 
-            extraConfig = ''
-              import default_error_handler
+              extraConfig = ''
+                import default_error_handler
 
-              rewrite /v1{uri}
-              reverse_proxy 127.0.0.1:8080
-            '';
+                rewrite /v1{uri}
+                reverse_proxy 127.0.0.1:8080
+              '';
+            };
           };
-        }
-      );
     };
 
   overlays.nanoyaki-space =
+    _final: _prev:
     { inputs', ... }:
 
     {

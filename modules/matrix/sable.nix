@@ -122,15 +122,13 @@
     in
 
     {
-      config =
-        optionalAttrs ((options ? domains.serdexmethylpheni-date) && (options ? services.sable.enable))
-          (
-            mkIf (config.services.sable.enable && config.domains.serdexmethylpheni-date.enable) {
-              services.sable.settings.homeserverList = [
-                config.services.matrix-continuwuity.settings.global.server_name
-              ];
-            }
-          );
+      config = optionalAttrs (options ? services.sable.enable) (
+        mkIf (config.services.sable.enable && (config.domains.serdexmethylpheni-date.enable or false)) {
+          services.sable.settings.homeserverList = [
+            config.services.matrix-continuwuity.settings.global.server_name
+          ];
+        }
+      );
     };
 
   modules.nixos.serdexmethylpheni-date =
@@ -167,21 +165,18 @@
     in
 
     {
-      config =
-        optionalAttrs
-          ((options ? domains.serdexmethylpheni-date.enable) && (options ? services.sable.enable))
-          (
-            mkIf (config.services.sable.enable && config.domains.serdexmethylpheni-date.enable) {
-              services.caddy.virtualHosts."web.serdexmethylpheni.date".extraConfig = ''
-                root * ${pkgs.sable.override { conf = config.services.sable.settings; }}
-                encode zstd gzip
-                file_server {
-                  precompressed br
-                }
-                try_files {path} /index.html
-              '';
+      config = optionalAttrs (options ? services.sable.enable) (
+        mkIf (config.services.sable.enable && (config.domains.serdexmethylpheni-date.enable or false)) {
+          services.caddy.virtualHosts."web.serdexmethylpheni.date".extraConfig = ''
+            root * ${pkgs.sable.override { conf = config.services.sable.settings; }}
+            encode zstd gzip
+            file_server {
+              precompressed br
             }
-          );
+            try_files {path} /index.html
+          '';
+        }
+      );
     };
 
   modules.nixos.acme =
@@ -197,18 +192,16 @@
     in
 
     {
-      config =
-        optionalAttrs ((options ? domains.serdexmethylpheni-date) && (options ? services.sable.enable))
+      config = optionalAttrs (options ? services.sable.enable) (
+        mkIf
           (
-            mkIf
-              (
-                config.services.sable.enable
-                && config.services.caddy.enable
-                && config.domains.serdexmethylpheni-date.enable
-              )
-              {
-                services.caddy.virtualHosts."web.serdexmethylpheni.date".useACMEHost = "serdexmethylpheni.date";
-              }
-          );
+            config.services.sable.enable
+            && config.services.caddy.enable
+            && (config.domains.serdexmethylpheni-date.enable or false)
+          )
+          {
+            services.caddy.virtualHosts."web.serdexmethylpheni.date".useACMEHost = "serdexmethylpheni.date";
+          }
+      );
     };
 }

@@ -78,44 +78,38 @@
     in
 
     {
-      config = optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-        mkIf (config.services.livekit.enable && config.domains.serdexmethylpheni-date.enable) {
-          services.caddy.virtualHosts."rtc.serdexmethylpheni.date".extraConfig = ''
-            @jwt path /sfu/get* /healthz* /get_token*
-            route @jwt {
-              reverse_proxy [::1]:${toString config.services.lk-jwt-service.port}
-            }
+      config =
+        mkIf (config.services.livekit.enable && (config.domains.serdexmethylpheni-date.enable or false))
+          {
+            services.caddy.virtualHosts."rtc.serdexmethylpheni.date".extraConfig = ''
+              @jwt path /sfu/get* /healthz* /get_token*
+              route @jwt {
+                reverse_proxy [::1]:${toString config.services.lk-jwt-service.port}
+              }
 
-            reverse_proxy [::1]:${toString config.services.livekit.settings.port}
-          '';
-        }
-      );
+              reverse_proxy [::1]:${toString config.services.livekit.settings.port}
+            '';
+          };
     };
 
   modules.nixos.acme =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
+      config =
         mkIf
           (
             config.services.livekit.enable
-            && config.domains.serdexmethylpheni-date.enable
+            && (config.domains.serdexmethylpheni-date.enable or false)
             && config.services.caddy.enable
           )
           {
             services.caddy.virtualHosts."rtc.serdexmethylpheni.date".useACMEHost = "serdexmethylpheni.date";
-          }
-      );
+          };
     };
 
   modules.nixos.sops =
@@ -145,41 +139,40 @@
           services.livekit.keyFile = config.sops.templates."livekit.keys".path;
           services.lk-jwt-service.keyFile = config.sops.templates."livekit.keys".path;
         })
-        (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-          mkIf
-            (
-              config.services.livekit.enable
-              && config.services.coturn.enable
-              && config.domains.serdexmethylpheni-date.enable
-            )
-            {
-              systemd.services.livekit.serviceConfig.SupplementaryGroups = [ "turn-secret" ];
-              systemd.services.livekit.serviceConfig.ReadOnlyPaths = [
-                config.sops.secrets."coturn/auth-secret".path
-              ];
+        (mkIf
+          (
+            config.services.livekit.enable
+            && config.services.coturn.enable
+            && (config.domains.serdexmethylpheni-date.enable or false)
+          )
+          {
+            systemd.services.livekit.serviceConfig.SupplementaryGroups = [ "turn-secret" ];
+            systemd.services.livekit.serviceConfig.ReadOnlyPaths = [
+              config.sops.secrets."coturn/auth-secret".path
+            ];
 
-              services.livekit.settings.rtc.turn_servers = [
-                {
-                  host = "turn.serdexmethylpheni.date";
-                  port = 3478;
-                  protocol = "udp";
-                  secret_file = config.sops.secrets."coturn/auth-secret".path;
-                }
-                {
-                  host = "turn.serdexmethylpheni.date";
-                  port = 3478;
-                  protocol = "tcp";
-                  secret_file = config.sops.secrets."coturn/auth-secret".path;
-                }
-                {
-                  host = "turn.serdexmethylpheni.date";
-                  port = 5349;
-                  protocol = "tls";
-                  secret_file = config.sops.secrets."coturn/auth-secret".path;
-                }
-              ];
-            }
-        ))
+            services.livekit.settings.rtc.turn_servers = [
+              {
+                host = "turn.serdexmethylpheni.date";
+                port = 3478;
+                protocol = "udp";
+                secret_file = config.sops.secrets."coturn/auth-secret".path;
+              }
+              {
+                host = "turn.serdexmethylpheni.date";
+                port = 3478;
+                protocol = "tcp";
+                secret_file = config.sops.secrets."coturn/auth-secret".path;
+              }
+              {
+                host = "turn.serdexmethylpheni.date";
+                port = 5349;
+                protocol = "tls";
+                secret_file = config.sops.secrets."coturn/auth-secret".path;
+              }
+            ];
+          }
+        )
       ];
     };
 

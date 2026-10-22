@@ -52,7 +52,19 @@
   };
 
   configurations.dns."theless.one" = {
-    domains."theless.one".cname.de01.value = "nanoyaki.space.";
+    domains."theless.one" = {
+      cname.de01.value = "nanoyaki.space.";
+
+      a."@".address = "93.111.148.101";
+      a."*".address = "93.111.148.101";
+      aaaa."@".address = "2001:4bb8:1be:7ed9:0:1e5:5017:e002";
+      aaaa."*".address = "2001:4bb8:1be:7ed9:0:1e5:5017:e002";
+      cname.at01.value = "@";
+      alias.at02.value = "ao4s0dnu2d2vzzc6.myfritz.net.";
+
+      a.tailnet.address = "100.64.0.2";
+      aaaa.tailnet.address = "fd7a:115c:a1e0::2";
+    };
   };
 
   configurations.nixos.sumire = {
@@ -185,6 +197,65 @@
           prefixLength = 24;
         }
       ];
+    };
+  };
+
+  configurations.nixos.thelessone = {
+    networking = {
+      hostId = "f617b7b6";
+      hostName = "thelessone";
+      domain = "theless.one";
+      fqdn = "at01.theless.one";
+    };
+
+    networking.interfaces.enp9s0 = {
+      ipv6.addresses = [
+        {
+          address = "fd1e:5501:7e00::2";
+          prefixLength = 64;
+        }
+        {
+          address = "2001:4bb8:1be:7ed9::1e5:5017:e002";
+          prefixLength = 64;
+        }
+      ];
+
+      ipv6.routes = [
+        {
+          address = "fd1e:5501:7e00::";
+          prefixLength = 64;
+          via = "fe80::6b4:feff:fe15:19e5";
+        }
+        {
+          address = "2001:4bb8:1be:7ed9::";
+          prefixLength = 64;
+          via = "fe80::6b4:feff:fe15:19e5";
+        }
+      ];
+
+      ipv4.addresses = [
+        {
+          address = "10.0.0.5";
+          prefixLength = 24;
+        }
+      ];
+
+      ipv4.routes = [
+        {
+          address = "10.0.0.0";
+          prefixLength = 24;
+        }
+      ];
+    };
+
+    networking.defaultGateway = {
+      address = "10.0.0.1";
+      interface = "enp9s0";
+    };
+
+    networking.defaultGateway6 = {
+      address = "fe80::6b4:feff:fe15:19e5";
+      interface = "enp9s0";
     };
   };
 

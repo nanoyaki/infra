@@ -1,4 +1,9 @@
-{ inputs, config, ... }:
+{
+  inputs,
+  self,
+  config,
+  ...
+}:
 
 {
   flake-file.inputs.nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
@@ -17,7 +22,7 @@
     }:
 
     let
-      inherit (lib) mkOption types;
+      inherit (lib) mkOption types unique;
     in
 
     {
@@ -26,6 +31,7 @@
       options.nixpkgs.allowUnfreePkgNames = mkOption {
         type = types.listOf types.str;
         default = [ ];
+        apply = unique;
         description = ''
           Unfree packages allow the installation of
         '';
@@ -102,4 +108,25 @@
     programs.git.enable = true;
     programs.git.lfs.enable = true;
   };
+
+  perSystem =
+    { system, ... }:
+    let
+      inherit (inputs.nixpkgs) lib;
+      inherit (lib) getName concatLists mapAttrsToList;
+    in
+    {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (getName pkg) (
+            concatLists (
+              mapAttrsToList (
+                _hostname: host: host.config.nixpkgs.allowUnfreePkgNames or [ ]
+              ) self.nixosConfigurations
+            )
+          );
+      };
+    };
 }

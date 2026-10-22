@@ -13,6 +13,10 @@
     imports = [ config.modules.nixos.acme ];
   };
 
+  configurations.nixos.thelessone = {
+    imports = [ config.modules.nixos.acme ];
+  };
+
   modules.nixos.acme = {
     security.acme.acceptTerms = true;
     security.acme.defaults = {
@@ -113,125 +117,105 @@
     {
       lib,
       pkgs,
-      options,
       config,
       ...
     }:
 
     let
-      inherit (lib) mkIf mkMerge optionalAttrs;
+      inherit (lib) mkIf mkMerge;
     in
 
     {
       config = mkIf config.security.acme.acceptTerms (mkMerge [
-        (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-          mkIf (config.domains.nanoyaki-space.enable) {
-            sops.secrets."porkbun/nanoyaki/api-key".sopsFile = ./secrets.yaml;
-            sops.secrets."porkbun/nanoyaki/secret-api-key".sopsFile = ./secrets.yaml;
+        (mkIf (config.domains.nanoyaki-space.enable or false) {
+          sops.secrets."porkbun/nanoyaki/api-key".sopsFile = ./secrets.yaml;
+          sops.secrets."porkbun/nanoyaki/secret-api-key".sopsFile = ./secrets.yaml;
 
-            sops.templates."nanoyaki.space-acme.env".file =
-              (pkgs.formats.keyValue { }).generate "nanoyaki.space-acme.env.tpl"
-                {
-                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/nanoyaki/api-key";
-                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/nanoyaki/secret-api-key";
-                };
+          sops.templates."nanoyaki.space-acme.env".file =
+            (pkgs.formats.keyValue { }).generate "nanoyaki.space-acme.env.tpl"
+              {
+                PORKBUN_API_KEY = config.sops.placeholder."porkbun/nanoyaki/api-key";
+                PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/nanoyaki/secret-api-key";
+              };
 
-            security.acme.certs."nanoyaki.space".environmentFile =
-              config.sops.templates."nanoyaki.space-acme.env".path;
-          }
-        ))
-        (optionalAttrs (options ? domains.hanakretzer-de.enable) (
-          mkIf (config.domains.hanakretzer-de.enable) {
-            sops.secrets."porkbun/hanakretzer/api-key".sopsFile = ./secrets.yaml;
-            sops.secrets."porkbun/hanakretzer/secret-api-key".sopsFile = ./secrets.yaml;
+          security.acme.certs."nanoyaki.space".environmentFile =
+            config.sops.templates."nanoyaki.space-acme.env".path;
+        })
+        (mkIf (config.domains.hanakretzer-de.enable or false) {
+          sops.secrets."porkbun/hanakretzer/api-key".sopsFile = ./secrets.yaml;
+          sops.secrets."porkbun/hanakretzer/secret-api-key".sopsFile = ./secrets.yaml;
 
-            sops.templates."hanakretzer.de-acme.env".file =
-              (pkgs.formats.keyValue { }).generate "hanakretzer.de-acme.env.tpl"
-                {
-                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/hanakretzer/api-key";
-                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/hanakretzer/secret-api-key";
-                };
+          sops.templates."hanakretzer.de-acme.env".file =
+            (pkgs.formats.keyValue { }).generate "hanakretzer.de-acme.env.tpl"
+              {
+                PORKBUN_API_KEY = config.sops.placeholder."porkbun/hanakretzer/api-key";
+                PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/hanakretzer/secret-api-key";
+              };
 
-            security.acme.certs."hanakretzer.de".environmentFile =
-              config.sops.templates."hanakretzer.de-acme.env".path;
-          }
-        ))
-        (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-          mkIf (config.domains.serdexmethylpheni-date.enable) {
-            sops.secrets."porkbun/serdexmethylphenidate/api-key".sopsFile = ./secrets.yaml;
-            sops.secrets."porkbun/serdexmethylphenidate/secret-api-key".sopsFile = ./secrets.yaml;
+          security.acme.certs."hanakretzer.de".environmentFile =
+            config.sops.templates."hanakretzer.de-acme.env".path;
+        })
+        (mkIf (config.domains.serdexmethylpheni-date.enable or false) {
+          sops.secrets."porkbun/serdexmethylphenidate/api-key".sopsFile = ./secrets.yaml;
+          sops.secrets."porkbun/serdexmethylphenidate/secret-api-key".sopsFile = ./secrets.yaml;
 
-            sops.templates."serdexmethylpheni.date-acme.env".file =
-              (pkgs.formats.keyValue { }).generate "serdexmethylpheni.date-acme.env.tpl"
-                {
-                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/api-key";
-                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/secret-api-key";
-                };
+          sops.templates."serdexmethylpheni.date-acme.env".file =
+            (pkgs.formats.keyValue { }).generate "serdexmethylpheni.date-acme.env.tpl"
+              {
+                PORKBUN_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/api-key";
+                PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/serdexmethylphenidate/secret-api-key";
+              };
 
-            security.acme.certs."serdexmethylpheni.date".environmentFile =
-              config.sops.templates."serdexmethylpheni.date-acme.env".path;
-          }
-        ))
-        (optionalAttrs (options ? domains.theless-one.enable) (
-          mkIf (config.domains.theless-one.enable) {
-            sops.secrets."porkbun/thelessone/api-key".sopsFile = ./secrets.yaml;
-            sops.secrets."porkbun/thelessone/secret-api-key".sopsFile = ./secrets.yaml;
+          security.acme.certs."serdexmethylpheni.date".environmentFile =
+            config.sops.templates."serdexmethylpheni.date-acme.env".path;
+        })
+        (mkIf (config.domains.theless-one.enable or false) {
+          sops.secrets."porkbun/thelessone/api-key".sopsFile = ./secrets.yaml;
+          sops.secrets."porkbun/thelessone/secret-api-key".sopsFile = ./secrets.yaml;
 
-            sops.templates."theless.one-acme.env".file =
-              (pkgs.formats.keyValue { }).generate "theless.one-acme.env.tpl"
-                {
-                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/thelessone/api-key";
-                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/thelessone/secret-api-key";
-                };
+          sops.templates."theless.one-acme.env".file =
+            (pkgs.formats.keyValue { }).generate "theless.one-acme.env.tpl"
+              {
+                PORKBUN_API_KEY = config.sops.placeholder."porkbun/thelessone/api-key";
+                PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/thelessone/secret-api-key";
+              };
 
-            security.acme.certs."theless.one".environmentFile =
-              config.sops.templates."theless.one-acme.env".path;
-          }
-        ))
-        (optionalAttrs (options ? domains.aslija-com.enable) (
-          mkIf (config.domains.aslija-com.enable) {
-            sops.secrets."porkbun/aslija/api-key".sopsFile = ./secrets.yaml;
-            sops.secrets."porkbun/aslija/secret-api-key".sopsFile = ./secrets.yaml;
+          security.acme.certs."theless.one".environmentFile =
+            config.sops.templates."theless.one-acme.env".path;
+        })
+        (mkIf (config.domains.aslija-com.enable or false) {
+          sops.secrets."porkbun/aslija/api-key".sopsFile = ./secrets.yaml;
+          sops.secrets."porkbun/aslija/secret-api-key".sopsFile = ./secrets.yaml;
 
-            sops.templates."aslija.com-acme.env".file =
-              (pkgs.formats.keyValue { }).generate "aslija.com-acme.env.tpl"
-                {
-                  PORKBUN_API_KEY = config.sops.placeholder."porkbun/aslija/api-key";
-                  PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/aslija/secret-api-key";
-                };
+          sops.templates."aslija.com-acme.env".file =
+            (pkgs.formats.keyValue { }).generate "aslija.com-acme.env.tpl"
+              {
+                PORKBUN_API_KEY = config.sops.placeholder."porkbun/aslija/api-key";
+                PORKBUN_SECRET_API_KEY = config.sops.placeholder."porkbun/aslija/secret-api-key";
+              };
 
-            security.acme.certs."aslija.com".environmentFile = config.sops.templates."aslija.com-acme.env".path;
-          }
-        ))
+          security.acme.certs."aslija.com".environmentFile = config.sops.templates."aslija.com-acme.env".path;
+        })
       ]);
     };
 
   modules.nixos.thunderbird-autoconfig =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib)
-        optionalAttrs
-        mkIf
-        ;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
+      config =
         mkIf
           (
             config.security.acme.acceptTerms
             && (config.services.thunderbird-autoconfig.enable || config.services.roundcube.enable)
-            && config.domains.nanoyaki-space.enable
+            && (config.domains.nanoyaki-space.enable or false)
           )
           {
             services.caddy.virtualHosts."mail.nanoyaki.space".useACMEHost = "nanoyaki.space";
-          }
-      );
+          };
     };
 }

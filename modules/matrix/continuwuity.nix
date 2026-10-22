@@ -43,189 +43,181 @@
   };
 
   modules.nixos.caddy =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
       cfg = config.services.matrix-continuwuity;
     in
 
     {
-      config = optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-        mkIf (cfg.enable && config.domains.serdexmethylpheni-date.enable) {
-          services.caddy.virtualHosts."serdexmethylpheni.date".extraConfig = ''
-            import continuwuity_https
-          '';
+      config = mkIf (cfg.enable && (config.domains.serdexmethylpheni-date.enable or false)) {
+        services.caddy.virtualHosts."serdexmethylpheni.date".extraConfig = ''
+          import continuwuity_https
+        '';
 
-          services.caddy.virtualHosts."serdexmethylpheni.date:8448".extraConfig = ''
-            import continuwuity_federation
-          '';
+        services.caddy.virtualHosts."serdexmethylpheni.date:8448".extraConfig = ''
+          import continuwuity_federation
+        '';
 
-          services.caddy.extraConfig = ''
-            (continuwuity_https) {
-              @https {
-                path /_matrix* /_continuwuity* /.well-known/*
-                # Do not explicitly block federation on this port?
-                # not path /_matrix/federation* /_matrix/key*
-              }
-
-              @frontend path /home
-              handle @frontend {
-                rewrite /
-                reverse_proxy unix/@continuwuity
-              }
-
-              handle @https {
-                reverse_proxy unix/@continuwuity
-              }
+        services.caddy.extraConfig = ''
+          (continuwuity_https) {
+            @https {
+              path /_matrix* /_continuwuity* /.well-known/*
+              # Do not explicitly block federation on this port?
+              # not path /_matrix/federation* /_matrix/key*
             }
 
-            (continuwuity_federation) {
-              @federation path /_matrix/federation* /_matrix/key*
-
-              handle @federation {
-                reverse_proxy unix/@continuwuity
-              }
+            @frontend path /home
+            handle @frontend {
+              rewrite /
+              reverse_proxy unix/@continuwuity
             }
-          '';
 
-          # Based on sodiboo's proprietary code of
-          # which i stole a bunch https://github.com/sodiboo/system
-          systemd.sockets.continuwuity-proxy = {
-            wantedBy = [ "sockets.target" ];
+            handle @https {
+              reverse_proxy unix/@continuwuity
+            }
+          }
 
-            listenStreams = [ "@continuwuity" ];
-            socketConfig = {
-              SocketUser = "caddy";
-              SocketGroup = "caddy";
-              SocketMode = "0640";
+          (continuwuity_federation) {
+            @federation path /_matrix/federation* /_matrix/key*
 
-              # if the upstream service is ready too early, its socket may not exist yet
-              # and therefore the socket proxy startup is skipped.
-              # but, that's a "cheap" fail; it shouldn't prevent triggering the socket proxy ever again.
-              TriggerLimitBurst = 0;
+            handle @federation {
+              reverse_proxy unix/@continuwuity
+            }
+          }
+        '';
 
-              # additionally, let's not spam the logs: when inactive, poll once every 3 seconds.
-              PollLimitBurst = 1;
-              PollLimitIntervalSec = 3;
-              # and after one is skipped, flush the rest.
-              FlushPending = true;
-            };
+        # Based on sodiboo's proprietary code of
+        # which i stole a bunch https://github.com/sodiboo/system
+        systemd.sockets.continuwuity-proxy = {
+          wantedBy = [ "sockets.target" ];
+
+          listenStreams = [ "@continuwuity" ];
+          socketConfig = {
+            SocketUser = "caddy";
+            SocketGroup = "caddy";
+            SocketMode = "0640";
+
+            # if the upstream service is ready too early, its socket may not exist yet
+            # and therefore the socket proxy startup is skipped.
+            # but, that's a "cheap" fail; it shouldn't prevent triggering the socket proxy ever again.
+            TriggerLimitBurst = 0;
+
+            # additionally, let's not spam the logs: when inactive, poll once every 3 seconds.
+            PollLimitBurst = 1;
+            PollLimitIntervalSec = 3;
+            # and after one is skipped, flush the rest.
+            FlushPending = true;
+          };
+        };
+
+        systemd.services.continuwuity-proxy = {
+          requires = [
+            "continuwuity.service"
+            "continuwuity-proxy.socket"
+          ];
+          after = [
+            "continuwuity.service"
+            "continuwuity-proxy.socket"
+          ];
+
+          unitConfig = {
+            ConditionPathExists = [ cfg.settings.global.unix_socket_path ];
+            AssertPathIsDirectory = [ "!${cfg.settings.global.unix_socket_path}" ];
           };
 
-          systemd.services.continuwuity-proxy = {
-            requires = [
-              "continuwuity.service"
-              "continuwuity-proxy.socket"
-            ];
-            after = [
-              "continuwuity.service"
-              "continuwuity-proxy.socket"
-            ];
-
-            unitConfig = {
-              ConditionPathExists = [ cfg.settings.global.unix_socket_path ];
-              AssertPathIsDirectory = [ "!${cfg.settings.global.unix_socket_path}" ];
-            };
-
-            confinement = {
-              enable = true;
-              mode = "chroot-only";
-            };
-
-            serviceConfig = {
-              # systemd-socket-proxyd is prone to exceeding the nofile soft limit.
-              # increase it to the default hard limit.
-              LimitNOFILE = 524288;
-
-              Type = "notify";
-              ExecStart = lib.concatStringsSep " " [
-                "${config.systemd.package}/lib/systemd/systemd-socket-proxyd"
-                "--connections-max"
-                (toString 256)
-                "--exit-idle-time"
-                "infinity"
-                "/upstream"
-              ];
-
-              ProtectSystem = "strict";
-              ProtectHome = true;
-              ProtectClock = true;
-              ProtectHostname = true;
-              ProtectKernelLogs = true;
-              ProtectKernelModules = true;
-              ProtectKernelTunables = true;
-              ProtectControlGroups = true;
-              PrivateTmp = true;
-              PrivateMounts = true;
-              PrivateDevices = true;
-              RestrictRealtime = true;
-              RestrictNamespaces = true;
-              RestrictSUIDSGID = true;
-              LockPersonality = true;
-              MemoryDenyWriteExecute = true;
-
-              ProcSubset = "pid";
-              ProtectProc = "invisible";
-
-              NoNewPrivileges = true;
-
-              SystemCallArchitectures = "native";
-              SystemCallFilter = [
-                "@system-service"
-                "~@privileged @resources"
-                "~@chown @setuid @keyring"
-                "~select pselect6 pselect6_time64 _newselect"
-              ];
-
-              UMask = "0777";
-              DynamicUser = true;
-
-              RestrictAddressFamilies = "AF_UNIX";
-
-              # systemd recommends *not* using `BindPaths` in a `DynamicUser`.
-              # in particular, you can potentially leak the dynamic uid through this.
-              # however, systemd-socket-proxyd never creates or chmods anything, so it's a non-issue.
-              # and, it also doesn't proxy ancillary data (fds), so nothing can leak through that either.
-              BindPaths = [ "${cfg.settings.global.unix_socket_path}:/upstream" ];
-
-              # in an fs socket (but not an abstract socket),
-              # we can always isolate the networking namespace
-              PrivateNetwork = true;
-
-              # Bypass file perms
-              AmbientCapabilities = [ "CAP_DAC_OVERRIDE" ];
-              CapabilityBoundingSet = [ "CAP_DAC_OVERRIDE" ];
-            };
+          confinement = {
+            enable = true;
+            mode = "chroot-only";
           };
-        }
-      );
+
+          serviceConfig = {
+            # systemd-socket-proxyd is prone to exceeding the nofile soft limit.
+            # increase it to the default hard limit.
+            LimitNOFILE = 524288;
+
+            Type = "notify";
+            ExecStart = lib.concatStringsSep " " [
+              "${config.systemd.package}/lib/systemd/systemd-socket-proxyd"
+              "--connections-max"
+              (toString 256)
+              "--exit-idle-time"
+              "infinity"
+              "/upstream"
+            ];
+
+            ProtectSystem = "strict";
+            ProtectHome = true;
+            ProtectClock = true;
+            ProtectHostname = true;
+            ProtectKernelLogs = true;
+            ProtectKernelModules = true;
+            ProtectKernelTunables = true;
+            ProtectControlGroups = true;
+            PrivateTmp = true;
+            PrivateMounts = true;
+            PrivateDevices = true;
+            RestrictRealtime = true;
+            RestrictNamespaces = true;
+            RestrictSUIDSGID = true;
+            LockPersonality = true;
+            MemoryDenyWriteExecute = true;
+
+            ProcSubset = "pid";
+            ProtectProc = "invisible";
+
+            NoNewPrivileges = true;
+
+            SystemCallArchitectures = "native";
+            SystemCallFilter = [
+              "@system-service"
+              "~@privileged @resources"
+              "~@chown @setuid @keyring"
+              "~select pselect6 pselect6_time64 _newselect"
+            ];
+
+            UMask = "0777";
+            DynamicUser = true;
+
+            RestrictAddressFamilies = "AF_UNIX";
+
+            # systemd recommends *not* using `BindPaths` in a `DynamicUser`.
+            # in particular, you can potentially leak the dynamic uid through this.
+            # however, systemd-socket-proxyd never creates or chmods anything, so it's a non-issue.
+            # and, it also doesn't proxy ancillary data (fds), so nothing can leak through that either.
+            BindPaths = [ "${cfg.settings.global.unix_socket_path}:/upstream" ];
+
+            # in an fs socket (but not an abstract socket),
+            # we can always isolate the networking namespace
+            PrivateNetwork = true;
+
+            # Bypass file perms
+            AmbientCapabilities = [ "CAP_DAC_OVERRIDE" ];
+            CapabilityBoundingSet = [ "CAP_DAC_OVERRIDE" ];
+          };
+        };
+      };
     };
 
   modules.nixos.acme =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-        mkIf (config.services.matrix-continuwuity.enable && config.domains.serdexmethylpheni-date.enable) {
-          services.caddy.virtualHosts."serdexmethylpheni.date".useACMEHost = "serdexmethylpheni.date";
-          services.caddy.virtualHosts."serdexmethylpheni.date:8448".useACMEHost = "serdexmethylpheni.date";
-        }
-      );
+      config =
+        mkIf
+          (
+            (config.services.matrix-continuwuity.enable or false)
+            && config.domains.serdexmethylpheni-date.enable
+          )
+          {
+            services.caddy.virtualHosts."serdexmethylpheni.date".useACMEHost = "serdexmethylpheni.date";
+            services.caddy.virtualHosts."serdexmethylpheni.date:8448".useACMEHost = "serdexmethylpheni.date";
+          };
     };
 
   modules.nixos.sops =
@@ -331,15 +323,10 @@
     };
 
   modules.nixos.pocket-id =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkMerge mkIf;
+      inherit (lib) mkMerge mkIf;
     in
 
     {
@@ -362,12 +349,16 @@
             profile_key_import_mode = "on_registration";
           };
         })
-        (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-          mkIf (config.services.matrix-continuwuity.enable && config.domains.serdexmethylpheni-date.enable) {
+        (mkIf
+          (
+            config.services.matrix-continuwuity.enable
+            && (config.domains.serdexmethylpheni-date.enable or false)
+          )
+          {
             services.matrix-continuwuity.settings.global.oauth.oidc.discovery_url =
               "https://id.serdexmethylpheni.date";
           }
-        ))
+        )
       ];
     };
 

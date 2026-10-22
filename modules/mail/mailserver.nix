@@ -98,7 +98,7 @@
 
     {
       config = optionalAttrs (options ? mailserver.enable) (
-        mkIf config.mailserver.enable (
+        mkIf (config.mailserver.enable or false) (
           let
             mkDKIMSecret = domain: {
               sopsFile = ./secrets.yaml;
@@ -110,66 +110,56 @@
           in
 
           mkMerge [
-            (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-              mkIf config.domains.serdexmethylpheni-date.enable {
-                sops.secrets."dkim/serdexmethylpheni.date" = mkDKIMSecret "serdexmethylpheni.date";
-                sops.secrets."mail/no-reply@serdexmethylpheni.date".sopsFile = ./secrets.yaml;
+            (mkIf (config.domains.serdexmethylpheni-date.enable or false) {
+              sops.secrets."dkim/serdexmethylpheni.date" = mkDKIMSecret "serdexmethylpheni.date";
+              sops.secrets."mail/no-reply@serdexmethylpheni.date".sopsFile = ./secrets.yaml;
 
-                mailserver.accounts."no-reply@serdexmethylpheni.date".hashedPasswordFile =
-                  config.sops.secrets."mail/no-reply@serdexmethylpheni.date".path;
-              }
-            ))
-            (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-              mkIf config.domains.nanoyaki-space.enable {
-                sops.secrets = {
-                  "dkim/nanoyaki.space" = mkDKIMSecret "nanoyaki.space";
-                  "mail/abuse@nanoyaki.space".sopsFile = ./secrets.yaml;
-                  "mail/meilyne@nanoyaki.space".sopsFile = ./secrets.yaml;
-                };
+              mailserver.accounts."no-reply@serdexmethylpheni.date".hashedPasswordFile =
+                config.sops.secrets."mail/no-reply@serdexmethylpheni.date".path;
+            })
+            (mkIf (config.domains.nanoyaki-space.enable or false) {
+              sops.secrets = {
+                "dkim/nanoyaki.space" = mkDKIMSecret "nanoyaki.space";
+                "mail/abuse@nanoyaki.space".sopsFile = ./secrets.yaml;
+                "mail/meilyne@nanoyaki.space".sopsFile = ./secrets.yaml;
+              };
 
-                mailserver.accounts."abuse@nanoyaki.space".hashedPasswordFile =
-                  config.sops.secrets."mail/abuse@nanoyaki.space".path;
-                mailserver.accounts."meilyne@nanoyaki.space".hashedPasswordFile =
-                  config.sops.secrets."mail/meilyne@nanoyaki.space".path;
-              }
-            ))
-            (optionalAttrs (options ? domains.theless-one.enable) (
-              mkIf config.domains.theless-one.enable {
-                sops.secrets = {
-                  "dkim/theless.one" = mkDKIMSecret "theless.one";
-                  "mail/no-reply@theless.one".sopsFile = ./secrets.yaml;
-                  "mail/thelessone@theless.one".sopsFile = ./secrets.yaml;
-                };
+              mailserver.accounts."abuse@nanoyaki.space".hashedPasswordFile =
+                config.sops.secrets."mail/abuse@nanoyaki.space".path;
+              mailserver.accounts."meilyne@nanoyaki.space".hashedPasswordFile =
+                config.sops.secrets."mail/meilyne@nanoyaki.space".path;
+            })
+            (mkIf (config.domains.theless-one.enable or false) {
+              sops.secrets = {
+                "dkim/theless.one" = mkDKIMSecret "theless.one";
+                "mail/no-reply@theless.one".sopsFile = ./secrets.yaml;
+                "mail/thelessone@theless.one".sopsFile = ./secrets.yaml;
+              };
 
-                mailserver.accounts."no-reply@theless.one".hashedPasswordFile =
-                  config.sops.secrets."mail/no-reply@theless.one".path;
-                mailserver.accounts."thelessone@theless.one".hashedPasswordFile =
-                  config.sops.secrets."mail/thelessone@theless.one".path;
-              }
-            ))
-            (optionalAttrs (options ? domains.hanakretzer-de.enable) (
-              mkIf config.domains.hanakretzer-de.enable {
-                sops.secrets."dkim/hanakretzer.de" = mkDKIMSecret "hanakretzer.de";
-                sops.secrets."mail/contact@hanakretzer.de".sopsFile = ./secrets.yaml;
+              mailserver.accounts."no-reply@theless.one".hashedPasswordFile =
+                config.sops.secrets."mail/no-reply@theless.one".path;
+              mailserver.accounts."thelessone@theless.one".hashedPasswordFile =
+                config.sops.secrets."mail/thelessone@theless.one".path;
+            })
+            (mkIf (config.domains.hanakretzer-de.enable or false) {
+              sops.secrets."dkim/hanakretzer.de" = mkDKIMSecret "hanakretzer.de";
+              sops.secrets."mail/contact@hanakretzer.de".sopsFile = ./secrets.yaml;
 
-                mailserver.accounts."contact@hanakretzer.de".hashedPasswordFile =
-                  config.sops.secrets."mail/contact@hanakretzer.de".path;
-              }
-            ))
-            (optionalAttrs (options ? domains.aslija-com.enable) (
-              mkIf config.domains.aslija-com.enable {
-                sops.secrets = {
-                  "dkim/aslija.com" = mkDKIMSecret "aslija.com";
-                  "mail/business@aslija.com".sopsFile = ./secrets.yaml;
-                  "mail/personal@aslija.com".sopsFile = ./secrets.yaml;
-                };
+              mailserver.accounts."contact@hanakretzer.de".hashedPasswordFile =
+                config.sops.secrets."mail/contact@hanakretzer.de".path;
+            })
+            (mkIf (config.domains.aslija-com.enable or false) {
+              sops.secrets = {
+                "dkim/aslija.com" = mkDKIMSecret "aslija.com";
+                "mail/business@aslija.com".sopsFile = ./secrets.yaml;
+                "mail/personal@aslija.com".sopsFile = ./secrets.yaml;
+              };
 
-                mailserver.accounts."business@aslija.com".hashedPasswordFile =
-                  config.sops.secrets."mail/business@aslija.com".path;
-                mailserver.accounts."personal@aslija.com".hashedPasswordFile =
-                  config.sops.secrets."mail/personal@aslija.com".path;
-              }
-            ))
+              mailserver.accounts."business@aslija.com".hashedPasswordFile =
+                config.sops.secrets."mail/business@aslija.com".path;
+              mailserver.accounts."personal@aslija.com".hashedPasswordFile =
+                config.sops.secrets."mail/personal@aslija.com".path;
+            })
           ]
         )
       );
@@ -200,18 +190,10 @@
 
             accounts."meilyne@nanoyaki.space".aliasesRegexp = [ ''/^meilyne(\.|\+).*@nanoyaki\.space$/'' ];
             accounts."abuse@nanoyaki.space".aliases =
-              (optional (
-                (options ? domains.aslija-com.enable) && config.domains.aslija-com.enable
-              ) "abuse@aslija.com")
-              ++ (optional (
-                (options ? domains.hanakretzer-de.enable) && config.domains.hanakretzer-de.enable
-              ) "abuse@hanakretzer.de")
-              ++ (optional (
-                (options ? domains.theless-one.enable) && config.domains.theless-one.enable
-              ) "abuse@theless.one")
-              ++ (optional (
-                (options ? domains.serdexmethylpheni-date.enable) && config.domains.serdexmethylpheni-date.enable
-              ) "abuse@serdexmethylpheni.date");
+              optional (config.domains.aslija-com.enable or false) "abuse@aslija.com"
+              ++ optional (config.domains.hanakretzer-de.enable or false) "abuse@hanakretzer.de"
+              ++ optional (config.domains.theless-one.enable or false) "abuse@theless.one"
+              ++ optional (config.domains.serdexmethylpheni-date.enable or false) "abuse@serdexmethylpheni.date";
           };
         }
       );
@@ -250,7 +232,7 @@
     }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) optionalAttrs mkIf optional;
     in
 
     {
@@ -258,28 +240,20 @@
         mkIf config.mailserver.enable {
           mailserver.domains = [ "hanakretzer.de" ];
           mailserver.accounts."contact@hanakretzer.de" = {
-            aliases = [
-              (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-                mkIf config.domains.nanoyaki-space.enable "contact@nanoyaki.space"
-              ))
-              (optionalAttrs (options ? domains.serdexmethylpheni-date.enable) (
-                mkIf config.domains.serdexmethylpheni-date.enable "contact@serdexmethylpheni.date"
-              ))
-            ];
+            aliases =
+              optional (config.domains.nanoyaki-space.enable or false) "contact@nanoyaki.space"
+              ++ optional (config.domains.serdexmethylpheni-date.enable or false
+              ) "contact@serdexmethylpheni.date";
 
             catchAll = [
               "hanakretzer.de"
-              (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-                mkIf config.domains.nanoyaki-space.enable "nanoyaki.space"
-              ))
-            ];
+            ]
+            ++ optional (config.domains.nanoyaki-space.enable or false) "nanoyaki.space";
 
             aliasesRegexp = [
               ''/^.*@hanakretzer\.de$/''
-              (optionalAttrs (options ? domains.nanoyaki-space.enable) (
-                mkIf config.domains.nanoyaki-space.enable ''/^.*@nanoyaki\.space$/''
-              ))
-            ];
+            ]
+            ++ optional (config.domains.nanoyaki-space.enable or false) ''/^.*@nanoyaki\.space$/'';
           };
         }
       );
@@ -332,66 +306,52 @@
     };
 
   modules.nixos.networking =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? mailserver.enable) (
-        mkIf config.mailserver.enable {
-          networking.firewall.allowedTCPPorts = [
-            # smtp
-            465
-            # imap
-            993
-            # sieve
-            4190
-          ];
-        }
-      );
+      config = mkIf (config.mailserver.enable or false) {
+        networking.firewall.allowedTCPPorts = [
+          # smtp
+          465
+          # imap
+          993
+          # sieve
+          4190
+        ];
+      };
     };
 
   modules.nixos.fail2ban =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? mailserver.enable) (
-        mkIf config.mailserver.enable {
-          services.fail2ban.jails = {
-            dovecot.enabled = true;
-            dovecot.settings = {
-              # block IPs which failed to log-in
-              # aggressive mode also blocks aborted connections
-              filter = "dovecot[mode=aggressive]";
-              action = "nftables-allports";
-              maxretry = 5;
-            };
-
-            postfix.enabled = true;
-            postfix.settings = {
-              filter = "postfix[mode=extra]";
-              action = "nftables-allports";
-              maxretry = 5;
-            };
+      config = mkIf (config.mailserver.enable or false) {
+        services.fail2ban.jails = {
+          dovecot.enabled = true;
+          dovecot.settings = {
+            # block IPs which failed to log-in
+            # aggressive mode also blocks aborted connections
+            filter = "dovecot[mode=aggressive]";
+            action = "nftables-allports";
+            maxretry = 5;
           };
-        }
-      );
+
+          postfix.enabled = true;
+          postfix.settings = {
+            filter = "postfix[mode=extra]";
+            action = "nftables-allports";
+            maxretry = 5;
+          };
+        };
+      };
     };
 
   configurations.dns."nanoyaki.space" = {

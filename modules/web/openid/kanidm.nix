@@ -34,11 +34,46 @@
             # default group for all users
             users.members = builtins.attrNames config.services.kanidm.provision.persons;
             infrastructure.members = [ "nano" ];
+
+            media_users.members = [ "nano" ];
+            forgejo_users.members = [ "nano" ];
           };
 
           persons = {
             nano.displayName = "nano";
             nano.mailAddresses = [ "contact@nanoyaki.space" ];
+          };
+
+          systems.oauth2 = {
+            media-manager = {
+              displayName = "Media Manager";
+              originUrl = "https://media.theless.one/api/v1/auth/oauth/callback";
+              imageFile = ../../media/media-manager.svg;
+              originLanding = "https://media.theless.one";
+              public = true;
+
+              scopeMaps.media_users = [
+                "openid"
+                "email"
+                "profile"
+                "groups"
+              ];
+            };
+
+            forgejo = {
+              displayName = "Git";
+              originUrl = "https://git.theless.one/user/oauth2/Kanidm/callback";
+              imageFile = ../forgejo.svg;
+              originLanding = "https://git.theless.one";
+              public = true;
+
+              scopeMaps.forgejo_users = [
+                "openid"
+                "email"
+                "profile"
+                "groups"
+              ];
+            };
           };
         };
       };
@@ -150,7 +185,11 @@
     };
 
   modules.nixos.sops =
-    { lib, config, ... }:
+    {
+      lib,
+      config,
+      ...
+    }:
 
     let
       inherit (lib) mkMerge mkIf;
@@ -166,13 +205,20 @@
             adminPasswordFile = config.sops.secrets."kanidm/admin".path;
             idmAdminPasswordFile = config.sops.secrets."kanidm/idm-admin".path;
           };
-        }
-        (mkIf config.services.headscale.enable {
-          sops.secrets."kanidm/headscale".sopsFile = ./secrets.yaml;
 
+          # Media manager
+          sops.secrets."kanidm/media-manager".sopsFile = ./secrets.yaml;
+          services.kanidm.provision.systems.oauth2.media-manager.basicSecretFile =
+            config.sops.secrets."kanidm/media-manager".path;
+
+          sops.secrets."kanidm/headscale".sopsFile = ./secrets.yaml;
           services.kanidm.provision.systems.oauth2.headscale.basicSecretFile =
             config.sops.secrets."kanidm/headscale".path;
-        })
+
+          sops.secrets."forgejo/oidc-secret".sopsFile = ../secrets.yaml;
+          services.kanidm.provision.systems.oauth2.forgejo.basicSecretFile =
+            config.sops.secrets."forgejo/oidc-secret".path;
+        }
       ]);
     };
 }

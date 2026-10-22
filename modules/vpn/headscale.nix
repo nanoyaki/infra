@@ -109,33 +109,6 @@
           dns.override_local_dns = false;
         };
       };
-
-    };
-
-  modules.nixos.kanidm =
-    { lib, config, ... }:
-
-    let
-      inherit (lib) mkIf;
-    in
-
-    {
-      config = mkIf config.services.headscale.enable {
-        services.headscale.settings.node.expiry = 0;
-        services.headscale.settings.oidc = {
-          issuer = "https://id.theless.one";
-          client_id = "8d80ec56-c0d9-45ef-8ebb-7abd0c708e76";
-          pkce.enabled = true;
-          pkce.method = "S256";
-
-          scope = [
-            "openid"
-            "profile"
-            "email"
-            "groups"
-          ];
-        };
-      };
     };
 
   modules.nixos.sops =
@@ -150,28 +123,21 @@
         # First defined in kanidm.nix
         sops.secrets."kanidm/headscale".owner = config.services.headscale.user;
 
-        services.headscale.settings.oidc.client_secret_path = config.sops.secrets."kanidm/headscale".path;
-      };
-    };
+        services.headscale.settings.node.expiry = 0;
+        services.headscale.settings.oidc = {
+          issuer = "https://id.theless.one/oauth2/openid/headscale/.well-known/openid-configuration";
+          client_id = "headscale";
+          client_secret_path = config.sops.secrets."kanidm/headscale".path;
+          pkce.enabled = true;
+          pkce.method = "S256";
 
-  modules.nixos.coredns =
-    { lib, config, ... }:
-
-    let
-      inherit (lib) mkIf;
-    in
-
-    {
-      config = mkIf config.services.headscale.enable {
-        networking.firewall.interfaces.tailscale0 = {
-          allowedTCPPorts = [ 53 ];
-          allowedUDPPorts = [ 53 ];
+          scope = [
+            "openid"
+            "profile"
+            "email"
+            "groups"
+          ];
         };
-
-        services.headscale.settings.dns.nameservers.split."theless.one" = [
-          "fd7a:115c:a1e0::4"
-          "100.64.0.4"
-        ];
       };
     };
 
@@ -197,9 +163,9 @@
             ];
 
             extraConfig = ''
-              import default_error_handler
-
               reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
+
+              import default_error_handler
             '';
           };
         }

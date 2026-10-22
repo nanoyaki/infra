@@ -20,9 +20,9 @@ in
   options.overlays = mkOption {
     type = types.lazyAttrsOf overlayType;
     apply = mapAttrs (
-      _: overlay: _final: prev:
+      _: overlay: final: prev:
 
-      withSystem prev.stdenv.hostPlatform.system overlay
+      withSystem prev.stdenv.hostPlatform.system (overlay final prev)
     );
     default = { };
   };

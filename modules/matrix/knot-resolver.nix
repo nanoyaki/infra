@@ -5,6 +5,10 @@
     imports = [ config.modules.nixos.knot-resolver ];
   };
 
+  configurations.nixos.thelessone = {
+    imports = [ config.modules.nixos.knot-resolver ];
+  };
+
   modules.nixos.knot-resolver =
     { lib, ... }:
 

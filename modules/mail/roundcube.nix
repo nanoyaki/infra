@@ -36,41 +36,36 @@
     };
 
   modules.nixos.caddy =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
-      config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
-        mkIf (config.domains.nanoyaki-space.enable && config.services.roundcube.enable) {
-          services.phpfpm.pools.roundcube.settings."listen.owner" = "caddy";
-          services.phpfpm.pools.roundcube.settings."listen.group" = "caddy";
+      config =
+        mkIf ((config.domains.nanoyaki-space.enable or false) && config.services.roundcube.enable)
+          {
+            services.phpfpm.pools.roundcube.settings."listen.owner" = "caddy";
+            services.phpfpm.pools.roundcube.settings."listen.group" = "caddy";
 
-          services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = ''
-            handle {
-              root * ${config.services.roundcube.package}/public_html
+            services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = ''
+              handle {
+                root * ${config.services.roundcube.package}/public_html
 
-              encode zstd gzip
-              file_server
+                encode zstd gzip
+                file_server
 
-              php_fastcgi unix/${config.services.phpfpm.pools.roundcube.socket} {
-                root ${config.services.roundcube.package}/public_html
-                resolve_root_symlink
-                capture_stderr
+                php_fastcgi unix/${config.services.phpfpm.pools.roundcube.socket} {
+                  root ${config.services.roundcube.package}/public_html
+                  resolve_root_symlink
+                  capture_stderr
+                }
               }
-            }
 
-            import default_error_handler
-          '';
-        }
-      );
+              import default_error_handler
+            '';
+          };
     };
 
   modules.nixos.nanoyaki-space =
@@ -134,6 +129,7 @@
     };
 
   overlays.fail2ban =
+    _final: _prev:
     { config, ... }:
 
     {

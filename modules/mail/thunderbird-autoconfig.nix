@@ -92,26 +92,25 @@
     in
 
     {
-      config =
-        optionalAttrs
-          ((options ? services.thunderbird-autoconfig.enable) && (options ? domains.nanoyaki-space.enable))
-          (
-            mkIf (config.domains.nanoyaki-space.enable && config.services.thunderbird-autoconfig.enable) {
-              services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
-                @thunderbird {
-                  method GET
-                  path /mail/config-v1.1.xml
-                }
+      config = optionalAttrs (options ? services.thunderbird-autoconfig.enable) (
+        mkIf
+          ((config.domains.nanoyaki-space.enable or false) && config.services.thunderbird-autoconfig.enable)
+          {
+            services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
+              @thunderbird {
+                method GET
+                path /mail/config-v1.1.xml
+              }
 
-                handle @thunderbird {
-                  try_files ${
-                    ((pkgs.formats.xml { }).generate "config-v1.1.xml" config.services.thunderbird-autoconfig.settings)
-                    .outPath
-                  }
+              handle @thunderbird {
+                try_files ${
+                  ((pkgs.formats.xml { }).generate "config-v1.1.xml" config.services.thunderbird-autoconfig.settings)
+                  .outPath
                 }
-              '';
-            }
-          );
+              }
+            '';
+          }
+      );
     };
 
   modules.nixos.nanoyaki-space =

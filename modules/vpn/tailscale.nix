@@ -8,6 +8,10 @@
     ];
   };
 
+  configurations.nixos.thelessone = {
+    imports = [ config.modules.nixos.tailscale ];
+  };
+
   modules.nixos.tailscale = {
     services.tailscale = {
       enable = true;
@@ -20,6 +24,27 @@
       ];
     };
   };
+
+  modules.nixos.caddy =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.tailscale.enable {
+        services.caddy.extraConfig = ''
+          (tailnet) {
+            @public not remote_ip 100.64.0.0/24 fd7a:115c:a1e0::/48 10.0.0.0/24 fd1e:5501:7e00::/64 127.0.0.1/32 ::1/32
+
+            handle @public {
+              error 404
+            }
+          }
+        '';
+      };
+    };
 
   modules.nixos.sops =
     { lib, config, ... }:

@@ -24,6 +24,10 @@
     imports = [ config.modules.nixos.theless-one ];
   };
 
+  configurations.nixos.thelessone = {
+    imports = [ config.modules.nixos.theless-one ];
+  };
+
   modules.nixos.theless-one =
     { lib, ... }:
 

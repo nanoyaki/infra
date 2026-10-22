@@ -20,6 +20,7 @@
       cname.de01.value = "l2vn6xe7fds8kwk9.myfritz.net.";
       a.vpn.address = "100.64.0.11";
       cname.zuhause.value = "vpn";
+      cname.z2m.value = "vpn";
     };
 
     credentials.porkbun = {

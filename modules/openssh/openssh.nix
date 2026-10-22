@@ -54,7 +54,6 @@
       config = mkIf config.services.openssh.enable {
         sops.secrets."ssh/${config.networking.hostName}/ed25519".sopsFile = ./secrets.yaml;
 
-        services.openssh.generateHostKeys = false;
         services.openssh.hostKeys = [
           {
             type = "ed25519";

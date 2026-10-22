@@ -17,6 +17,10 @@
     time.timeZone = "Europe/Vienna";
   };
 
+  configurations.nixos.thelessone = {
+    time.timeZone = "Europe/Vienna";
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.english ];
   };

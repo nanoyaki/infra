@@ -101,8 +101,12 @@ in
           ${hostname} =
             { lib, options, ... }:
 
+            let
+              inherit (lib) optionalAttrs;
+            in
+
             {
-              config = lib.mkIf (options ? home-manager) {
+              config = optionalAttrs (options ? home-manager) {
                 home-manager.users.${username}.imports = [
                   (
                     { lib, ... }:
@@ -137,6 +141,10 @@ in
           };
 
           thelessnas = {
+            imports = [ config.modules.nixos.home-manager ];
+          };
+
+          thelessone = {
             imports = [ config.modules.nixos.home-manager ];
           };
         }

@@ -19,6 +19,10 @@
     sops.age.sshKeyPaths = [ "/root/id_thelessnas" ];
   };
 
+  configurations.nixos.thelessone = {
+    sops.age.sshKeyPaths = [ "/root/id_thelessone" ];
+  };
+
   modules.nixos.server = {
     imports = [ config.modules.nixos.sops ];
   };
