@@ -215,14 +215,29 @@
 
       config = optionalAttrs (options ? services.minecraft-servers.enable) (
         mkIf (config.services.minecraft-servers.enable) {
-          sops.secrets."minecraft/proxy-secret".sopsFile = ./secrets.yaml;
-          services.minecraft-servers.secrets = {
-            PROXY_SECRET = config.sops.placeholder."minecraft/proxy-secret";
-          };
-
           sops.templates."minecraft.env".file =
             format.generate "minecraft.env.tpl" config.services.minecraft-servers.secrets;
           services.minecraft-servers.environmentFile = config.sops.templates."minecraft.env".path;
+        }
+      );
+    };
+
+  modules.nixos.rustic =
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
+
+    let
+      inherit (lib) optionalAttrs mkIf;
+    in
+
+    {
+      config = optionalAttrs (options ? services.minecraft-servers.enable) (
+        mkIf (config.services.minecraft-servers.enable) {
+          services.rustic.backups.nix-minecraft.paths = [ config.services.minecraft-servers.dataDir ];
         }
       );
     };

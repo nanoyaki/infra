@@ -90,7 +90,7 @@
       };
     };
 
-  modules.nixos.rust =
+  modules.nixos.rustic =
     { lib, config, ... }:
 
     let
@@ -119,4 +119,8 @@
         services.vaultwarden.config.DOMAIN = "https://vaultwarden.theless.one";
       };
     };
+
+  configurations.dns."theless.one" = {
+    domains."theless.one".cname.vaultwarden.value = "de01";
+  };
 }

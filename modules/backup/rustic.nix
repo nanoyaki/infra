@@ -1,8 +1,14 @@
 { config, ... }:
 
 {
+  configurations.nixos.sentinel = {
+    imports = [ config.modules.nixos.rustic ];
+  };
+
   configurations.nixos.thelessone = {
     imports = [ config.modules.nixos.rustic ];
+
+    services.rustic.basePath = "/mnt/raid/backup.d";
   };
 
   modules.nixos.rustic =

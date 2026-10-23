@@ -145,58 +145,40 @@
     };
   };
 
-  configurations.nixos.thelessnas = {
-    networking.hostId = "23d2908a";
-    networking.hostName = "thelessnas";
+  configurations.nixos.thelessnas = _: {
+    networking = {
+      hostId = "23d2908a";
+      hostName = "thelessnas";
 
-    networking.defaultGateway = {
-      address = "10.0.0.1";
-      interface = "enp6s0";
+      useDHCP = false;
+      dhcpcd.enable = false;
+      useNetworkd = true;
     };
 
-    networking.defaultGateway6 = {
-      address = "fe80::6b4:feff:fe15:19e5";
-      interface = "enp6s0";
+    systemd.network.enable = true;
+    systemd.network.links."10-wan" = {
+      matchConfig.PermanentMACAddress = "f4:b5:20:6d:f2:c5";
+      linkConfig.Name = "wan0";
     };
 
-    networking.interfaces.enp6s0 = {
-      ipv6.addresses = [
-        {
-          address = "fd1e:5501:7e00::3";
-          prefixLength = 64;
-        }
-        {
-          address = "2001:4bb8:1cf:ff47::1e5:5017:e003";
-          prefixLength = 64;
-        }
+    systemd.network.networks."10-wan" = {
+      matchConfig.Name = "wan0";
+
+      address = [
+        "10.0.0.6/24"
+        "fd1e:5501:7e00::3/64"
+        "2001:4bb8:1be:7ed9::1e5:5017:e003/64"
       ];
 
-      ipv6.routes = [
-        {
-          address = "fd1e:5501:7e00::";
-          prefixLength = 64;
-          via = "fe80::6b4:feff:fe15:19e5";
-        }
-        {
-          address = "2001:4bb8:1cf:ff47::";
-          prefixLength = 64;
-          via = "fe80::6b4:feff:fe15:19e5";
-        }
+      routes = [
+        { Gateway = "10.0.0.1"; }
+        { Gateway = "fe80::6b4:feff:fe15:19e5"; }
       ];
 
-      ipv4.addresses = [
-        {
-          address = "10.0.0.6";
-          prefixLength = 24;
-        }
-      ];
+      networkConfig.DHCP = "no";
+      networkConfig.IPv6AcceptRA = false;
 
-      ipv4.routes = [
-        {
-          address = "10.0.0.0";
-          prefixLength = 24;
-        }
-      ];
+      linkConfig.RequiredForOnline = "routable";
     };
   };
 
@@ -206,56 +188,33 @@
       hostName = "thelessone";
       domain = "theless.one";
       fqdn = "at01.theless.one";
+
+      networkmanager.enable = false;
+      useDHCP = false;
+      dhcpcd.enable = false;
+      useNetworkd = true;
     };
 
-    networking.interfaces.enp9s0 = {
-      ipv6.addresses = [
-        {
-          address = "fd1e:5501:7e00::2";
-          prefixLength = 64;
-        }
-        {
-          address = "2001:4bb8:1be:7ed9::1e5:5017:e002";
-          prefixLength = 64;
-        }
-      ];
-
-      ipv6.routes = [
-        {
-          address = "fd1e:5501:7e00::";
-          prefixLength = 64;
-          via = "fe80::6b4:feff:fe15:19e5";
-        }
-        {
-          address = "2001:4bb8:1be:7ed9::";
-          prefixLength = 64;
-          via = "fe80::6b4:feff:fe15:19e5";
-        }
-      ];
-
-      ipv4.addresses = [
-        {
-          address = "10.0.0.5";
-          prefixLength = 24;
-        }
-      ];
-
-      ipv4.routes = [
-        {
-          address = "10.0.0.0";
-          prefixLength = 24;
-        }
-      ];
+    systemd.network.links."10-wan" = {
+      matchConfig.PermanentMACAddress = "10:ff:e0:80:2c:8d";
+      linkConfig.Name = "wan0";
     };
 
-    networking.defaultGateway = {
-      address = "10.0.0.1";
-      interface = "enp9s0";
-    };
+    systemd.network.networks."10-wan" = {
+      matchConfig.Name = "wan0";
 
-    networking.defaultGateway6 = {
-      address = "fe80::6b4:feff:fe15:19e5";
-      interface = "enp9s0";
+      address = [
+        "10.0.0.5/24"
+        "fd1e:5501:7e00::2/64"
+        "2001:4bb8:1be:7ed9::1e5:5017:e002/64"
+      ];
+      routes = [
+        { Gateway = "10.0.0.1"; }
+        { Gateway = "fe80::6b4:feff:fe15:19e5"; }
+      ];
+
+      networkConfig.DHCP = "no";
+      linkConfig.RequiredForOnline = "routable";
     };
   };
 

@@ -85,7 +85,9 @@
             services.caddy.virtualHosts."prowlarr.theless.one".extraConfig = ''
               import tailnet
 
-              reverse_proxy 127.0.0.1:${toString config.services.prowlarr.settings.server.port}
+              reverse_proxy ${
+                if (options ? vpnNamespaces) then "192.168.15.1" else "127.0.0.1"
+              }:${toString config.services.prowlarr.settings.server.port}
 
               import default_error_handler
             '';

@@ -66,15 +66,10 @@
     };
 
   modules.nixos.caddy =
-    {
-      lib,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) optionalAttrs mkIf;
+      inherit (lib) mkIf;
     in
 
     {
@@ -113,16 +108,10 @@
     };
 
   modules.nixos.sops =
-    {
-      lib,
-      pkgs,
-      options,
-      config,
-      ...
-    }:
+    { lib, config, ... }:
 
     let
-      inherit (lib) mkMerge mkIf optionalAttrs;
+      inherit (lib) mkMerge mkIf;
     in
 
     {
@@ -131,10 +120,11 @@
           sops.secrets."livekit/matrix-rtc-key".sopsFile = ./secrets.yaml;
           sops.secrets."livekit/matrix-rtc-secret".sopsFile = ./secrets.yaml;
 
-          sops.templates."livekit.keys".file = (pkgs.formats.yaml { }).generate "livekit.keys.tpl" {
-            ${config.sops.placeholder."livekit/matrix-rtc-key"} =
-              config.sops.placeholder."livekit/matrix-rtc-secret";
-          };
+          sops.templates."livekit.keys".content = ''
+            ${config.sops.placeholder."livekit/matrix-rtc-key"}: ${
+              config.sops.placeholder."livekit/matrix-rtc-secret"
+            }
+          '';
 
           services.livekit.keyFile = config.sops.templates."livekit.keys".path;
           services.lk-jwt-service.keyFile = config.sops.templates."livekit.keys".path;

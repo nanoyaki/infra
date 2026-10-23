@@ -1,10 +1,4 @@
-{ config, ... }:
-
 {
-  configurations.nixos.sentinel = {
-    imports = [ config.modules.nixos.kanidm ];
-  };
-
   modules.nixos.kanidm =
     { pkgs, config, ... }:
 
@@ -95,24 +89,17 @@
           ];
 
           extraConfig = ''
-            import default_error_handler
-
-            # Serve ACME challenges from filesystem (for NixOS ACME service)
-            handle /.well-known/acme-challenge/* {
-              root * /var/lib/acme/acme-challenge
-              file_server
-            }
-
-            # Reverse proxy everything else to kanidm (HTTPS with self-signed cert on localhost)
             reverse_proxy https://127.0.0.1:8443 {
               header_up X-Real-IP {remote_host}
               header_up X-Forwarded-For {remote_host}
               header_up X-Forwarded-Proto {scheme}
               transport http {
+                tls
                 tls_server_name id.theless.one
-                tls_insecure_skip_verify
               }
             }
+
+            import default_error_handler
           '';
         };
       };
@@ -152,10 +139,6 @@
           }
       );
     };
-
-  configurations.dns."theless.one" = {
-    domains."theless.one".cname.id.value = "de01";
-  };
 
   modules.nixos.headscale =
     { lib, config, ... }:
@@ -199,7 +182,9 @@
       config = mkIf config.services.kanidm.server.enable (mkMerge [
         {
           sops.secrets."kanidm/admin".sopsFile = ./secrets.yaml;
+          sops.secrets."kanidm/admin".owner = "kanidm";
           sops.secrets."kanidm/idm-admin".sopsFile = ./secrets.yaml;
+          sops.secrets."kanidm/idm-admin".owner = "kanidm";
 
           services.kanidm.provision = {
             adminPasswordFile = config.sops.secrets."kanidm/admin".path;
@@ -211,7 +196,13 @@
           services.kanidm.provision.systems.oauth2.media-manager.basicSecretFile =
             config.sops.secrets."kanidm/media-manager".path;
 
-          sops.secrets."kanidm/headscale".sopsFile = ./secrets.yaml;
+          users.groups.headscale-oidc = { };
+          sops.secrets."kanidm/headscale" = {
+            sopsFile = ./secrets.yaml;
+            group = "headscale-oidc";
+            mode = "0440";
+          };
+          systemd.services.kanidm.serviceConfig.SupplementaryGroups = [ "headscale-oidc" ];
           services.kanidm.provision.systems.oauth2.headscale.basicSecretFile =
             config.sops.secrets."kanidm/headscale".path;
 

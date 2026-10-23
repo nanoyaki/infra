@@ -1,39 +1,62 @@
+{ config, ... }:
+
 {
   configurations.nixos.thelessnas = {
-    boot.kernel.sysctl."net.ipv6.conf.enp4s0.accept_ra" = 0;
+    imports = [ config.modules.nixos.r8125 ];
 
-    networking.interfaces.enp4s0 = {
-      useDHCP = false;
-
-      ipv4.addresses = [ ];
-      ipv6.addresses = [
-        {
-          address = "fd1e:5517:a500::1";
-          prefixLength = 64;
-        }
-      ];
+    systemd.network.links."20-srv" = {
+      matchConfig.PermanentMACAddress = "3a:e0:4c:68:0c:9a";
+      linkConfig.Name = "srv0";
     };
 
-    networking.hosts."fd1e:5517:a500::1" = [ "thelessnas" ];
-    networking.hosts."fd1e:5517:a500::2" = [ "thelessone" ];
+    systemd.network.networks."20-srv" = {
+      matchConfig.Name = "srv0";
+
+      address = [ "fd1e:5517:a500::1/64" ];
+      networkConfig = {
+        DHCP = "no";
+        IPv6AcceptRA = false;
+        LinkLocalAddressing = "ipv6";
+      };
+
+      linkConfig.RequiredForOnline = "degraded";
+      linkConfig.MTUBytes = "9000";
+    };
   };
 
   configurations.nixos.thelessone = {
-    boot.kernel.sysctl."net.ipv6.conf.enp19s0.accept_ra" = 0;
+    imports = [ config.modules.nixos.r8125 ];
 
-    networking.interfaces.enp19s0 = {
-      useDHCP = false;
-
-      ipv4.addresses = [ ];
-      ipv6.addresses = [
-        {
-          address = "fd1e:5517:a500::2";
-          prefixLength = 64;
-        }
-      ];
+    systemd.network.links."20-nas" = {
+      matchConfig.PermanentMACAddress = "3a:e0:4c:68:0c:a4";
+      linkConfig.Name = "nas0";
     };
 
-    networking.hosts."fd1e:5517:a500::1" = [ "thelessnas" ];
-    networking.hosts."fd1e:5517:a500::2" = [ "thelessone" ];
+    systemd.network.networks."20-nas" = {
+      matchConfig.Name = "nas0";
+
+      address = [ "fd1e:5517:a500::2/64" ];
+      networkConfig = {
+        DHCP = "no";
+        IPv6AcceptRA = false;
+        LinkLocalAddressing = "ipv6";
+      };
+
+      linkConfig.RequiredForOnline = "degraded";
+      linkConfig.MTUBytes = "9000";
+    };
   };
+
+  modules.nixos.r8125 =
+    { config, ... }:
+
+    {
+      networking.hosts."fd1e:5517:a500::1" = [ "thelessnas" ];
+      networking.hosts."fd1e:5517:a500::2" = [ "thelessone" ];
+
+      services.iperf3.enable = true;
+      networking.firewall.interfaces.srv0.allowedTCPPorts = [
+        config.services.iperf3.port
+      ];
+    };
 }

@@ -59,7 +59,7 @@
       config = optionalAttrs (options ? services.valheim.enable) (
         mkIf config.services.valheim.enable {
           sops.secrets."valheim/password".sopsFile = ./secrets.yaml;
-          sops.templates."valheim.env".file = pkgs.writeEnv "valheim.env.template" {
+          sops.templates."valheim.env".file = (pkgs.formats.keyValue { }).generate "valheim.env.template" {
             VH_SERVER_PASSWORD = config.sops.placeholder."valheim/password";
           };
 

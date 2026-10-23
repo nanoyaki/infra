@@ -5,8 +5,8 @@
     imports = [ config.modules.nixos.transmission ];
 
     systemd.services.transmission.unitConfig.RequiresMountsFor = "/mnt/raid";
-    services.transmission.settings.download-dir = "/mnt/raid/arr-stack/downloads/transmission/complete";
-    services.transmission.settings.incomplete-dir = "/mnt/raid/arr-stack/downloads/transmission/incomplete";
+    services.transmission.settings.download-dir = "/mnt/raid/media-manager/download/complete";
+    services.transmission.settings.incomplete-dir = "/mnt/raid/media-manager/download/incomplete";
   };
 
   modules.nixos.transmission =
@@ -71,6 +71,19 @@
       };
     };
 
+  modules.nixos.rustic =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf (config.services.transmission.enable) {
+        services.rustic.backups.transmission.paths = [ config.services.transmission.home ];
+      };
+    };
+
   modules.nixos.acme =
     { lib, config, ... }:
 
@@ -93,7 +106,12 @@
     };
 
   modules.nixos.caddy =
-    { lib, config, ... }:
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
 
     let
       inherit (lib) mkIf;
@@ -106,7 +124,9 @@
             services.caddy.virtualHosts."transmission.theless.one".extraConfig = ''
               import tailnet
 
-              reverse_proxy 127.0.0.1:${toString config.services.transmission.settings.rpc-port}
+              reverse_proxy ${
+                if (options ? vpnNamespaces) then "192.168.15.1" else "127.0.0.1"
+              }:${toString config.services.transmission.settings.rpc-port}
 
               import default_error_handler
             '';

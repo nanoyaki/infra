@@ -4,8 +4,8 @@
   configurations.nixos.thelessone = {
     imports = [ config.modules.nixos.sabnzbd ];
 
-    services.sabnzbd.settings.misc.download_dir = "/mnt/raid/arr-stack/downloads/incomplete";
-    services.sabnzbd.settings.misc.complete_dir = "/mnt/raid/arr-stack/downloads/complete";
+    services.sabnzbd.settings.misc.download_dir = "/mnt/raid/media-manager/download/incomplete";
+    services.sabnzbd.settings.misc.complete_dir = "/mnt/raid/media-manager/download/complete";
   };
 
   modules.nixos.sabnzbd =
@@ -126,7 +126,12 @@
     };
 
   modules.nixos.caddy =
-    { lib, config, ... }:
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
 
     let
       inherit (lib) mkIf;
@@ -144,7 +149,9 @@
             services.caddy.virtualHosts."sabnzbd.theless.one".extraConfig = ''
               import tailnet
 
-              reverse_proxy 127.0.0.1:${toString config.services.sabnzbd.settings.misc.port}
+              reverse_proxy ${
+                if (options ? vpnNamespaces) then "192.168.15.1" else "127.0.0.1"
+              }:${toString config.services.sabnzbd.settings.misc.port}
 
               import default_error_handler
             '';
@@ -214,6 +221,19 @@
     {
       config = mkIf config.services.sabnzbd.enable {
         nixpkgs.allowUnfreePkgNames = [ "unrar" ];
+      };
+    };
+
+  modules.nixos.rustic =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf (config.services.sabnzbd.enable) {
+        services.rustic.backups.sabnzbd.paths = [ "/var/lib/${config.services.sabnzbd.stateDir}" ];
       };
     };
 

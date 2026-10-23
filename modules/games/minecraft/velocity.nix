@@ -110,16 +110,15 @@
     }:
 
     let
-      inherit (lib) mkIf;
+      inherit (lib) optionalAttrs mkIf;
     in
 
     {
-      config = lib.optionalAttrs (options ? services.minecraft-servers.servers.velocity) (
-        mkIf (config.services.minecraft-servers.servers.velocity.enable or false) {
-          sops.secrets."minecraft/velocity".sopsFile = ./secrets.yaml;
-
+      config = optionalAttrs (options ? services.minecraft-servers.enable) (
+        mkIf (config.services.minecraft-servers.enable or false) {
+          sops.secrets."minecraft/proxy-secret".sopsFile = ./secrets.yaml;
           services.minecraft-servers.secrets = {
-            PROXY_SECRET = config.sops.placeholder."minecraft/velocity";
+            PROXY_SECRET = config.sops.placeholder."minecraft/proxy-secret";
           };
         }
       );

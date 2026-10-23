@@ -7,9 +7,14 @@
     systemd.services.audiobookshelf.unitConfig.RequiresMountsFor = "/mnt/raid/audiobookshelf";
     fileSystems."/var/lib/audiobookshelf" = {
       device = "/mnt/raid/audiobookshelf";
-      depends = [ "/mnt/raid" ];
-      options = [ "bind" ];
       fsType = "none";
+      options = [
+        "bind"
+        "nofail"
+        "_netdev"
+        "x-systemd.automount"
+        "x-systemd.requires=mnt-raid.mount"
+      ];
     };
 
     services.rustic.backups.audiobookshelf.paths = [ "/mnt/raid/audiobookshelf" ];

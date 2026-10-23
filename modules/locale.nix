@@ -19,6 +19,8 @@
 
   configurations.nixos.thelessone = {
     time.timeZone = "Europe/Vienna";
+
+    i18n.extraLocales = [ "de_AT.UTF-8/UTF-8" ];
   };
 
   modules.nixos.server = {

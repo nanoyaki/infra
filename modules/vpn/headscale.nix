@@ -105,6 +105,21 @@
 
           policy.path = (format.generate "policy.json" cfg.policySettings).outPath;
 
+          node.expiry = 0;
+          oidc = {
+            issuer = "https://id.theless.one";
+            client_id = "8d80ec56-c0d9-45ef-8ebb-7abd0c708e76";
+            pkce.enabled = true;
+            pkce.method = "S256";
+
+            scope = [
+              "openid"
+              "profile"
+              "email"
+              "groups"
+            ];
+          };
+
           dns.magic_dns = false;
           dns.override_local_dns = false;
         };
@@ -119,25 +134,14 @@
     in
 
     {
-      config = mkIf (config.services.headscale.enable && config.services.kanidm.server.enable) {
-        # First defined in kanidm.nix
-        sops.secrets."kanidm/headscale".owner = config.services.headscale.user;
-
-        services.headscale.settings.node.expiry = 0;
-        services.headscale.settings.oidc = {
-          issuer = "https://id.theless.one/oauth2/openid/headscale/.well-known/openid-configuration";
-          client_id = "headscale";
-          client_secret_path = config.sops.secrets."kanidm/headscale".path;
-          pkce.enabled = true;
-          pkce.method = "S256";
-
-          scope = [
-            "openid"
-            "profile"
-            "email"
-            "groups"
-          ];
+      config = mkIf config.services.headscale.enable {
+        sops.secrets."headscale/oidc-secret" = {
+          owner = config.services.headscale.user;
+          sopsFile = ./secrets.yaml;
         };
+
+        services.headscale.settings.oidc.client_secret_path =
+          config.sops.secrets."headscale/oidc-secret".path;
       };
     };
 

@@ -121,11 +121,11 @@
 
         systemd.services.forgejo.path = [ config.services.forgejo.package ];
         systemd.services.forgejo.preStart = ''
-          if ! forgejo admin auth list | grep -q Kanidm; then
+          if ! forgejo admin auth list | grep -q "Pocket ID"; then
             forgejo admin auth add-oauth \
-              --name "Kanidm" \
+              --name "Pocket ID" \
               --provider "openidConnect" \
-              --key "forgejo" \
+              --key "64a97aa0-e8f2-4b22-935e-73ac2d5cf8bc" \
               --secret "$(cat ${config.sops.secrets."forgejo/oidc-secret".path})" \
               --auto-discover-url "https://id.theless.one/.well-known/openid-configuration" \
               --scopes "openid email profile" \
@@ -164,6 +164,22 @@
           WEBMASTER_EMAIL = "contact@nanoyaki.space";
           DIFFICULTY = 8;
         };
+      };
+    };
+
+  modules.nixos.rustic =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.forgejo.enable {
+        # FIXME: remote backup
+        services.rustic.backups.forgejo.paths = [
+          config.services.forgejo.stateDir
+        ];
       };
     };
 
