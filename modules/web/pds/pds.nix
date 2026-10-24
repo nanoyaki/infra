@@ -46,18 +46,11 @@
     {
       config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
         mkIf (config.domains.nanoyaki-space.enable && config.services.bluesky-pds.enable) {
-          services.caddy.virtualHosts."pds.nanoyaki.space" = {
-            listenAddresses = [
-              "0.0.0.0"
-              "::"
-            ];
+          services.caddy.virtualHosts."pds.nanoyaki.space".extraConfig = ''
+            reverse_proxy 127.0.0.1:${toString config.services.bluesky-pds.settings.PDS_PORT}
 
-            extraConfig = ''
-              import default_error_handler
-
-              reverse_proxy 127.0.0.1:${toString config.services.bluesky-pds.settings.PDS_PORT}
-            '';
-          };
+            import default_error_handler
+          '';
         }
       );
     };

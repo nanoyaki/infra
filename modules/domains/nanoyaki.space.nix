@@ -179,19 +179,12 @@
             (config.domains.nanoyaki-space.enable or false) && (config.services.nanoyaki-space.enable or false)
           )
           {
-            services.caddy.virtualHosts."nanoyaki.space" = {
-              listenAddresses = [
-                "0.0.0.0"
-                "::"
-              ];
+            services.caddy.virtualHosts."nanoyaki.space".extraConfig = ''
+              rewrite / /v1
+              reverse_proxy 127.0.0.1:8080
 
-              extraConfig = ''
-                import default_error_handler
-
-                rewrite /v1{uri}
-                reverse_proxy 127.0.0.1:8080
-              '';
-            };
+              import default_error_handler
+            '';
           };
     };
 

@@ -90,13 +90,13 @@
             services.caddy.virtualHosts."immich.theless.one".extraConfig = ''
               import tailnet
 
-              reverse_proxy 127.0.0.1:${toString config.services.immich.port}
+              reverse_proxy [::1]:${toString config.services.immich.port}
 
               import default_error_handler
             '';
 
             services.caddy.virtualHosts."images.theless.one".extraConfig = ''
-              reverse_proxy 127.0.0.1:${toString config.services.immich-public-proxy.port}
+              reverse_proxy [::1]:${toString config.services.immich-public-proxy.port}
 
               import default_error_handler
             '';

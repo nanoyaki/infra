@@ -4,8 +4,8 @@
   configurations.nixos.thelessone = {
     imports = [ config.modules.nixos.sabnzbd ];
 
-    services.sabnzbd.settings.misc.download_dir = "/mnt/raid/media-manager/download/incomplete";
-    services.sabnzbd.settings.misc.complete_dir = "/mnt/raid/media-manager/download/complete";
+    services.sabnzbd.settings.misc.download_dir = "/mnt/raid/download/nzbs/incomplete";
+    services.sabnzbd.settings.misc.complete_dir = "/mnt/raid/download/nzbs/complete";
   };
 
   modules.nixos.sabnzbd =
@@ -97,8 +97,9 @@
                   priority = 0;
                 };
 
-                media-manager.order = 1;
-                prowlarr.order = 2;
+                prowlarr.order = 1;
+                sonarr.order = 2;
+                radarr.order = 3;
               };
         };
       };

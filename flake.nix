@@ -26,13 +26,15 @@
       url = "github:denful/import-tree";
     };
     media-manager = {
-      url = "github:maxdorninger/MediaManager";
+      url = "github:melluh/MediaManager";
       flake = false;
     };
     mediamanager-nix = {
       url = "github:strangeglyph/mediamanager-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.media-manager.follows = "media-manager";
+      inputs = {
+        media-manager.follows = "media-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     nanoyaki-space = {
       url = "git+https://git.theless.one/nanoyaki/nanoyaki.space.git?ref=refs/tags/v1.0.0";

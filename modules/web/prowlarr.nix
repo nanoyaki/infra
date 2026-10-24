@@ -21,7 +21,7 @@
 
     {
       config = mkIf config.services.prowlarr.enable {
-        systemd.services.media-manager.vpnConfinement = {
+        systemd.services.prowlarr.vpnConfinement = {
           enable = true;
           vpnNamespace = "wg";
         };

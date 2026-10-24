@@ -5,8 +5,8 @@
     imports = [ config.modules.nixos.transmission ];
 
     systemd.services.transmission.unitConfig.RequiresMountsFor = "/mnt/raid";
-    services.transmission.settings.download-dir = "/mnt/raid/media-manager/download/complete";
-    services.transmission.settings.incomplete-dir = "/mnt/raid/media-manager/download/incomplete";
+    services.transmission.settings.download-dir = "/mnt/raid/download/torrents/complete";
+    services.transmission.settings.incomplete-dir = "/mnt/raid/download/torrents/incomplete";
   };
 
   modules.nixos.transmission =

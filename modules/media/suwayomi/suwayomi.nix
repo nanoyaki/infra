@@ -26,6 +26,7 @@
         filterAttrs
         nameValuePair
         mapAttrs'
+        optionalAttrs
         ;
 
       inherit (builtins) attrNames;
@@ -51,6 +52,11 @@
             "Kareadita/tach-extension"
             "Suwayomi/tachiyomi-extension"
           ];
+        }
+        // optionalAttrs config.services.flaresolverr.enable {
+          flareSolverrEnabled = true;
+          flareSolverrUrl = "http://localhost:8191";
+          flareSolverrSessionName = "suwayomi-${toString port}";
         };
       };
     in
@@ -219,7 +225,10 @@
       };
 
       config = {
-        nixpkgs.overlays = [ self.overlays.suwayomi-webui ];
+        nixpkgs.overlays = [
+          self.overlays.suwayomi-server
+          self.overlays.suwayomi-webui
+        ];
 
         services.suwayomi = {
           package = pkgs.suwayomi-server;
@@ -247,6 +256,7 @@
         systemd.tmpfiles.settings = mapAttrs' (
           iName: iCfg:
           nameValuePair "10-suwayomi-${iName}" {
+            ${iCfg.settings.server.rootDir} = dirCfg;
             "${iCfg.settings.server.rootDir}/.cache/suwayomi" = dirCfg;
             ${iCfg.settings.server.downloadsPath} = dirCfg;
             ${iCfg.settings.server.localSourcePath} = dirCfg;
@@ -273,7 +283,10 @@
             preStart = ''
               rm -rf "${rootDir}/webUI"
               ln -sf "${pkgs.suwayomi-webui}/share/suwayomi-webui" "${rootDir}/webUI"
-              rm "${rootDir}/server.conf"
+
+              if [ -f "${rootDir}/server.conf" ]; then
+                rm "${rootDir}/server.conf"
+              fi
               install -m640 "${confPath}" "${rootDir}/server.conf"
             '';
 

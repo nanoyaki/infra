@@ -6,7 +6,7 @@
   };
 
   modules.nixos.forgejo =
-    { config, ... }:
+    { pkgs, config, ... }:
 
     let
       cfg = config.services.forgejo;
@@ -23,6 +23,7 @@
 
       services.forgejo = {
         enable = true;
+        package = pkgs.forgejo;
         lfs.enable = true;
 
         user = "git";
@@ -121,15 +122,15 @@
 
         systemd.services.forgejo.path = [ config.services.forgejo.package ];
         systemd.services.forgejo.preStart = ''
-          if ! forgejo admin auth list | grep -q "Pocket ID"; then
+          if ! forgejo admin auth list | grep -q "PocketID"; then
             forgejo admin auth add-oauth \
-              --name "Pocket ID" \
+              --name "PocketID" \
               --provider "openidConnect" \
               --key "64a97aa0-e8f2-4b22-935e-73ac2d5cf8bc" \
               --secret "$(cat ${config.sops.secrets."forgejo/oidc-secret".path})" \
               --auto-discover-url "https://id.theless.one/.well-known/openid-configuration" \
               --scopes "openid email profile" \
-              --icon-url "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kanidm.svg" \
+              --icon-url "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/pocket-id.svg" \
               --skip-local-2fa \
               --attribute-ssh-public-key "sshpubkey" \
               --admin-group "forgejo_admin" \

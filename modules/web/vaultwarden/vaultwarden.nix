@@ -9,7 +9,7 @@
     services.vaultwarden = {
       enable = true;
       dbBackend = "sqlite";
-      backupDir = "/var/backup/vaultwarden";
+      backupDir = "/var/backup/builtin-vaultwarden";
 
       config = {
         ROCKET_ADDRESS = "127.0.0.1";

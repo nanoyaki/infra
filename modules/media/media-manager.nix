@@ -1,4 +1,8 @@
-{ inputs, config, ... }:
+{
+  inputs,
+  # config,
+  ...
+}:
 
 {
   flake-file.inputs = {
@@ -8,50 +12,50 @@
     mediamanager-nix.url = "github:strangeglyph/mediamanager-nix";
   };
 
-  configurations.nixos.thelessone =
-    let
-      flakeCfg = config;
-    in
-
-    { config, ... }:
-
-    let
-      inherit (config.services.media-manager) dataDir;
-    in
-
-    {
-      imports = [ flakeCfg.modules.nixos.media-manager ];
-
-      services.media-manager.dataDir = "/mnt/raid/media-manager";
-      services.media-manager.settings = {
-        misc.image_directory = "${dataDir}/images";
-        misc.tv_directory = "${dataDir}/tv";
-        misc.movie_directory = "${dataDir}/movie";
-        misc.torrent_directory = "${dataDir}/download/complete";
-
-        misc.tv_libraries = [
-          {
-            name = "Shows";
-            path = "${dataDir}/tv/regular";
-          }
-          {
-            name = "Anime";
-            path = "${dataDir}/tv/anime";
-          }
-        ];
-
-        misc.movie_libraries = [
-          {
-            name = "Movies";
-            path = "${dataDir}/movie/regular";
-          }
-          {
-            name = "Anime Movies";
-            path = "${dataDir}/movie/anime";
-          }
-        ];
-      };
-    };
+  # configurations.nixos.thelessone =
+  #   let
+  #     flakeCfg = config;
+  #   in
+  #
+  #   { config, ... }:
+  #
+  #   let
+  #     inherit (config.services.media-manager) dataDir;
+  #   in
+  #
+  #   {
+  #     imports = [ flakeCfg.modules.nixos.media-manager ];
+  #
+  #     services.media-manager.dataDir = "/mnt/raid/media-manager";
+  #     services.media-manager.settings = {
+  #       misc.image_directory = "${dataDir}/images";
+  #       misc.tv_directory = "${dataDir}/tv";
+  #       misc.movie_directory = "${dataDir}/movie";
+  #       misc.torrent_directory = "${dataDir}/download/complete";
+  #
+  #       misc.tv_libraries = [
+  #         {
+  #           name = "Shows";
+  #           path = "${dataDir}/tv/regular";
+  #         }
+  #         {
+  #           name = "Anime";
+  #           path = "${dataDir}/tv/anime";
+  #         }
+  #       ];
+  #
+  #       misc.movie_libraries = [
+  #         {
+  #           name = "Movies";
+  #           path = "${dataDir}/movie/regular";
+  #         }
+  #         {
+  #           name = "Anime Movies";
+  #           path = "${dataDir}/movie/anime";
+  #         }
+  #       ];
+  #     };
+  #   };
 
   modules.nixos.media-manager = {
     imports = [ inputs.mediamanager-nix.nixosModules.default ];
@@ -171,7 +175,7 @@
     {
       config = optionalAttrs (options ? services.media-manager.enable) (
         mkIf config.services.media-manager.enable {
-          services.rustic.backups.media-manager.paths = [ config.services.media-manager.dataDir ];
+          services.rustic.backups.media-manager.paths = [ "/var/lib/media-manager" ];
         }
       );
     };

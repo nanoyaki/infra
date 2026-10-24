@@ -82,26 +82,19 @@
 
     {
       config = mkIf config.services.kanidm.server.enable {
-        services.caddy.virtualHosts."id.theless.one" = {
-          listenAddresses = [
-            "0.0.0.0"
-            "::"
-          ];
-
-          extraConfig = ''
-            reverse_proxy https://127.0.0.1:8443 {
-              header_up X-Real-IP {remote_host}
-              header_up X-Forwarded-For {remote_host}
-              header_up X-Forwarded-Proto {scheme}
-              transport http {
-                tls
-                tls_server_name id.theless.one
-              }
+        services.caddy.virtualHosts."id.theless.one".extraConfig = ''
+          reverse_proxy https://127.0.0.1:8443 {
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            transport http {
+              tls
+              tls_server_name id.theless.one
             }
+          }
 
-            import default_error_handler
-          '';
-        };
+          import default_error_handler
+        '';
       };
     };
 

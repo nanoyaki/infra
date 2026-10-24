@@ -160,18 +160,11 @@
     {
       config = optionalAttrs (options ? domains.nanoyaki-space.enable) (
         mkIf (config.domains.nanoyaki-space.enable && config.services.headscale.enable) {
-          services.caddy.virtualHosts."headscale.nanoyaki.space" = {
-            listenAddresses = [
-              "0.0.0.0"
-              "::"
-            ];
+          services.caddy.virtualHosts."headscale.nanoyaki.space".extraConfig = ''
+            reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
 
-            extraConfig = ''
-              reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
-
-              import default_error_handler
-            '';
-          };
+            import default_error_handler
+          '';
         }
       );
     };

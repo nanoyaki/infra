@@ -97,15 +97,13 @@
         in
 
         nameValuePair profileName {
-          requires = [ "mnt-raid.mount" ];
-          after = [ "mnt-raid.mount" ];
-
           preStart = ''
             if [[ ! -d ${configs.${name}.repository.repository} ]]; then
               ${exec} init -P ${profileName} --log-level debug
             fi
           '';
 
+          unitConfig.RequiresMountsFor = cfg.basePath;
           serviceConfig = {
             ExecStart = "${exec} backup -P ${profileName} --log-level debug";
             ExecStopPost = "${exec} forget -P ${profileName} --log-level debug";
@@ -115,12 +113,13 @@
             WorkingDirectory = configDir;
             StateDirectory = "rustic";
 
-            CapabilityBoundingSet = [ "" ];
+            PrivateUsers = false;
+            CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
+
             DeviceAllow = [ "" ];
             LockPersonality = true;
             PrivateDevices = true;
             PrivateTmp = true;
-            PrivateUsers = true;
             ProtectClock = true;
             ProtectControlGroups = true;
             ProtectHome = true;
