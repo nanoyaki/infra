@@ -141,6 +141,26 @@
       };
     };
 
+  modules.nixos.acme =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config =
+        mkIf
+          (
+            config.services.caddy.enable
+            && config.services.forgejo.enable
+            && (config.domains.theless-one.enable or false)
+          )
+          {
+            services.caddy.virtualHosts."git.theless.one".useACMEHost = "theless.one";
+          };
+    };
+
   modules.nixos.caddy =
     { lib, config, ... }:
 

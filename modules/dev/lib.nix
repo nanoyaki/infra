@@ -27,7 +27,7 @@ in
   options.lib.overlays = mkOption {
     type = types.listOf overlayType;
     apply = composeManyExtensions;
-    default = { };
+    default = [ ];
   };
 
   config = {

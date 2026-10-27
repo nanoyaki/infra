@@ -153,7 +153,9 @@ in
                 );
               in
 
-              ''''\nD("${name}", REG_${toUpper entry.registrar}, DnsProvider(DSP_${toUpper entry.provider}),''\n  ${args}''\n);'';
+              ''''\nD("${name}", REG_${toUpper (replaceString "-" "_" entry.registrar)}, DnsProvider(DSP_${
+                toUpper (replaceString "-" "_" entry.provider)
+              }),''\n  ${args}''\n);'';
 
             mkCredsJson =
               credentials:

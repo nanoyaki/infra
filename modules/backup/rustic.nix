@@ -99,14 +99,14 @@
         nameValuePair profileName {
           preStart = ''
             if [[ ! -d ${configs.${name}.repository.repository} ]]; then
-              ${exec} init -P ${profileName} --log-level debug
+              ${exec} init -P ${profileName} --log-level info
             fi
           '';
 
           unitConfig.RequiresMountsFor = cfg.basePath;
           serviceConfig = {
-            ExecStart = "${exec} backup -P ${profileName} --log-level debug";
-            ExecStopPost = "${exec} forget -P ${profileName} --log-level debug";
+            ExecStart = "${exec} backup -P ${profileName} --log-level info";
+            ExecStopPost = "${exec} forget -P ${profileName} --prune --log-level info && ${exec} check -P ${profileName} --log-level info";
             Type = "oneshot";
             Restart = "no";
 

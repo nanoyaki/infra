@@ -133,12 +133,14 @@
                     apply =
                       gamerules:
 
-                      pkgs.mkGamerules {
-                        inherit gamerules;
-                        namespaced = versionAtLeast (config.package.passthru.gameVersion
-                          or (elemAt (splitString "-" config.package.version) 0)
-                        ) "1.21.11";
-                      };
+                      if gamerules != { } then
+                        pkgs.mkGamerules {
+                          inherit gamerules;
+                          version =
+                            config.package.passthru.gameVersion or (elemAt (splitString "-" config.package.version) 0);
+                        }
+                      else
+                        null;
                   };
                 };
 
@@ -155,14 +157,14 @@
                     "${config.serverProperties.level-name or "world"}/datapacks" =
                       if isList config.datapacks then
                         pkgs.linkFarmFromDrvs "datapacks" (
-                          config.datapacks ++ optional (config.gamerules != { }) config.gamerules
+                          config.datapacks ++ optional (config.gamerules != null) config.gamerules
                         )
-                      else if config.gamerules != { } then
+                      else if config.gamerules != null then
                         pkgs.symlinkJoin {
                           name = "minecraft-server-${name}-datapacks";
                           paths = [ config.datapacks ];
                           postBuild = ''
-                            ln -s "${config.gamerules.outPath}" "$out/${getName config.gamerules}"
+                            ln -s "${config.gamerules}" "$out/${getName config.gamerules}"
                           '';
                         }
                       else

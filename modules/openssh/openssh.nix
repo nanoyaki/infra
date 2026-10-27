@@ -6,7 +6,7 @@
   };
 
   modules.nixos.openssh =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
 
     {
       services.openssh = {
@@ -25,9 +25,6 @@
         };
       };
 
-      systemd.services.sshd.unitConfig.DefaultDependencies = false;
-      systemd.services.sshd.serviceConfig.Restart = "always";
-
       users.users.root.openssh.authorizedKeys.keys = [
         "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGTdis9sEaWC/dHRq6a5sTrcBQmQuDQ+OxzJQuhnx/daAAAABHNzaDo= id_nadesiko"
         "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIFRFwcPIHwwoaGk+SOQITBgdWZoLsBuYnwpiWJcf78uzAAAAC3NzaDpkZWZhdWx0 id_hasu"
@@ -36,7 +33,7 @@
       programs.ssh = {
         startAgent = true;
         agentTimeout = "1h";
-        askPassword = pkgs.openssh-askpass.outPath;
+        askPassword = lib.getExe pkgs.openssh-askpass;
         extraConfig = ''
           AddKeysToAgent yes
         '';

@@ -8,12 +8,27 @@
 }:
 
 let
-  inherit (lib) mkOption types mapAttrs;
+  inherit (lib)
+    mkOption
+    types
+    mapAttrs
+    filterAttrs
+    ;
 in
 
 {
   options.configurations.nixos = mkOption {
     type = types.lazyAttrsOf types.deferredModule;
+    apply = mapAttrs (
+      hostName: module:
+
+      inputs.nixpkgs.lib.nixosSystem {
+        modules = [
+          module
+          { networking = { inherit hostName; }; }
+        ];
+      }
+    );
     default = { };
   };
 
@@ -30,27 +45,10 @@ in
   };
 
   config = {
-    flake.nixosConfigurations = lib.mapAttrs (
-      hostName: module:
-
-      inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          module
-          { networking = { inherit hostName; }; }
-        ];
-      }
-    ) config.configurations.nixos;
+    flake.nixosConfigurations = config.configurations.nixos;
 
     perSystem =
-      {
-        lib,
-        system,
-        ...
-      }:
-
-      let
-        inherit (lib) filterAttrs;
-      in
+      { system, ... }:
 
       {
         legacyPackages.nixosPackages = mapAttrs (_host: cfg: cfg.config.system.build.toplevel) (

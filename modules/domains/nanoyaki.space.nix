@@ -158,7 +158,6 @@
             config.services.caddy.enable
             && (config.domains.nanoyaki-space.enable or false)
             && config.services.nanoyaki-space.enable
-            && config.services.bluesky-pds.enable
           )
           {
             services.caddy.virtualHosts."nanoyaki.space".useACMEHost = "nanoyaki.space";

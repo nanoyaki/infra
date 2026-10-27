@@ -100,6 +100,7 @@
                 prowlarr.order = 1;
                 sonarr.order = 2;
                 radarr.order = 3;
+                music.order = 4;
               };
         };
       };

@@ -26,7 +26,7 @@
       ];
 
       boot.extraModprobeConfig = ''
-        options xe force_probe=6021
+        options xe force_probe=e20b
       '';
 
       hardware.graphics = {

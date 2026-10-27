@@ -53,8 +53,8 @@
   "kotlin/kotlin-build-tools-impl/maven-metadata": {
    "xml": {
     "groupId": "org.jetbrains.kotlin",
-    "lastUpdated": "20261014164237",
-    "release": "2.5.0-ij263-13"
+    "lastUpdated": "20261021093910",
+    "release": "2.5.0-Beta2"
    }
   }
  },
@@ -2038,8 +2038,8 @@
   "org/jetbrains/kotlin/kotlin-build-tools-impl/maven-metadata": {
    "xml": {
     "groupId": "org.jetbrains.kotlin",
-    "lastUpdated": "20261008081232",
-    "release": "2.5.0-Beta1"
+    "lastUpdated": "20261021085502",
+    "release": "2.5.0-Beta2"
    }
   },
   "org/jetbrains/kotlinx#atomicfu-jvm/0.27.0": {

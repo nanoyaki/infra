@@ -13,8 +13,7 @@
 
         {
           gamerules,
-          # See https://minecraft.wiki/w/Game_rule#:~:text=All%20game%20rules%20have%20now%20been%20moved%20into%20a%20registry%2E
-          namespaced ? true,
+          version,
         }:
 
         let
@@ -24,26 +23,36 @@
             concatLines
             mapAttrsToList
             hasInfix
+            versionAtLeast
+            reverseList
+            attrNames
+            findFirst
+            assertMsg
             ;
 
           json = formats.json { };
+
+          meta = import ./_meta.nix;
+          packVersion = findFirst (metaVersion: versionAtLeast version metaVersion) null (
+            reverseList (attrNames meta)
+          );
+
           serialize = v: if isBool v then boolToString v else toString v;
-          qualify = name: if namespaced && !(hasInfix ":" name) then "minecraft:${name}" else name;
+          qualify =
+            name:
+
+            if versionAtLeast version "1.21.11" && !(hasInfix ":" name) then "minecraft:${name}" else name;
         in
 
         linkFarm "declarative-gamerules" {
           "pack.mcmeta" = json.generate "pack.mcmeta" {
             pack = {
               description = "Gamerules set using Nix";
-              min_format = [
-                88
-                0
-              ];
-              max_format = [
-                88
-                0
-              ];
-            };
+            }
+            // (
+              assert assertMsg (packVersion != null) "This version of minecraft does not support datapacks!";
+              meta.${packVersion}
+            );
           };
 
           "data/minecraft/tags/function/load.json" = json.generate "load.json" {

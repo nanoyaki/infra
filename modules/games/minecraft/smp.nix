@@ -52,7 +52,6 @@
                 "-XX:+AlwaysPreTouch"
                 "-XX:+DisableExplicitGC"
                 "-XX:+UseNUMA"
-                "-XX:NmethodSweepActivity=1"
                 "-XX:ReservedCodeCacheSize=400M"
                 "-XX:NonNMethodCodeHeapSize=12M"
                 "-XX:ProfiledCodeHeapSize=194M"
@@ -219,6 +218,40 @@
       );
     };
 
+  modules.nixos.tailscale =
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
+
+    let
+      inherit (lib) optionalAttrs mkIf;
+    in
+
+    {
+      config = optionalAttrs (options ? services.minecraft-servers.enable) (
+        mkIf
+          (
+            (config.services.minecraft-servers.enable or false)
+            && (config.services.minecraft-servers.servers.smp.enable or false)
+            && config.services.tailscale.enable
+          )
+          {
+            networking.firewall.interfaces.tailscale0 =
+              let
+                inherit (config.services.minecraft-servers.servers.smp.serverProperties) server-port;
+              in
+
+              {
+                allowedTCPPorts = [ server-port ];
+                allowedUDPPorts = [ server-port ];
+              };
+          }
+      );
+    };
+
   configurations.modpack.smp = {
     version = "1.21.11";
     loader = "fabric";
@@ -277,14 +310,14 @@
         service = "minecraft";
         protocol = "tcp";
         port = 25565;
-        target = "at01.theless.one.";
+        target = "de01.theless.one.";
       }
       {
         subdomain = "smp";
         service = "minecraft";
         protocol = "tcp";
         port = 25565;
-        target = "at01.theless.one.";
+        target = "de01.theless.one.";
       }
     ];
   };

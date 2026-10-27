@@ -7,8 +7,7 @@
     imports = [ config.modules.nixos.valheim ];
 
     services.valheim.worldName = "pre-v1";
-    # Turn off the server for a few weeks
-    systemd.services.valheim.enable = false;
+    systemd.services.valheim.enable = true;
   };
 
   modules.nixos.valheim = {

@@ -88,6 +88,7 @@
         optionalAttrs
         mkIf
         mkOrder
+        concatMapStringsSep
         ;
     in
 
@@ -95,21 +96,35 @@
       config = optionalAttrs (options ? services.thunderbird-autoconfig.enable) (
         mkIf
           ((config.domains.nanoyaki-space.enable or false) && config.services.thunderbird-autoconfig.enable)
-          {
-            services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
-              @thunderbird {
-                method GET
-                path /mail/config-v1.1.xml
-              }
+          (
+            let
+              settingsFile =
+                (pkgs.formats.xml { }).generate "config-v1.1.xml"
+                  config.services.thunderbird-autoconfig.settings;
 
-              handle @thunderbird {
-                try_files ${
-                  ((pkgs.formats.xml { }).generate "config-v1.1.xml" config.services.thunderbird-autoconfig.settings)
-                  .outPath
+              endpoints = [
+                "mail/config-v1.1.xml"
+                ".well-known/autoconfig/mail/config-v1.1.xml"
+                ".well-known/mail-v1.xml"
+              ];
+
+              root = pkgs.linkFarm "thunderbird-autoconfig" (
+                map (name: {
+                  inherit name;
+                  path = settingsFile;
+                }) endpoints
+              );
+            in
+            {
+              services.caddy.virtualHosts."mail.nanoyaki.space".extraConfig = mkOrder 500 ''
+                @thunderbird path ${concatMapStringsSep " " (e: "/${e}") endpoints}
+                handle @thunderbird {
+                  root * ${root}
+                  file_server
                 }
-              }
-            '';
-          }
+              '';
+            }
+          )
       );
     };
 

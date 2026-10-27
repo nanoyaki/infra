@@ -123,9 +123,11 @@
     { pkgs, ... }:
 
     {
-      packages.fail2ban = pkgs.fail2ban.overrideAttrs {
-        patches = [ ./roundcube.patch ];
-      };
+      packages.fail2ban = pkgs.fail2ban.overrideAttrs (
+        _finalAttrs: prevAttrs: {
+          patches = (prevAttrs.patches or [ ]) ++ [ ./roundcube.patch ];
+        }
+      );
     };
 
   overlays.fail2ban =

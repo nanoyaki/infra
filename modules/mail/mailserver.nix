@@ -356,11 +356,7 @@
 
   configurations.dns."nanoyaki.space" = {
     domains."nanoyaki.space" = {
-      cname.autoconfig.value = "mail";
-      cname.autodiscover.value = "mail";
-
-      cname.imap.value = "mail";
-      cname.smtp.value = "mail";
+      url301.autoconfig.target = "https://mail.nanoyaki.space";
 
       dkim = [
         {
@@ -401,10 +397,7 @@
   configurations.dns."serdexmethylpheni.date" = {
     domains."serdexmethylpheni.date" = {
       cname.mail.value = "mail.nanoyaki.space.";
-      cname.imap.value = "mail";
-      cname.smtp.value = "mail";
-      cname.autoconfig.value = "mail";
-      cname.autodiscover.value = "mail";
+      url301.autoconfig.target = "https://mail.nanoyaki.space";
 
       mx = [
         {
@@ -445,11 +438,7 @@
   configurations.dns."aslija.com" = {
     domains."aslija.com" = {
       cname.mail.value = "mail.nanoyaki.space.";
-      cname.autoconfig.value = "mail";
-      cname.autodiscover.value = "mail";
-
-      cname.imap.value = "mail";
-      cname.smtp.value = "mail";
+      url301.autoconfig.target = "https://mail.nanoyaki.space";
 
       mx = [
         {
@@ -487,15 +476,11 @@
     };
   };
 
-  configurations.dns."hanakretzer.de" = {
+  configurations.dns."hanakretzer.de" = _: {
     domains."hanakretzer.de" = {
       cname.de02.value = "mail.nanoyaki.space.";
       cname.mail.value = "mail.nanoyaki.space.";
-      cname.autoconfig.value = "mail";
-      cname.autodiscover.value = "mail";
-
-      cname.imap.value = "mail";
-      cname.smtp.value = "mail";
+      url301.autoconfig.target = "https://mail.nanoyaki.space";
 
       mx = [
         {
@@ -535,13 +520,9 @@
 
   configurations.dns."theless.one" = {
     domains."theless.one" = {
-      cname.mail.value = "mail.nanoyaki.space.";
-      cname.autoconfig.value = "mail";
-      cname.autodiscover.value = "mail";
       cname.de03.value = "mail.nanoyaki.space.";
-
-      cname.imap.value = "mail";
-      cname.smtp.value = "mail";
+      cname.mail.value = "mail.nanoyaki.space.";
+      url301.autoconfig.target = "https://mail.nanoyaki.space";
 
       mx = [
         {
@@ -554,7 +535,7 @@
       dkim = [
         {
           selector = "mail";
-          pubkey = "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA5MWwG7Tlj67eoXUI7X9tV5XSovkBP0KiFth/j+8UgceH8Oa9sM2bMqBWHnDBJh+FBEavLchthChN/e/6tPqksdf7uWU/vxs2H/bamteS0THwfQ7cA5P95ZDh5xWRJq1ixurxuI0mDqsngoFE/b0nzpuB9rJDUTV5nhAcXlyaGV/I8HS+8G89ZWQM9tygbAwru cj7qu3fl8dEDesqXhJAZ2DWAokRELDhq69EdUQ0WalLeGqVAR5o0NuSZmN4mETfxKUim/9kgle2gQV1Q58ymZELj3fCURjrfFvzgCs8+DVSbvVjnzx9x/mlQe40xRL2AGKDulQL1UXjuEDbY6nTs9/Sp5L3EAZZtInmfJJpCq42fGN+jfMN5wbTfGKCPmSdLd+BphAz2JgP7UfI67nfnfS1W6ENkSvmCeTK8v/PXH5GaIevuFaZK40iDVyNvbao X5USTaFCF09mpncWwpCQFPjOmr+rblGheO+sSRYgyd9ImDAf8uhX7dtW6DqNc7CwaeUoNw6d5b14jv7VLmcYAXmqnpszqNONf0fx/LxTGLdsZPzFgrIbXP3q8zQSpJJxDr2yK/phA5D3Hp5TQjrtuUxltIhQDQARb6iRY+e2XFbEC8yZiT0RQ3HwPc5GQURVsRxJfZtZ1U51HxbcO3qm6x9XgnJuqHXwin1W5Xo68UcCAwEAAQ==";
+          pubkey = "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA5MWwG7Tlj67eoXUI7X9tV5XSovkBP0KiFth/j+8UgceH8Oa9sM2bMqBWHnDBJh+FBEavLchthChN/e/6tPqksdf7uWU/vxs2H/bamteS0THwfQ7cA5P95ZDh5xWRJq1ixurxuI0mDqsngoFE/b0nzpuB9rJDUTV5nhAcXlyaGV/I8HS+8G89ZWQM9tygbAwrucj7qu3fl8dEDesqXhJAZ2DWAokRELDhq69EdUQ0WalLeGqVAR5o0NuSZmN4mETfxKUim/9kgle2gQV1Q58ymZELj3fCURjrfFvzgCs8+DVSbvVjnzx9x/mlQe40xRL2AGKDulQL1UXjuEDbY6nTs9/Sp5L3EAZZtInmfJJpCq42fGN+jfMN5wbTfGKCPmSdLd+BphAz2JgP7UfI67nfnfS1W6ENkSvmCeTK8v/PXH5GaIevuFaZK40iDVyNvbao X5USTaFCF09mpncWwpCQFPjOmr+rblGheO+sSRYgyd9ImDAf8uhX7dtW6DqNc7CwaeUoNw6d5b14jv7VLmcYAXmqnpszqNONf0fx/LxTGLdsZPzFgrIbXP3q8zQSpJJxDr2yK/phA5D3Hp5TQjrtuUxltIhQDQARb6iRY+e2XFbEC8yZiT0RQ3HwPc5GQURVsRxJfZtZ1U51HxbcO3qm6x9XgnJuqHXwin1W5Xo68UcCAwEAAQ==";
           keytype = "rsa";
         }
       ];

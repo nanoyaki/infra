@@ -698,7 +698,7 @@
           installPhase = ''
             runHook preInstall
 
-            mkdir -p $out/share/suwayomi-webui
+            mkdir -p $out/share
             cp -a build $out/share/suwayomi-webui
 
             runHook postInstall

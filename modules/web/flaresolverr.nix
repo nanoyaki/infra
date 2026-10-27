@@ -22,6 +22,11 @@
 
     {
       config = mkIf config.services.flaresolverr.enable {
+        systemd.services.flaresolverr.vpnConfinement = {
+          enable = true;
+          vpnNamespace = "wg";
+        };
+
         vpnNamespaces.wg.portMappings = [
           {
             from = config.services.flaresolverr.port;
