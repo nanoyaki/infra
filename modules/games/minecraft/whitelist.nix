@@ -40,6 +40,7 @@
       ash3781 = "582cec86-22e9-447f-8d69-65c4f9363534";
       CyberTari = "dc95f350-3f2f-4dc6-bc34-ae8e2b515c90";
       Vanillacoke00 = "568fa0ce-fa11-466a-bfd7-fa58604e92e8";
+      Premium_SnapChat = "9864e723-fff1-4923-833d-facadc7143c1";
     };
   };
 }
