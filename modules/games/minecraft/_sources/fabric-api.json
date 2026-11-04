@@ -1,5 +1,22 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "fabric-api-0.160.5+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/oCYG2H4L/fabric-api-0.160.5%2B26.3.jar",
+        "sha512": "494378477dd9571f49c27cc1eaee3f78f140b9d8bd860c757f453bee198fd5b8a9eee444069c595b0fb6f8cb6bc86d51ccddbcec8d782fd46ef2fb1d9ac22f16"
+      },
+      "0_165_2_26_3": {
+        "name": "fabric-api-0.165.2+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/nJlcvFfj/fabric-api-0.165.2%2B26.3.jar",
+        "sha512": "21ce87863ed73c4c871e072f13c5a7b00bd148a098c5064a5f381479d1ddd7c54b0f40ef7d17ce2ae5712deb647c5fcaf12cb72fb663fe8d958188e870b33de0"
+      },
+      "0_160_5_26_3": {
+        "name": "fabric-api-0.160.5+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/oCYG2H4L/fabric-api-0.160.5%2B26.3.jar",
+        "sha512": "494378477dd9571f49c27cc1eaee3f78f140b9d8bd860c757f453bee198fd5b8a9eee444069c595b0fb6f8cb6bc86d51ccddbcec8d782fd46ef2fb1d9ac22f16"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "fabric-api-0.139.4+1.21.11.jar",

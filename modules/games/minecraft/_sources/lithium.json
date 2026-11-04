@@ -1,5 +1,17 @@
 {
   "quilt": {
+    "26_3": {
+      "latest": {
+        "name": "lithium-fabric-0.26.1+mc26.3.jar",
+        "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/WXHRsMRl/lithium-fabric-0.26.1%2Bmc26.3.jar",
+        "sha512": "acbb9b037a203f005e03a20bf1d9866019384abb5ad27664808a12b919639a2501ecb52f8f0d77d27e1409935b0dbdbb70e01ac466480c0ae421ee403f649c59"
+      },
+      "mc26_3_0_26_1_fabric": {
+        "name": "lithium-fabric-0.26.1+mc26.3.jar",
+        "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/WXHRsMRl/lithium-fabric-0.26.1%2Bmc26.3.jar",
+        "sha512": "acbb9b037a203f005e03a20bf1d9866019384abb5ad27664808a12b919639a2501ecb52f8f0d77d27e1409935b0dbdbb70e01ac466480c0ae421ee403f649c59"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "lithium-fabric-0.21.0+mc1.21.11.jar",
@@ -9,6 +21,18 @@
     }
   },
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "lithium-fabric-0.26.1+mc26.3.jar",
+        "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/WXHRsMRl/lithium-fabric-0.26.1%2Bmc26.3.jar",
+        "sha512": "acbb9b037a203f005e03a20bf1d9866019384abb5ad27664808a12b919639a2501ecb52f8f0d77d27e1409935b0dbdbb70e01ac466480c0ae421ee403f649c59"
+      },
+      "mc26_3_0_26_1_fabric": {
+        "name": "lithium-fabric-0.26.1+mc26.3.jar",
+        "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/WXHRsMRl/lithium-fabric-0.26.1%2Bmc26.3.jar",
+        "sha512": "acbb9b037a203f005e03a20bf1d9866019384abb5ad27664808a12b919639a2501ecb52f8f0d77d27e1409935b0dbdbb70e01ac466480c0ae421ee403f649c59"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "lithium-fabric-0.21.0+mc1.21.11.jar",

@@ -111,15 +111,18 @@
 
   perSystem =
     { system, ... }:
+
     let
       inherit (inputs.nixpkgs) lib;
       inherit (lib) getName concatLists mapAttrsToList;
     in
+
     {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfreePredicate =
           pkg:
+
           builtins.elem (getName pkg) (
             concatLists (
               mapAttrsToList (

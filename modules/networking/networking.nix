@@ -7,32 +7,31 @@
       hostName = "sentinel";
       domain = "nanoyaki.space";
       fqdn = "nanoyaki.space";
+
+      useDHCP = false;
+      dhcpcd.enable = false;
+      useNetworkd = true;
     };
 
-    networking.interfaces.ens6 = {
-      ipv6.addresses = [
-        {
-          address = "2a01:239:454:9300::1";
-          prefixLength = 64;
-        }
+    systemd.network.links."10-wan" = {
+      matchConfig.PermanentMACAddress = "02:01:3a:28:4e:82";
+      linkConfig.Name = "wan0";
+    };
+
+    systemd.network.networks."10-wan" = {
+      matchConfig.Name = "wan0";
+
+      address = [
+        "85.215.152.236/32"
+        "2a01:239:454:9300::1/64"
+      ];
+      routes = [
+        { Gateway = "85.215.152.1"; }
+        { Gateway = "fe80::1"; }
       ];
 
-      ipv4.addresses = [
-        {
-          address = "85.215.152.236";
-          prefixLength = 32;
-        }
-      ];
-    };
-
-    networking.defaultGateway = {
-      address = "85.215.152.1";
-      interface = "ens6";
-    };
-
-    networking.defaultGateway6 = {
-      address = "fe80::1";
-      interface = "ens6";
+      networkConfig.DHCP = "no";
+      linkConfig.RequiredForOnline = "routable";
     };
   };
 
@@ -55,10 +54,10 @@
     domains."theless.one" = {
       cname.de01.value = "nanoyaki.space.";
 
-      a."@".address = "93.111.148.101";
-      a."*".address = "93.111.148.101";
-      aaaa."@".address = "2001:4bb8:1be:7ed9:0:1e5:5017:e002";
-      aaaa."*".address = "2001:4bb8:1be:7ed9:0:1e5:5017:e002";
+      a."@".address = "46.75.249.26";
+      a."*".address = "46.75.249.26";
+      aaaa."@".address = "2001:4bb8:1db:7fae:0:1e5:5017:e002";
+      aaaa."*".address = "2001:4bb8:1db:7fae:0:1e5:5017:e002";
       cname.at01.value = "@";
       alias.at02.value = "ao4s0dnu2d2vzzc6.myfritz.net.";
 
@@ -73,32 +72,31 @@
       hostName = "sumire";
       domain = "serdexmethylpheni.date";
       fqdn = "serdexmethylpheni.date";
+
+      useDHCP = false;
+      dhcpcd.enable = false;
+      useNetworkd = true;
     };
 
-    networking.interfaces.ens18 = {
-      ipv6.addresses = [
-        {
-          address = "2a0f:6284:4300:101::110d";
-          prefixLength = 64;
-        }
+    systemd.network.links."10-wan" = {
+      matchConfig.PermanentMACAddress = "ac:28:22:04:bd:de";
+      linkConfig.Name = "wan0";
+    };
+
+    systemd.network.networks."10-wan" = {
+      matchConfig.Name = "wan0";
+
+      address = [
+        "5.175.180.4/32"
+        "2a0f:6284:4300:101::110d/64"
+      ];
+      routes = [
+        { Gateway = "5.175.180.1"; }
+        { Gateway = "fe80::1"; }
       ];
 
-      ipv4.addresses = [
-        {
-          address = "5.175.180.4";
-          prefixLength = 32;
-        }
-      ];
-    };
-
-    networking.defaultGateway = {
-      address = "5.175.180.1";
-      interface = "ens18";
-    };
-
-    networking.defaultGateway6 = {
-      address = "fe80::1";
-      interface = "ens18";
+      networkConfig.DHCP = "no";
+      linkConfig.RequiredForOnline = "routable";
     };
   };
 
@@ -116,32 +114,31 @@
       hostName = "tubaki";
       domain = "nanoyaki.space";
       fqdn = "mail.nanoyaki.space";
+
+      useDHCP = false;
+      dhcpcd.enable = false;
+      useNetworkd = true;
     };
 
-    networking.interfaces.ens6 = {
-      ipv6.addresses = [
-        {
-          address = "2a01:239:43e:2c00::1";
-          prefixLength = 64;
-        }
+    systemd.network.links."10-wan" = {
+      matchConfig.PermanentMACAddress = "02:01:4c:24:0a:97";
+      linkConfig.Name = "wan0";
+    };
+
+    systemd.network.networks."10-wan" = {
+      matchConfig.Name = "wan0";
+
+      address = [
+        "31.70.93.127/32"
+        "2a01:239:43e:2c00::1/64"
+      ];
+      routes = [
+        { Gateway = "31.70.93.1"; }
+        { Gateway = "fe80::1"; }
       ];
 
-      ipv4.addresses = [
-        {
-          address = "31.70.93.127";
-          prefixLength = 32;
-        }
-      ];
-    };
-
-    networking.defaultGateway = {
-      address = "31.70.93.1";
-      interface = "ens6";
-    };
-
-    networking.defaultGateway6 = {
-      address = "fe80::1";
-      interface = "ens6";
+      networkConfig.DHCP = "no";
+      linkConfig.RequiredForOnline = "routable";
     };
   };
 
@@ -167,17 +164,19 @@
       address = [
         "10.0.0.6/24"
         "fd1e:5501:7e00::3/64"
-        "2001:4bb8:1be:7ed9::1e5:5017:e003/64"
       ];
-
       routes = [
         { Gateway = "10.0.0.1"; }
         { Gateway = "fe80::6b4:feff:fe15:19e5"; }
       ];
 
-      networkConfig.DHCP = "no";
-      networkConfig.IPv6AcceptRA = false;
+      networkConfig = {
+        DHCP = "no";
+        IPv6AcceptRA = true;
+        IPv6PrivacyExtensions = true;
+      };
 
+      ipv6AcceptRAConfig.Token = "::1e5:5017:e003/64";
       linkConfig.RequiredForOnline = "routable";
     };
   };
@@ -206,14 +205,17 @@
       address = [
         "10.0.0.5/24"
         "fd1e:5501:7e00::2/64"
-        "2001:4bb8:1be:7ed9::1e5:5017:e002/64"
       ];
       routes = [
         { Gateway = "10.0.0.1"; }
-        { Gateway = "fe80::6b4:feff:fe15:19e5"; }
       ];
 
       networkConfig.DHCP = "no";
+      networkConfig.IPv6AcceptRA = true;
+
+      ipv6AcceptRAConfig.PrefixDenyList = [ "fd1e:5501:7e00::/64" ];
+      ipv6AcceptRAConfig.Token = "::1e5:5017:e002";
+
       linkConfig.RequiredForOnline = "routable";
     };
   };

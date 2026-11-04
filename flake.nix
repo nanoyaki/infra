@@ -17,6 +17,7 @@
     };
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -26,7 +27,7 @@
       url = "github:denful/import-tree";
     };
     media-manager = {
-      url = "github:melluh/MediaManager";
+      url = "github:maxdorninger/MediaManager";
       flake = false;
     };
     mediamanager-nix = {
@@ -43,6 +44,10 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
       };
+    };
+    nix-forge = {
+      url = "github:snylonue/nix-forge";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";

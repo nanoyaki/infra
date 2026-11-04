@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "expresscarts-fabric-1.4.3+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/Xog4t7Fl/versions/qM6sKsen/expresscarts-fabric-1.4.3%2B26.3.jar",
+        "sha512": "31ff4684a49277c065b2f46adebe1ea34a4fd20a7be9508733f372cfb10e475c1e43f3ce199d23f471116219a57863e1f58456cd0fb376ab1a1741589d7e0429"
+      },
+      "1_4_3_26_3": {
+        "name": "expresscarts-fabric-1.4.3+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/Xog4t7Fl/versions/qM6sKsen/expresscarts-fabric-1.4.3%2B26.3.jar",
+        "sha512": "31ff4684a49277c065b2f46adebe1ea34a4fd20a7be9508733f372cfb10e475c1e43f3ce199d23f471116219a57863e1f58456cd0fb376ab1a1741589d7e0429"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "expresscarts-fabric-1.3.0+1.21.11.jar",

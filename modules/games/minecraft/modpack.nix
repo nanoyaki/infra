@@ -341,7 +341,7 @@ in
                     sort_by(.date_published)
                     | if $version != "latest"
                       then .[] | select(.version_number == $version)
-                      else .[0]
+                      else last
                       end
                   ' \
                   --arg version "$version"

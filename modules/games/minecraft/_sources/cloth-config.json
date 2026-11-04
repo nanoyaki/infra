@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "cloth-config-26.3.158.jar",
+        "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/eZ3xIIuk/cloth-config-26.3.158.jar",
+        "sha512": "baceff3b69ac4277831b7fc150a485e54492d987e778a33330a3b75354bcf2b3d0c968519645be919013243e766a35cf638caa418a46a9f81c9099f0728d3d03"
+      },
+      "26_3_158_fabric": {
+        "name": "cloth-config-26.3.158.jar",
+        "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/eZ3xIIuk/cloth-config-26.3.158.jar",
+        "sha512": "baceff3b69ac4277831b7fc150a485e54492d987e778a33330a3b75354bcf2b3d0c968519645be919013243e766a35cf638caa418a46a9f81c9099f0728d3d03"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "cloth-config-21.11.150-fabric.jar",

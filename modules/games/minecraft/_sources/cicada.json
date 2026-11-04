@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "cicada-lib-0.15.3+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/IwCkru1D/versions/f5sDzSl6/cicada-lib-0.15.3%2B26.3.jar",
+        "sha512": "1f716880dbadc48bf48eab069ea892b34bc2bb630160658fa48e5e2348716dd0c2966d1a4e9d1221d2b325a0f55942a3328a4f23f2f2f729eed2cc682e7c9462"
+      },
+      "0_15_3_26_3": {
+        "name": "cicada-lib-0.15.3+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/IwCkru1D/versions/f5sDzSl6/cicada-lib-0.15.3%2B26.3.jar",
+        "sha512": "1f716880dbadc48bf48eab069ea892b34bc2bb630160658fa48e5e2348716dd0c2966d1a4e9d1221d2b325a0f55942a3328a4f23f2f2f729eed2cc682e7c9462"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "cicada-lib-0.14.3+1.21.9-1.21.10.jar",

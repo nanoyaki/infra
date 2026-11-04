@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "player-roles-1.11.0.jar",
+        "url": "https://cdn.modrinth.com/data/Rt1mrUHm/versions/CMb2UHlv/player-roles-1.11.0.jar",
+        "sha512": "9791abedb656e025dc81cf2831f8f3fe125f06daad947fd69c9669bad5b795d7a1caa613e543e5a42b0c6505dd3b950fcaef3b013a00f7c8a7d7825697380bb5"
+      },
+      "1_11_0_26_3": {
+        "name": "player-roles-1.11.0.jar",
+        "url": "https://cdn.modrinth.com/data/Rt1mrUHm/versions/CMb2UHlv/player-roles-1.11.0.jar",
+        "sha512": "9791abedb656e025dc81cf2831f8f3fe125f06daad947fd69c9669bad5b795d7a1caa613e543e5a42b0c6505dd3b950fcaef3b013a00f7c8a7d7825697380bb5"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "player-roles-1.8.0.jar",

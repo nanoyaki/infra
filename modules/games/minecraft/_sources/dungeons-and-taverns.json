@@ -1,5 +1,17 @@
 {
   "datapack": {
+    "26_3": {
+      "latest": {
+        "name": "Dungeons-and-Taverns-v6.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
+        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
+      },
+      "6": {
+        "name": "Dungeons-and-Taverns-v6.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
+        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "Dungeons-and-Taverns-v5.1.0.zip",

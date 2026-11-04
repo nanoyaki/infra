@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "bluemapsignmarkers-26.3-1.0.1.88-beta.jar",
+        "url": "https://cdn.modrinth.com/data/i5ZtmNIW/versions/bl7NEtya/bluemapsignmarkers-26.3-1.0.1.88-beta.jar",
+        "sha512": "cf6de212b1bdf9b057ed5a34f817c9e12aa2361e9783a0e3bd7b83ce3029b005615c2a6b52f739171c27f60d587bddf52e83ace4850a2ea4c291acf7aad3c5a5"
+      },
+      "26_3_1_0_1_88_beta": {
+        "name": "bluemapsignmarkers-26.3-1.0.1.88-beta.jar",
+        "url": "https://cdn.modrinth.com/data/i5ZtmNIW/versions/bl7NEtya/bluemapsignmarkers-26.3-1.0.1.88-beta.jar",
+        "sha512": "cf6de212b1bdf9b057ed5a34f817c9e12aa2361e9783a0e3bd7b83ce3029b005615c2a6b52f739171c27f60d587bddf52e83ace4850a2ea4c291acf7aad3c5a5"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "bluemapsignmarkers-1.21.11-0.15.0.67-alpha.jar",

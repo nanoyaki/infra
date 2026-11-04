@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "RoughlyEnoughItems-26.3.823.jar",
+        "url": "https://cdn.modrinth.com/data/nfn13YXA/versions/ePn2dRJ1/RoughlyEnoughItems-26.3.823.jar",
+        "sha512": "d77b276ca5a6bbadb7ea10f6b566f8164266f1fdca929b6fd02d2228dc3f5d34376c3278a463daa1380e0972118f8a16cbb40077df64fcf936b3ad07da850af2"
+      },
+      "26_3_823_fabric": {
+        "name": "RoughlyEnoughItems-26.3.823.jar",
+        "url": "https://cdn.modrinth.com/data/nfn13YXA/versions/ePn2dRJ1/RoughlyEnoughItems-26.3.823.jar",
+        "sha512": "d77b276ca5a6bbadb7ea10f6b566f8164266f1fdca929b6fd02d2228dc3f5d34376c3278a463daa1380e0972118f8a16cbb40077df64fcf936b3ad07da850af2"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "RoughlyEnoughItems-21.11.814-fabric.jar",

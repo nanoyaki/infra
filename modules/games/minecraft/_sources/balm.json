@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "balm-fabric-26.3-26.3.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/fPwhz0pb/balm-fabric-26.3-26.3.0.1.jar",
+        "sha512": "e3320cf84ace6aac08cc6493cebbe6ad5ec0c21b7f747a766105d63e1d123f2dee64f05c02d3cebce85d43d9457210d3d15666a01f435dd22371da6dc5794acc"
+      },
+      "26_3_0_1_fabric_26_3": {
+        "name": "balm-fabric-26.3-26.3.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/fPwhz0pb/balm-fabric-26.3-26.3.0.1.jar",
+        "sha512": "e3320cf84ace6aac08cc6493cebbe6ad5ec0c21b7f747a766105d63e1d123f2dee64f05c02d3cebce85d43d9457210d3d15666a01f435dd22371da6dc5794acc"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "balm-fabric-1.21.11-21.11.2.jar",

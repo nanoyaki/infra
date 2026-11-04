@@ -1,5 +1,29 @@
 {
-  "quilt": {
+  "fabric": {
+    "26_3-rc-1": {
+      "latest": {
+        "name": "image2map-0.15.0+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/13RpG7dA/versions/RLSKXT7Y/image2map-0.15.0%2B26.3.jar",
+        "sha512": "110510544ef105778ad7efd15f676dcfcfa7f80c7adc902370b4c27a34edf6333dbcc7b7a120e6ff928fe989b5ae3864a44062b170e96aa3e97057b1750abadd"
+      },
+      "0_15_0_26_3": {
+        "name": "image2map-0.15.0+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/13RpG7dA/versions/RLSKXT7Y/image2map-0.15.0%2B26.3.jar",
+        "sha512": "110510544ef105778ad7efd15f676dcfcfa7f80c7adc902370b4c27a34edf6333dbcc7b7a120e6ff928fe989b5ae3864a44062b170e96aa3e97057b1750abadd"
+      }
+    },
+    "26_3": {
+      "latest": {
+        "name": "image2map-0.15.0+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/13RpG7dA/versions/RLSKXT7Y/image2map-0.15.0%2B26.3.jar",
+        "sha512": "110510544ef105778ad7efd15f676dcfcfa7f80c7adc902370b4c27a34edf6333dbcc7b7a120e6ff928fe989b5ae3864a44062b170e96aa3e97057b1750abadd"
+      },
+      "0_15_0_26_3": {
+        "name": "image2map-0.15.0+26.3.jar",
+        "url": "https://cdn.modrinth.com/data/13RpG7dA/versions/RLSKXT7Y/image2map-0.15.0%2B26.3.jar",
+        "sha512": "110510544ef105778ad7efd15f676dcfcfa7f80c7adc902370b4c27a34edf6333dbcc7b7a120e6ff928fe989b5ae3864a44062b170e96aa3e97057b1750abadd"
+      }
+    },
     "1_21_11-rc3": {
       "latest": {
         "name": "image2map-0.12.0+1.21.11.jar",
@@ -15,7 +39,7 @@
       }
     }
   },
-  "fabric": {
+  "quilt": {
     "1_21_11-rc3": {
       "latest": {
         "name": "image2map-0.12.0+1.21.11.jar",

@@ -1,5 +1,29 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/2wydyF7u/c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "sha512": "5ccb9ab7e6e6fd55cbc4ed5b60906cb302a3f36b85d77c3b685e7d4b6d30cd1299f138ffaf1a265141c3f0fbe34a3968275c99d0d36beb1e8e54d30aed47d434"
+      },
+      "0_4_2_alpha_0_84_26_3_rc_3": {
+        "name": "c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/2wydyF7u/c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "sha512": "5ccb9ab7e6e6fd55cbc4ed5b60906cb302a3f36b85d77c3b685e7d4b6d30cd1299f138ffaf1a265141c3f0fbe34a3968275c99d0d36beb1e8e54d30aed47d434"
+      }
+    },
+    "26_3-rc-3": {
+      "latest": {
+        "name": "c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/2wydyF7u/c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "sha512": "5ccb9ab7e6e6fd55cbc4ed5b60906cb302a3f36b85d77c3b685e7d4b6d30cd1299f138ffaf1a265141c3f0fbe34a3968275c99d0d36beb1e8e54d30aed47d434"
+      },
+      "0_4_2_alpha_0_84_26_3_rc_3": {
+        "name": "c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/2wydyF7u/c2me-fabric-mc26.3-rc-3-0.4.2-alpha.0.84.jar",
+        "sha512": "5ccb9ab7e6e6fd55cbc4ed5b60906cb302a3f36b85d77c3b685e7d4b6d30cd1299f138ffaf1a265141c3f0fbe34a3968275c99d0d36beb1e8e54d30aed47d434"
+      }
+    },
     "1_21_11-rc3": {
       "latest": {
         "name": "c2me-fabric-mc1.21.11-rc3-0.3.6+alpha.0.33.jar",

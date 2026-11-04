@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "netherportalfix-fabric-26.3-26.3.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/nPZr02ET/versions/RC1fmH8z/netherportalfix-fabric-26.3-26.3.0.1.jar",
+        "sha512": "3e30a398702f49e6336870951bc7d64a650a370190dbab058e927aeb6a3bf398947497ae8e1750a3b52cbcdf751d5d9b6a78896313d342d16cbe204613703bb1"
+      },
+      "26_3_0_1_fabric_26_3": {
+        "name": "netherportalfix-fabric-26.3-26.3.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/nPZr02ET/versions/RC1fmH8z/netherportalfix-fabric-26.3-26.3.0.1.jar",
+        "sha512": "3e30a398702f49e6336870951bc7d64a650a370190dbab058e927aeb6a3bf398947497ae8e1750a3b52cbcdf751d5d9b6a78896313d342d16cbe204613703bb1"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "netherportalfix-fabric-1.21.11-21.11.2.jar",

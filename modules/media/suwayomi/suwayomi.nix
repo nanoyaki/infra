@@ -496,15 +496,15 @@
 
         stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "suwayomi-server";
-          version = "2.3.2243";
+          version = "2.4.2366";
 
           strictDeps = true;
 
           src = fetchFromGitHub {
             owner = "Suwayomi";
             repo = "Suwayomi-Server";
-            tag = "v${finalAttrs.version}";
-            hash = "sha256-QKI014c7ktf6OGB1pd7gKzVGiqBGSZjpMecn2Adu3Ik=";
+            rev = "7b061be09c9b62a89a63addd11ac91c40fc2510f";
+            hash = "sha256-osZoRdVj0wTbr2EC9y4mNWgVX0HaEpoLaQgLZ2bhW04=";
           };
 
           patches = [
@@ -656,7 +656,7 @@
 
         stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "suwayomi-webui";
-          version = "20260726.01";
+          version = "20260929.01";
           revision = "3379";
 
           __structuredAttrs = true;
@@ -666,14 +666,14 @@
             owner = "Suwayomi";
             repo = "Suwayomi-WebUI";
             tag = "v${finalAttrs.version}";
-            sha256 = "sha256-1eYVgoYSBX2ZHTZUXi0TN17m1UresEfdTc4Sq8rykbU=";
+            sha256 = "sha256-qw6PU9tuzWvxuHS6JiBouHnmbMZvFcjV1mLvjUsmnug=";
           };
 
           pnpmDeps = fetchPnpmDeps {
             inherit (finalAttrs) pname version src;
             pnpm = pnpm_11;
             fetcherVersion = 4;
-            hash = "sha256-tbaNDI2kJKwriZGaSgqQAKPAB8ser53Nc6J4Jp6aqFY=";
+            hash = "sha256-LnbT0i6y+5xDmxHPcJUeaJ2c97OgW9a49GLMilk5VkM=";
           };
 
           nativeBuildInputs = [

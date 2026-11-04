@@ -1,5 +1,17 @@
 {
   "datapack": {
+    "26_3": {
+      "latest": {
+        "name": "mini-blocks-v1-8-0-mc-26-3.zip",
+        "url": "https://cdn.modrinth.com/data/sqhvLNrE/versions/zq4TtZTc/mini-blocks-v1-8-0-mc-26-3.zip",
+        "sha512": "3cd9e3f511fda74c62bddab11331fb12f3e5eaffcf06b96137e6280cb07e8183ef663a46f5dae7f1a7d997162d4c417f7db085a756a7f01370008ac61f3d2e42"
+      },
+      "v1_8_0_mc_26_3": {
+        "name": "mini-blocks-v1-8-0-mc-26-3.zip",
+        "url": "https://cdn.modrinth.com/data/sqhvLNrE/versions/zq4TtZTc/mini-blocks-v1-8-0-mc-26-3.zip",
+        "sha512": "3cd9e3f511fda74c62bddab11331fb12f3e5eaffcf06b96137e6280cb07e8183ef663a46f5dae7f1a7d997162d4c417f7db085a756a7f01370008ac61f3d2e42"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "mini-blocks-v1-6-0-mc-1-21-11.zip",

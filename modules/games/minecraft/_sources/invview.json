@@ -1,5 +1,17 @@
 {
   "quilt": {
+    "26_3": {
+      "latest": {
+        "name": "InvView-1.4.22-26.3+.jar",
+        "url": "https://cdn.modrinth.com/data/jrDKjZP7/versions/uySsk7v8/InvView-1.4.22-26.3%2B.jar",
+        "sha512": "a7e21e1833b581cfdcd7b5096c3654ab5a3f7acb8e62dcaa91b0930009063abe407fb0de6031345c0f839e958f3a1f11f9984d8c3ed43aa2bf2542000429a09f"
+      },
+      "1_4_22": {
+        "name": "InvView-1.4.22-26.3+.jar",
+        "url": "https://cdn.modrinth.com/data/jrDKjZP7/versions/uySsk7v8/InvView-1.4.22-26.3%2B.jar",
+        "sha512": "a7e21e1833b581cfdcd7b5096c3654ab5a3f7acb8e62dcaa91b0930009063abe407fb0de6031345c0f839e958f3a1f11f9984d8c3ed43aa2bf2542000429a09f"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "InvView-1.4.19-1.21.11+.jar",
@@ -9,6 +21,18 @@
     }
   },
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "InvView-1.4.22-26.3+.jar",
+        "url": "https://cdn.modrinth.com/data/jrDKjZP7/versions/uySsk7v8/InvView-1.4.22-26.3%2B.jar",
+        "sha512": "a7e21e1833b581cfdcd7b5096c3654ab5a3f7acb8e62dcaa91b0930009063abe407fb0de6031345c0f839e958f3a1f11f9984d8c3ed43aa2bf2542000429a09f"
+      },
+      "1_4_22": {
+        "name": "InvView-1.4.22-26.3+.jar",
+        "url": "https://cdn.modrinth.com/data/jrDKjZP7/versions/uySsk7v8/InvView-1.4.22-26.3%2B.jar",
+        "sha512": "a7e21e1833b581cfdcd7b5096c3654ab5a3f7acb8e62dcaa91b0930009063abe407fb0de6031345c0f839e958f3a1f11f9984d8c3ed43aa2bf2542000429a09f"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "InvView-1.4.19-1.21.11+.jar",

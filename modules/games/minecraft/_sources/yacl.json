@@ -1,5 +1,17 @@
 {
   "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
+        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
+      },
+      "3_9_6_26_3_fabric": {
+        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
+        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
+      }
+    },
     "1_21_11": {
       "latest": {
         "name": "yet_another_config_lib_v3-3.8.1+1.21.11-fabric.jar",

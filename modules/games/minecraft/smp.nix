@@ -29,11 +29,10 @@
             services.minecraft-servers.servers.smp = {
               enable = true;
               autoStart = true;
-              package = pkgs.fabricServers.fabric-1_21_11.override { jre_headless = pkgs.zulu25; };
-              managementSystem = {
-                tmux.enable = false;
-                systemd-socket.enable = true;
-              };
+              package = pkgs.fabricServers.fabric-26_3.override { jre_headless = pkgs.zulu27; };
+
+              managementSystem.tmux.enable = false;
+              managementSystem.systemd-socket.enable = true;
 
               extraStopPre = ''
                 echo "say Server restart in 10 seconds" > ${stdinSocket.path "smp"}
@@ -127,6 +126,20 @@
                     hackMessageChain = true;
                     disconnectMessage = "Please connect through the proxy.";
                     secret = "@PROXY_SECRET@";
+                  };
+                };
+
+                "config/expresscarts/config.json" = {
+                  format = pkgs.formats.json { };
+                  value = {
+                    maxMinecartSpeed = 40;
+                    waterSpeedMultiplier = 0.5;
+                    brakingEnabled = true;
+                    brakeSlowdown = 0.8;
+                    fastUnpoweredSlowdown = true;
+                    loadChunks = false;
+                    fallDamageMultiplier = 1.0;
+                    blockSpeedMultipliers = { };
                   };
                 };
               };
@@ -253,7 +266,7 @@
     };
 
   configurations.modpack.smp = {
-    version = "1.21.11";
+    version = "26.3";
     loader = "fabric";
 
     mods = {
@@ -261,7 +274,7 @@
       architectury-api.version = "latest";
       cloth-config.version = "latest";
       yacl.version = "latest";
-      fabric-api.version = "latest";
+      fabric-api.version = "0.165.2+26.3";
       fabric-language-kotlin.version = "latest";
       balm.version = "latest";
       cicada.version = "latest";
@@ -285,10 +298,7 @@
       bluemap-sign-markers.version = "latest";
       discord-mc-chat.version = "latest";
       netherportalfix.version = "latest";
-      do-a-barrel-roll.version = "latest";
-      servux.version = "latest"; # for litematica, i think
       express-carts.version = "latest";
-      carpet.version = "latest";
       rei.version = "latest";
 
       # admin
@@ -300,7 +310,6 @@
     datapacks = {
       dungeons-and-taverns.version = "latest";
       mini-blocks-datapack.version = "latest";
-      joshs-more-foods.version = "latest";
     };
   };
 

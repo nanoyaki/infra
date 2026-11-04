@@ -34,7 +34,6 @@
         mkDefault
         mkIf
         getName
-        versionAtLeast
         splitString
         ;
 
