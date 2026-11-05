@@ -99,26 +99,6 @@
               files = {
                 "server-icon.png" = "${pkgs.thelessone-minecraft-logomark}/icon.png";
 
-                "config/discord-mc-chat.json" = {
-                  format = pkgs.formats.json { };
-                  value.generic = {
-                    language = "en_us";
-                    botToken = "@DISCORDMCCHAT_BOT_TOKEN@";
-                    channelId = "1395405287984201738";
-                    adminsIds = [
-                      "1063583541641871440"
-                      "222458973876387841"
-                    ];
-
-                    avatarApi = "https://visage.surgeplay.com/bust/{player_uuid}.png";
-                    broadcastPlayerCommandExecution = false;
-                    broadcastSlashCommandExecution = false;
-                    whitelistRequiresAdmin = false;
-                    announceHighMspt = false;
-                    excludedCommands = [ ".*" ];
-                  };
-                };
-
                 "config/FabricProxy-Lite.toml" = {
                   format = pkgs.formats.toml { };
                   value = {
@@ -281,7 +261,7 @@
 
       # velocity
       fabricproxy-lite.version = "latest";
-      simple-voice-chat.version = "latest";
+      # simple-voice-chat.version = "latest";
 
       # optimization
       vmp-fabric.version = "latest";
@@ -296,7 +276,6 @@
       image2map.version = "latest";
       bluemap.version = "latest";
       bluemap-sign-markers.version = "latest";
-      discord-mc-chat.version = "latest";
       netherportalfix.version = "latest";
       express-carts.version = "latest";
       rei.version = "latest";
