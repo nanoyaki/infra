@@ -59,10 +59,10 @@
     domains."theless.one" = {
       cname.de01.value = "nanoyaki.space.";
 
-      a."@".address = "46.75.249.26";
-      a."*".address = "46.75.249.26";
-      aaaa."@".address = "2001:4bb8:1db:7fae:0:1e5:5017:e002";
-      aaaa."*".address = "2001:4bb8:1db:7fae:0:1e5:5017:e002";
+      a."@".address = "93.111.38.198";
+      a."*".address = "93.111.38.198";
+      aaaa."@".address = "2001:4bb8:1c9:14b7:0:1e5:5017:e002";
+      aaaa."*".address = "2001:4bb8:1c9:14b7:0:1e5:5017:e002";
       cname.at01.value = "@";
       alias.at02.value = "ao4s0dnu2d2vzzc6.myfritz.net.";
 
