@@ -77,7 +77,7 @@
         services.tailscale.useRoutingFeatures = mkForce "both";
 
         systemd.services.tailscaled-autoconnect.postStart = ''
-          ${pkgs.ethtool}/sbin/ethtool -K ens6 rx-udp-gro-forwarding on rx-gro-list off
+          ${pkgs.ethtool}/sbin/ethtool -K wan0 rx-udp-gro-forwarding on rx-gro-list off
         '';
       };
     };

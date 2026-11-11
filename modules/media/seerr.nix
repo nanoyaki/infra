@@ -86,14 +86,14 @@
             owner = "seerr-team";
             repo = "seerr";
             tag = finalAttrs.version;
-            hash = "sha256-eu3ITUhwQYzMPdMu0Adi/Hpu5e+ho18ye/pX/KsDaVw=";
+            hash = "sha256-VUZbYfHGluBF58nuTueTZfEfK5EIKtQTwtfdAbePbNU=";
           };
 
           pnpmDeps = pkgs.fetchPnpmDeps {
             inherit (finalAttrs) pname version src;
             pnpm = pkgs.pnpm_10.override { nodejs-slim = pkgs.nodejs_22; };
             fetcherVersion = 3;
-            hash = "sha256-bfdmNLBypcoJ79/lMRSgRKSIddQJJohcn3/dL21edog=";
+            hash = "sha256-gqjz0DM0VYdFKTkoKPG9fjAwZlKeQZS1GB4wwUcwZ9M=";
           };
         }
       );

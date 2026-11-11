@@ -46,7 +46,7 @@
 
         settings.server = {
           inherit port;
-          extensionRepos = map (repo: "https://raw.githubusercontent.com/${repo}/repo/index.min.json") [
+          extensionStores = map (repo: "https://raw.githubusercontent.com/${repo}/repo/index.min.json") [
             "keiyoushi/extensions"
             "yuzono/manga-repo"
             "Kareadita/tach-extension"
@@ -55,7 +55,7 @@
         }
         // optionalAttrs config.services.flaresolverr.enable {
           flareSolverrEnabled = true;
-          flareSolverrUrl = "http://localhost:8191";
+          flareSolverrUrl = "http://localhost:${toString config.services.flaresolverr.port}";
           flareSolverrSessionName = "suwayomi-${toString port}";
         };
       };
@@ -142,7 +142,7 @@
                             '';
                           };
 
-                          extensionRepos = mkOption {
+                          extensionStores = mkOption {
                             type = types.listOf types.str;
                             default = [ ];
                             example = lib.literalExpression ''
@@ -237,6 +237,7 @@
             hana = mkInstance 8027;
             mei = mkInstance 6967;
             mika = mkInstance 6727;
+            rin = mkInstance 6728;
           };
         };
 
@@ -380,6 +381,7 @@
                 "thomas.manga.theless.one".useACMEHost = "theless.one";
                 "hana.manga.theless.one".useACMEHost = "theless.one";
                 "mika.manga.theless.one".useACMEHost = "theless.one";
+                "rin.manga.theless.one".useACMEHost = "theless.one";
               };
             }
           );
@@ -455,6 +457,14 @@
 
                     import default_error_handler
                   '';
+
+                  services.caddy.virtualHosts."rin.manga.theless.one".extraConfig = ''
+                    import tailnet
+
+                    reverse_proxy 127.0.0.1:${toString ins.rin.settings.server.port}
+
+                    import default_error_handler
+                  '';
                 }
               )
           );
@@ -467,6 +477,7 @@
       "thomas.manga".value = "tailnet";
       "hana.manga".value = "tailnet";
       "mika.manga".value = "tailnet";
+      "rin.manga".value = "tailnet";
     };
   };
 
@@ -526,7 +537,7 @@
             echo "val webviewJbrRelease = \"$WEBVIEW_VERSION\"" >> buildSrc/src/main/kotlin/Constants.kt
 
             substituteInPlace server/src/main/kotlin/suwayomi/tachidesk/server/util/WebInterfaceManager.kt \
-                  --replace-fail "currentVersionMD5Sum == localMD5Sum" "true"
+              --replace-fail "currentVersionMD5Sum == localMD5Sum" "true"
 
             cp -r ${suwayomi-webui}/share/suwayomi-webui webui
             chmod -R u+xw webui

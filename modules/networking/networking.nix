@@ -14,7 +14,9 @@
     };
 
     systemd.network.links."10-wan" = {
-      matchConfig.PermanentMACAddress = "02:01:3a:28:4e:82";
+      matchConfig.Path = "pci-0000:00:06.0";
+      matchConfig.Driver = "virtio_net";
+
       linkConfig.Name = "wan0";
     };
 
@@ -26,7 +28,10 @@
         "2a01:239:454:9300::1/64"
       ];
       routes = [
-        { Gateway = "85.215.152.1"; }
+        {
+          Gateway = "85.215.152.1";
+          GatewayOnLink = true;
+        }
         { Gateway = "fe80::1"; }
       ];
 
@@ -79,7 +84,9 @@
     };
 
     systemd.network.links."10-wan" = {
-      matchConfig.PermanentMACAddress = "ac:28:22:04:bd:de";
+      matchConfig.Path = "pci-0000:00:12.0";
+      matchConfig.Driver = "virtio_net";
+
       linkConfig.Name = "wan0";
     };
 
@@ -91,7 +98,10 @@
         "2a0f:6284:4300:101::110d/64"
       ];
       routes = [
-        { Gateway = "5.175.180.1"; }
+        {
+          Gateway = "5.175.180.1";
+          GatewayOnLink = true;
+        }
         { Gateway = "fe80::1"; }
       ];
 
@@ -121,7 +131,9 @@
     };
 
     systemd.network.links."10-wan" = {
-      matchConfig.PermanentMACAddress = "02:01:4c:24:0a:97";
+      matchConfig.Path = "pci-0000:00:06.0";
+      matchConfig.Driver = "virtio_net";
+
       linkConfig.Name = "wan0";
     };
 
@@ -133,7 +145,10 @@
         "2a01:239:43e:2c00::1/64"
       ];
       routes = [
-        { Gateway = "31.70.93.1"; }
+        {
+          Gateway = "31.70.93.1";
+          GatewayOnLink = true;
+        }
         { Gateway = "fe80::1"; }
       ];
 
