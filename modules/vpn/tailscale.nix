@@ -25,6 +25,52 @@
     };
   };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.tailscale.enable {
+        systemd.services.tailscaled.serviceConfig = {
+          AmbientCapabilities = "CAP_NET_ADMIN";
+          CapabilityBoundingSet = "CAP_NET_ADMIN";
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          NoNewPrivileges = true;
+          ProtectClock = true;
+          ProtectControlGroups = true;
+          ProtectHome = true;
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisible";
+          ProtectSystem = "strict";
+          ProcSubset = "pid";
+          PrivateIPC = true;
+          PrivateTmp = true;
+          RestrictAddressFamilies = "AF_INET AF_INET6 AF_NETLINK AF_UNIX";
+          RestrictFileSystems = "@application @basic-api @common-block";
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "@sandbox"
+            "~@chown"
+            "~@cpu-emulation"
+            "~@keyring"
+          ];
+          DevicePolicy = "closed"; # only allow /dev/{null,zero,full,random,urandom}
+          DeviceAllow = "/dev/net/tun";
+          RestrictNamespaces = true;
+        };
+      };
+    };
+
   modules.nixos.caddy =
     { lib, config, ... }:
 

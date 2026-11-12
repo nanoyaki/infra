@@ -50,6 +50,33 @@
       };
     };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.caddy.enable {
+        systemd.services.caddy.serviceConfig = {
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          PrivateTmp = true;
+          NoNewPrivileges = true;
+          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+          ProtectKernelTunables = true;
+          ProtectControlGroups = true;
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_UNIX"
+          ];
+          MemoryDenyWriteExecute = true;
+        };
+      };
+    };
+
   modules.nixos.networking =
     { lib, config, ... }:
 

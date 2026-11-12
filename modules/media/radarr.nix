@@ -10,6 +10,57 @@
     services.radarr.settings.server.port = 8033;
   };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf mkForce;
+    in
+
+    {
+      config = mkIf config.services.radarr.enable {
+        systemd.services.radarr.serviceConfig = {
+          CapabilityBoundingSet = "";
+          NoNewPrivileges = true;
+          ProtectClock = true;
+          ProtectKernelLogs = true;
+          PrivateDevices = true;
+          PrivateUsers = true;
+          ProtectKernelTunables = true;
+          ProtectKernelModules = true;
+          ProtectControlGroups = true;
+          RestrictSUIDSGID = true;
+          RemoveIPC = true;
+          ProtectHostname = true;
+          ProtectProc = "invisible";
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_UNIX"
+          ];
+          RestrictRealtime = true;
+          LockPersonality = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+            "~@debug"
+            "~@mount"
+          ];
+
+          UMask = mkForce "0027";
+          PrivateTmp = true;
+          ProtectHome = true;
+          ProtectSystem = "strict";
+          ReadOnlyPaths = [ "/mnt/raid/download" ];
+          ReadWritePaths = [
+            "/mnt/raid/media/movie"
+            config.services.radarr.dataDir
+          ];
+        };
+      };
+    };
+
   modules.nixos.media =
     { lib, config, ... }:
 

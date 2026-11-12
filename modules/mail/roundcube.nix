@@ -35,6 +35,53 @@
       };
     };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf mkForce;
+    in
+
+    {
+      config = mkIf config.services.roundcube.enable {
+        systemd.services.phpfpm-roundcube.serviceConfig = {
+          NoNewPrivileges = true;
+          PrivateTmp = true;
+          PrivateDevices = true;
+          ProtectSystem = mkForce "strict";
+          ProtectHome = true;
+          ProtectKernelTunables = true;
+          ProtectKernelModules = true;
+          ProtectKernelLogs = true;
+          ProtectControlGroups = true;
+          ProtectClock = true;
+          ProtectHostname = true;
+          ProtectProc = "invisible";
+          ProcSubset = "pid";
+          RestrictNamespaces = true;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          RestrictAddressFamilies = [
+            "AF_UNIX"
+            "AF_INET"
+            "AF_INET6"
+          ];
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [ "@system-service" ];
+          CapabilityBoundingSet = [
+            "CAP_CHOWN"
+            "CAP_SETUID"
+            "CAP_SETGID"
+            "CAP_KILL"
+          ];
+          UMask = "0017";
+          ReadWritePaths = [ "/var/lib/roundcube" ];
+        };
+      };
+    };
+
   modules.nixos.caddy =
     { lib, config, ... }:
 

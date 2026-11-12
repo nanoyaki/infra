@@ -47,16 +47,8 @@
     };
   };
 
-  modules.nixos.r8125 =
-    { config, ... }:
-
-    {
-      networking.hosts."fd1e:5517:a500::1" = [ "thelessnas" ];
-      networking.hosts."fd1e:5517:a500::2" = [ "thelessone" ];
-
-      services.iperf3.enable = true;
-      networking.firewall.interfaces.srv0.allowedTCPPorts = [
-        config.services.iperf3.port
-      ];
-    };
+  modules.nixos.r8125 = {
+    networking.hosts."fd1e:5517:a500::1" = [ "thelessnas" ];
+    networking.hosts."fd1e:5517:a500::2" = [ "thelessone" ];
+  };
 }

@@ -41,6 +41,58 @@
     ];
   };
 
+  modules.nixos.hardening =
+    {
+      lib,
+      options,
+      config,
+      ...
+    }:
+
+    let
+      inherit (lib) optionalAttrs mkIf;
+    in
+
+    {
+      config = optionalAttrs (options ? services.valheim.enable) (
+        mkIf config.services.valheim.enable {
+          systemd.services.valheim.serviceConfig = {
+            CapabilityBoundingSet = "";
+            SystemCallFilter = [
+              "@system-service"
+              "@mount"
+              "unshare"
+              "setns"
+              "pivot_root"
+              "capset"
+            ];
+            ReadWritePaths = [ "/var/lib/valheim" ];
+            NoNewPrivileges = true;
+            ProtectClock = true;
+            RestrictSUIDSGID = true;
+            LockPersonality = true;
+            RestrictRealtime = true;
+            RestrictAddressFamilies = [
+              "AF_INET"
+              "AF_INET6"
+            ];
+            # Mono...
+            # MemoryDenyWriteExecute = true;
+            ProtectHostname = true;
+            ProtectSystem = "strict";
+            PrivateTmp = true;
+            ProtectHome = true;
+            PrivateDevices = true;
+            ProtectControlGroups = true;
+            ProtectKernelTunables = true;
+            ProtectKernelModules = true;
+            ProtectKernelLogs = true;
+            ProtectProc = "invisible";
+          };
+        }
+      );
+    };
+
   modules.nixos.sops =
     {
       lib,

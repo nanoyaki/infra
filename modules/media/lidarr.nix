@@ -10,6 +10,58 @@
     services.lidarr.settings.server.port = 8031;
   };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf mkForce;
+    in
+
+    {
+      config = mkIf config.services.lidarr.enable {
+        systemd.services.lidarr.serviceConfig = {
+          UMask = mkForce "0027";
+
+          CapabilityBoundingSet = "";
+          NoNewPrivileges = true;
+          PrivateDevices = true;
+          PrivateTmp = true;
+          ProtectClock = true;
+          ProtectControlGroups = true;
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisible";
+          RemoveIPC = true;
+          RestrictNamespaces = true;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          LockPersonality = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+            "~@debug"
+            "~@mount"
+            "@chown"
+          ];
+
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_UNIX"
+          ];
+          ProtectSystem = "strict";
+          ReadOnlyPaths = [ "/mnt/raid/download" ];
+          ReadWritePaths = [
+            "/mnt/raid/arr-stack/libraries/music"
+            config.services.lidarr.dataDir
+          ];
+        };
+      };
+    };
+
   modules.nixos.media =
     { lib, config, ... }:
 

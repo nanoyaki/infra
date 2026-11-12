@@ -119,6 +119,12 @@
         ];
 
         nixpkgs.allowUnfreePkgNames = [ "jellyfin-ffmpeg" ];
+
+        services.jellyfin.hardwareAcceleration = {
+          enable = true;
+          device = "/dev/dri/renderD128";
+          type = "qsv";
+        };
       };
     };
 

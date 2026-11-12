@@ -5,12 +5,55 @@
     imports = [ config.modules.nixos.seerr ];
   };
 
-  modules.nixos.seerr = _: {
+  modules.nixos.seerr = {
     nixpkgs.overlays = [ self.overlays.seerr ];
 
     services.seerr.enable = true;
     services.seerr.port = 8029;
   };
+
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf;
+    in
+
+    {
+      config = mkIf config.services.seerr.enable {
+        systemd.services.seerr.serviceConfig = {
+          NoNewPrivileges = true;
+          PrivateTmp = true;
+          PrivateDevices = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          ReadWritePaths = config.services.seerr.configDir;
+          RestrictAddressFamilies = [
+            "AF_UNIX"
+            "AF_INET"
+            "AF_INET6"
+          ];
+          LockPersonality = true;
+          ProtectControlGroups = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          RestrictRealtime = true;
+          RestrictSUIDSGID = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "~@clock"
+            "~@debug"
+            "~@module"
+            "~@mount"
+            "~@reboot"
+            "~@swap"
+            "~@privileged"
+            "~@resources"
+          ];
+        };
+      };
+    };
 
   modules.nixos.acme =
     { lib, config, ... }:

@@ -10,6 +10,57 @@
     services.sonarr.settings.server.port = 8034;
   };
 
+  modules.nixos.hardening =
+    { lib, config, ... }:
+
+    let
+      inherit (lib) mkIf mkForce;
+    in
+
+    {
+      config = mkIf config.services.sonarr.enable {
+        systemd.services.sonarr.serviceConfig = {
+          CapabilityBoundingSet = "";
+          NoNewPrivileges = true;
+          ProtectClock = true;
+          ProtectKernelLogs = true;
+          PrivateDevices = true;
+          PrivateUsers = true;
+          ProtectKernelTunables = true;
+          ProtectKernelModules = true;
+          ProtectControlGroups = true;
+          RestrictSUIDSGID = true;
+          RemoveIPC = true;
+          ProtectHostname = true;
+          ProtectProc = "invisible";
+          RestrictAddressFamilies = [
+            "AF_INET"
+            "AF_INET6"
+            "AF_UNIX"
+          ];
+          RestrictRealtime = true;
+          LockPersonality = true;
+          SystemCallArchitectures = "native";
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+            "~@debug"
+            "~@mount"
+          ];
+
+          UMask = mkForce "0027";
+          PrivateTmp = true;
+          ProtectHome = true;
+          ProtectSystem = "strict";
+          ReadOnlyPaths = [ "/mnt/raid/download" ];
+          ReadWritePaths = [
+            "/mnt/raid/media/tv"
+            config.services.sonarr.dataDir
+          ];
+        };
+      };
+    };
+
   modules.nixos.media =
     { lib, config, ... }:
 
