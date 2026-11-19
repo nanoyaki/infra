@@ -12,7 +12,7 @@
 
     vpnNamespaces.wg = {
       enable = true;
-      accessibleFrom = [
+      allowedIngress = [
         "10.0.0.0/24"
       ];
     };

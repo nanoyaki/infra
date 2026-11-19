@@ -129,7 +129,7 @@
             owner = "seerr-team";
             repo = "seerr";
             tag = finalAttrs.version;
-            hash = "sha256-VUZbYfHGluBF58nuTueTZfEfK5EIKtQTwtfdAbePbNU=";
+            hash = "sha256-VZN6C02nVuF6tunTLQhDYF+nYS99jZlP/uywXRdkwZ4=";
           };
 
           pnpmDeps = pkgs.fetchPnpmDeps {

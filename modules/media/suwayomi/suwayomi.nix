@@ -507,15 +507,15 @@
 
         stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "suwayomi-server";
-          version = "2.4.2366";
+          version = "2.4.2490";
 
           strictDeps = true;
 
           src = fetchFromGitHub {
             owner = "Suwayomi";
             repo = "Suwayomi-Server";
-            rev = "7b061be09c9b62a89a63addd11ac91c40fc2510f";
-            hash = "sha256-osZoRdVj0wTbr2EC9y4mNWgVX0HaEpoLaQgLZ2bhW04=";
+            rev = "d5215280158b9b78d2e3ca46312e39dccde6b97b";
+            hash = "sha256-W02rWm7KUwrqC/V3fYuBb+l0t+eTQ/YjWULXJR+UzM4=";
           };
 
           patches = [
