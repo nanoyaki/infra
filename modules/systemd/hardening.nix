@@ -60,7 +60,6 @@
             ProtectKernelModules = true;
             PrivateMounts = true;
             PrivateTmp = true;
-            PrivateDevices = true;
             RestrictSUIDSGID = true;
             RestrictRealtime = true;
             RestrictNamespaces = [ "~cgroup" ];
@@ -71,7 +70,6 @@
               "AF_INET"
             ];
             CapabilityBoundingSet = [
-              "~CAP_SYS_CHROOT"
               "~CAP_BPF"
               "~CAP_AUDIT_WRITE"
               "~CAP_AUDIT_CONTROL"
@@ -94,7 +92,6 @@
             ];
             SystemCallArchitectures = "native";
             SystemCallFilter = [
-              "~@resources"
               "~@module"
               "~@obsolete"
               "~@debug"
@@ -105,7 +102,6 @@
               "~@raw-io"
             ];
             LockPersonality = true;
-            MemoryDenyWriteExecute = true;
             DevicePolicy = "closed";
             UMask = 0077;
           };
