@@ -30,13 +30,15 @@
       dmarcReporting.enable = true;
       tlsrpt.enable = true;
 
-      # SSL Imap only!
-      enableImap = false;
-      enableImapSsl = true;
+      listeners = {
+        # SSL Imap only!
+        imaps.enable = true;
+        imap.enable = false;
 
-      # Disable POP3
-      enablePop3 = false;
-      enablePop3Ssl = false;
+        # Disable POP3
+        pop3s.enable = false;
+        pop3.enable = false;
+      };
 
       mailboxes = {
         # Outgoing

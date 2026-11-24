@@ -9,6 +9,10 @@
     imports = [ config.modules.nixos.knot-resolver ];
   };
 
+  configurations.nixos.tubaki = {
+    imports = [ config.modules.nixos.knot-resolver ];
+  };
+
   modules.nixos.knot-resolver =
     { lib, ... }:
 

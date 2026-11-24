@@ -1,9 +1,8 @@
 {
   lib,
   moduleLocation,
-  config,
   ...
-}:
+}@flake:
 
 let
   inherit (lib)
@@ -617,10 +616,6 @@ in
       };
 
     perSystem =
-      let
-        flakeCfg = config;
-      in
-
       { pkgs, config, ... }:
 
       {
@@ -631,11 +626,11 @@ in
             class = "dns";
             specialArgs = { inherit pkgs; };
             modules = [
-              flakeCfg.modules.dns.base
+              flake.config.modules.dns.base
               module
             ];
           }
-        ) flakeCfg.configurations.dns;
+        ) flake.config.configurations.dns;
 
         legacyPackages.dnsPackages = mapAttrs (
           _name: cfg: cfg.config.outputs.package
