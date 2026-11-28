@@ -67,6 +67,10 @@
     nixpkgs = {
       url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     };
+    sable = {
+      url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     snm = {
       url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
       inputs.nixpkgs.follows = "nixpkgs";

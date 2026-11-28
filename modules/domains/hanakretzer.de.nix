@@ -21,6 +21,7 @@
       a.vpn.address = "100.64.0.11";
       cname.zuhause.value = "vpn";
       cname.z2m.value = "vpn";
+      cname.papra.value = "vpn";
     };
 
     credentials.porkbun = {

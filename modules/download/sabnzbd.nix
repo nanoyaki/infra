@@ -117,7 +117,7 @@
       config = mkIf config.services.sabnzbd.enable {
         systemd.services.sabnzbd.serviceConfig = {
           ProtectSystem = "strict";
-          ReadWritePaths = [ "/mnt/raid/download/nzbs" ];
+          BindPaths = [ "/mnt/raid/download/nzbs" ];
           ProtectHome = true;
           PrivateTmp = true;
           PrivateDevices = true;

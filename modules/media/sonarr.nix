@@ -52,8 +52,8 @@
           PrivateTmp = true;
           ProtectHome = true;
           ProtectSystem = "strict";
-          ReadOnlyPaths = [ "/mnt/raid/download" ];
-          ReadWritePaths = [
+          BindPaths = [
+            "/mnt/raid/download"
             "/mnt/raid/media/tv"
             config.services.sonarr.dataDir
           ];

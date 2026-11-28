@@ -1,6 +1,8 @@
-{ config, ... }:
+{ self, config, ... }:
 
 {
+  flake-file.inputs.sable.url = "https://git.sable.moe/SableClient/sable-next/archive/main.tar.gz";
+
   modules.nixos.matrix = {
     imports = [ config.modules.nixos.sable ];
   };
@@ -94,6 +96,8 @@
       };
 
       config = mkIf config.services.sable.enable {
+        nixpkgs.overlays = [ self.overlays.sable ];
+
         services.sable.settings = {
           allowCustomHomeservers = false;
           defaultHomeserver = 0;
@@ -204,4 +208,6 @@
           }
       );
     };
+
+  overlays.sable = _final: _prev: { inputs', ... }: { inherit (inputs'.sable.packages) sable; };
 }
