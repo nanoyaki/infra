@@ -1,4 +1,9 @@
-{ inputs, config, ... }:
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
 
 {
   flake-file.inputs.valheim-server.url = "github:hamburger1984/valheim-server-flake";
@@ -7,14 +12,13 @@
     imports = [ config.modules.nixos.valheim ];
 
     services.valheim.worldName = "pre-v1";
-    systemd.services.valheim.enable = true;
   };
 
   modules.nixos.valheim = {
     imports = [ inputs.valheim-server.nixosModules.default ];
 
     services.valheim = {
-      enable = true;
+      enable = false;
       openFirewall = true;
 
       noGraphics = true;
