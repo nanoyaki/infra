@@ -67,7 +67,7 @@
             "AF_INET6"
           ];
           LockPersonality = true;
-          MemoryDenyWriteExecute = true;
+          # MemoryDenyWriteExecute = true;
           SystemCallArchitectures = "native";
           SystemCallFilter = [ "@system-service" ];
           CapabilityBoundingSet = [
@@ -76,7 +76,6 @@
             "CAP_SETGID"
             "CAP_KILL"
           ];
-          UMask = "0017";
           ReadWritePaths = [ "/var/lib/roundcube" ];
         };
       };
