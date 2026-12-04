@@ -59,7 +59,7 @@
 
               username = "%EMAILADDRESS%";
               authentication = "http-basic";
-              serverURL = "https://dav.theless.one";
+              serverURL = "https://dav.nanoyaki.space";
             };
 
             calendar = {
@@ -67,7 +67,7 @@
 
               username = "%EMAILADDRESS%";
               authentication = "http-basic";
-              serverURL = "https://dav.theless.one";
+              serverURL = "https://dav.nanoyaki.space";
             };
           };
         };

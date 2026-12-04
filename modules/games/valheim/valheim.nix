@@ -1,24 +1,23 @@
 {
-  self,
   inputs,
-  config,
+  # config,
   ...
 }:
 
 {
   flake-file.inputs.valheim-server.url = "github:hamburger1984/valheim-server-flake";
 
-  configurations.nixos.thelessone = {
-    imports = [ config.modules.nixos.valheim ];
+  # configurations.nixos.thelessone = {
+  #   imports = [ config.modules.nixos.valheim ];
 
-    services.valheim.worldName = "pre-v1";
-  };
+  #   services.valheim.worldName = "pre-v1";
+  # };
 
   modules.nixos.valheim = {
     imports = [ inputs.valheim-server.nixosModules.default ];
 
     services.valheim = {
-      enable = false;
+      enable = true;
       openFirewall = true;
 
       noGraphics = true;
