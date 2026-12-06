@@ -79,7 +79,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -93,14 +93,14 @@
           "turn-secret"
         ];
 
-        sops.secrets."coturn/auth-secret" = {
-          sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets."coturn/auth-secret" = {
           owner = "turnserver";
           group = "turn-secret";
           mode = "440";
         };
 
-        services.coturn.static-auth-secret-file = config.sops.secrets."coturn/auth-secret".path;
+        services.coturn.static-auth-secret-file =
+          config.security.nix-secrets.secrets."coturn/auth-secret".path;
       };
     };
 

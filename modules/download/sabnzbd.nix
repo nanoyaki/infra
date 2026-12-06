@@ -279,7 +279,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -288,31 +288,31 @@
 
     {
       config = mkIf config.services.sabnzbd.enable {
-        sops.secrets = {
-          "sabnzbd/api-key".sopsFile = ./secrets.yaml;
-          "sabnzbd/nzb-key".sopsFile = ./secrets.yaml;
-          "sabnzbd/username".sopsFile = ./secrets.yaml;
-          "sabnzbd/password".sopsFile = ./secrets.yaml;
-          "sabnzbd/hitnews-username".sopsFile = ./secrets.yaml;
-          "sabnzbd/hitnews-password".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets = {
+          "sabnzbd/api-key" = { };
+          "sabnzbd/nzb-key" = { };
+          "sabnzbd/username" = { };
+          "sabnzbd/password" = { };
+          "sabnzbd/hitnews-username" = { };
+          "sabnzbd/hitnews-password" = { };
         };
 
-        sops.templates."secrets.ini".owner = config.services.sabnzbd.user;
-        sops.templates."secrets.ini".content = ''
+        security.nix-secrets.templates."secrets.ini".owner = config.services.sabnzbd.user;
+        security.nix-secrets.templates."secrets.ini".content = ''
           [misc]
-          username = ${config.sops.placeholder."sabnzbd/username"}
-          password = ${config.sops.placeholder."sabnzbd/password"}
+          username = ${config.security.nix-secrets.secrets."sabnzbd/username"}
+          password = ${config.security.nix-secrets.secrets."sabnzbd/password"}
 
-          api_key = ${config.sops.placeholder."sabnzbd/api-key"}
-          nzb_key = ${config.sops.placeholder."sabnzbd/nzb-key"}
+          api_key = ${config.security.nix-secrets.secrets."sabnzbd/api-key"}
+          nzb_key = ${config.security.nix-secrets.secrets."sabnzbd/nzb-key"}
 
           [servers]
           [[news.hitnews.com]]
-          username = ${config.sops.placeholder."sabnzbd/hitnews-username"}
-          password = ${config.sops.placeholder."sabnzbd/hitnews-password"}
+          username = ${config.security.nix-secrets.secrets."sabnzbd/hitnews-username"}
+          password = ${config.security.nix-secrets.secrets."sabnzbd/hitnews-password"}
         '';
 
-        services.sabnzbd.secretFiles = [ config.sops.templates."secrets.ini".path ];
+        services.sabnzbd.secretFiles = [ config.security.nix-secrets.templates."secrets.ini".path ];
       };
     };
 }

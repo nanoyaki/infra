@@ -109,7 +109,7 @@
           };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -119,17 +119,17 @@
     {
       config = mkMerge [
         (mkIf config.services.livekit.enable {
-          sops.secrets."livekit/matrix-rtc-key".sopsFile = ./secrets.yaml;
-          sops.secrets."livekit/matrix-rtc-secret".sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."livekit/matrix-rtc-key" = { };
+          security.nix-secrets.secrets."livekit/matrix-rtc-secret" = { };
 
-          sops.templates."livekit.keys".content = ''
-            ${config.sops.placeholder."livekit/matrix-rtc-key"}: ${
-              config.sops.placeholder."livekit/matrix-rtc-secret"
+          security.nix-secrets.templates."livekit.keys".content = ''
+            ${config.security.nix-secrets.secrets."livekit/matrix-rtc-key"}: ${
+              config.security.nix-secrets.secrets."livekit/matrix-rtc-secret"
             }
           '';
 
-          services.livekit.keyFile = config.sops.templates."livekit.keys".path;
-          services.lk-jwt-service.keyFile = config.sops.templates."livekit.keys".path;
+          services.livekit.keyFile = config.security.nix-secrets.templates."livekit.keys".path;
+          services.lk-jwt-service.keyFile = config.security.nix-secrets.templates."livekit.keys".path;
         })
         (mkIf
           (
@@ -140,7 +140,7 @@
           {
             systemd.services.livekit.serviceConfig.SupplementaryGroups = [ "turn-secret" ];
             systemd.services.livekit.serviceConfig.ReadOnlyPaths = [
-              config.sops.secrets."coturn/auth-secret".path
+              config.security.nix-secrets.secrets."coturn/auth-secret".path
             ];
 
             services.livekit.settings.rtc.turn_servers = [
@@ -148,19 +148,19 @@
                 host = "turn.serdexmethylpheni.date";
                 port = 3478;
                 protocol = "udp";
-                secret_file = config.sops.secrets."coturn/auth-secret".path;
+                secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;
               }
               {
                 host = "turn.serdexmethylpheni.date";
                 port = 3478;
                 protocol = "tcp";
-                secret_file = config.sops.secrets."coturn/auth-secret".path;
+                secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;
               }
               {
                 host = "turn.serdexmethylpheni.date";
                 port = 5349;
                 protocol = "tls";
-                secret_file = config.sops.secrets."coturn/auth-secret".path;
+                secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;
               }
             ];
           }

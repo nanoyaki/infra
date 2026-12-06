@@ -137,7 +137,7 @@
     domains."theless.one".cname.transmission.value = "tailnet";
   };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -151,15 +151,18 @@
 
     {
       config = mkIf config.services.transmission.enable {
-        sops.secrets."transmission/username".sopsFile = ./secrets.yaml;
-        sops.secrets."transmission/password".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets."transmission/username" = { };
+        security.nix-secrets.secrets."transmission/password" = { };
 
-        sops.templates."credentials.json".file = (pkgs.formats.json { }).generate "credentials.json.tpl" {
-          rpc-username = config.sops.placeholder."transmission/username";
-          rpc-password = config.sops.placeholder."transmission/password";
-        };
+        security.nix-secrets.templates."credentials.json".content =
+          (pkgs.formats.json { }).generate "credentials.json.tpl"
+            {
+              rpc-username = toString config.security.nix-secrets.secrets."transmission/username";
+              rpc-password = toString config.security.nix-secrets.secrets."transmission/password";
+            };
 
-        services.transmission.credentialsFile = config.sops.templates."credentials.json".path;
+        services.transmission.credentialsFile =
+          config.security.nix-secrets.templates."credentials.json".path;
       };
     };
 

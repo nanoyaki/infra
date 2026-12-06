@@ -81,7 +81,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       options,
@@ -96,25 +96,16 @@
     {
       config = optionalAttrs (options ? services.grafana.ntfyPasswordFile) (
         mkIf config.services.grafana.enable {
-          sops.secrets."grafana/password" = {
-            sopsFile = ./secrets.yaml;
-            owner = "grafana";
-          };
-          sops.secrets."grafana/secret" = {
-            sopsFile = ./secrets.yaml;
-            owner = "grafana";
-          };
-          sops.secrets."grafana/ntfy" = {
-            sopsFile = ./secrets.yaml;
-            owner = "grafana";
-          };
+          security.nix-secrets.secrets."grafana/password".owner = "grafana";
+          security.nix-secrets.secrets."grafana/secret".owner = "grafana";
+          security.nix-secrets.secrets."grafana/ntfy".owner = "grafana";
 
           services.grafana.settings.security = {
-            admin_password = "$__file{${config.sops.secrets."grafana/password".path}}";
-            secret_key = "$__file{${config.sops.secrets."grafana/secret".path}}";
+            admin_password = "$__file{${config.security.nix-secrets.secrets."grafana/password".path}}";
+            secret_key = "$__file{${config.security.nix-secrets.secrets."grafana/secret".path}}";
           };
 
-          services.grafana.ntfyPasswordFile = config.sops.secrets."grafana/ntfy".path;
+          services.grafana.ntfyPasswordFile = config.security.nix-secrets.secrets."grafana/ntfy".path;
         }
       );
     };

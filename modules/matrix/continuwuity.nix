@@ -220,7 +220,7 @@
           };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -235,35 +235,35 @@
     {
       config = mkMerge [
         (mkIf config.services.matrix-continuwuity.enable {
-          sops.secrets."continuwuity/registration".owner = config.services.matrix-continuwuity.user;
-          sops.secrets."continuwuity/registration".sopsFile = ./secrets.yaml;
-          sops.secrets."mail/no-reply@serdexmethylpheni.date".sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."continuwuity/registration".owner =
+            config.services.matrix-continuwuity.user;
+          security.nix-secrets.secrets."matrix/mail/no-reply@serdexmethylpheni.date" = { };
 
-          sops.templates."continuwuity.env".file =
+          security.nix-secrets.templates."continuwuity.env".content =
             (pkgs.formats.keyValue { }).generate "continuwuity.env.tpl"
               {
                 CONTINUWUITY_SMTP__CONNECTION_URI = "smtps://no-reply%40serdexmethylpheni.date:${
-                  config.sops.placeholder."mail/no-reply@serdexmethylpheni.date"
+                  config.security.nix-secrets.secrets."matrix/mail/no-reply@serdexmethylpheni.date"
                 }@mail.nanoyaki.space:465";
               };
 
           systemd.services.continuwuity.serviceConfig.EnvironmentFile =
-            config.sops.templates."continuwuity.env".path;
+            config.security.nix-secrets.templates."continuwuity.env".path;
           services.matrix-continuwuity.settings.global.registration_token_file =
-            config.sops.secrets."continuwuity/registration".path;
+            config.security.nix-secrets.secrets."continuwuity/registration".path;
         })
         (mkIf (config.services.matrix-continuwuity.enable && config.services.coturn.enable) {
           systemd.services.continuwuity.serviceConfig.SupplementaryGroups = [
-            config.sops.secrets."coturn/auth-secret".group
+            config.security.nix-secrets.secrets."coturn/auth-secret".group
           ];
           services.matrix-continuwuity.settings.global.turn_secret_file =
-            config.sops.secrets."coturn/auth-secret".path;
+            config.security.nix-secrets.secrets."coturn/auth-secret".path;
         })
         (mkIf (config.services.matrix-continuwuity.enable && config.services.pocket-id.enable) {
-          sops.secrets."continuwuity/oidc-secret".owner = config.services.matrix-continuwuity.user;
-          sops.secrets."continuwuity/oidc-secret".sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."continuwuity/oidc-secret".owner =
+            config.services.matrix-continuwuity.user;
           services.matrix-continuwuity.settings.global.oauth.oidc.client_secret_file =
-            config.sops.secrets."continuwuity/oidc-secret".path;
+            config.security.nix-secrets.secrets."continuwuity/oidc-secret".path;
         })
       ];
     };

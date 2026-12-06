@@ -235,7 +235,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       options,
@@ -249,8 +249,8 @@
 
     {
       config = optionalAttrs (options ? services.rustic) {
-        sops.secrets."rustic/password".sopsFile = ./secrets.yaml;
-        services.rustic.passwordFile = config.sops.secrets."rustic/password".path;
+        security.nix-secrets.secrets."rustic/password" = { };
+        services.rustic.passwordFile = config.security.nix-secrets.secrets."rustic/password".path;
       };
     };
 

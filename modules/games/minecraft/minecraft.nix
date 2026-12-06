@@ -185,7 +185,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -216,9 +216,10 @@
 
       config = optionalAttrs (options ? services.minecraft-servers.enable) (
         mkIf (config.services.minecraft-servers.enable) {
-          sops.templates."minecraft.env".file =
+          security.nix-secrets.templates."minecraft.env".content =
             format.generate "minecraft.env.tpl" config.services.minecraft-servers.secrets;
-          services.minecraft-servers.environmentFile = config.sops.templates."minecraft.env".path;
+          services.minecraft-servers.environmentFile =
+            config.security.nix-secrets.templates."minecraft.env".path;
         }
       );
     };

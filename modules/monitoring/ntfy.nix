@@ -63,7 +63,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -77,17 +77,19 @@
 
     {
       config = mkIf config.services.ntfy-sh.enable {
-        sops.secrets."ntfy/nanoyaki".sopsFile = ./secrets.yaml;
-        sops.secrets."ntfy/alertmanager".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets."ntfy/nanoyaki" = { };
+        security.nix-secrets.secrets."ntfy/alertmanager" = { };
 
-        sops.templates."ntfy.env".file = (pkgs.formats.keyValue { }).generate "ntfy.env.tpl" {
-          NTFY_AUTH_USERS = concatStringsSep "," [
-            "nanoyaki:${config.sops.placeholder."ntfy/nanoyaki"}:admin"
-            "alertmanager:${config.sops.placeholder."ntfy/alertmanager"}:user"
-          ];
-        };
+        security.nix-secrets.templates."ntfy.env".content =
+          (pkgs.formats.keyValue { }).generate "ntfy.env.tpl"
+            {
+              NTFY_AUTH_USERS = concatStringsSep "," [
+                "nanoyaki:${config.security.nix-secrets.secrets."ntfy/nanoyaki"}:admin"
+                "alertmanager:${config.security.nix-secrets.secrets."ntfy/alertmanager"}:user"
+              ];
+            };
 
-        services.ntfy-sh.environmentFile = config.sops.templates."ntfy.env".path;
+        services.ntfy-sh.environmentFile = config.security.nix-secrets.secrets."ntfy.env".path;
       };
     };
 

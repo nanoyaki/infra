@@ -172,11 +172,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -338,6 +338,23 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796155937,
+        "narHash": "sha256-u52VM2EyL7D9HMvF+v3/XPWAqbJ+v00TRvwmotg2wFI=",
+        "type": "tarball",
+        "url": "https://github.com/unnamed-systems/nix-secrets/archive/refs/heads/master.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/unnamed-systems/nix-secrets/archive/refs/heads/master.tar.gz"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": [
@@ -449,11 +466,11 @@
         "nix-forge": "nix-forge",
         "nix-index-database": "nix-index-database",
         "nix-minecraft": "nix-minecraft",
+        "nix-secrets": "nix-secrets",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "sable": "sable",
         "snm": "snm",
-        "sops-nix": "sops-nix",
         "systems": "systems",
         "valheim-server": "valheim-server",
         "vpn-confinement": "vpn-confinement"
@@ -483,11 +500,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796380731,
-        "narHash": "sha256-qgM52oAeJUS9dme0E8OYw1EYNg2MDOw/hXgIiYxFCUw=",
-        "rev": "5309bc5db74aef6f5246354db054d65cbd78438c",
+        "lastModified": 1796506245,
+        "narHash": "sha256-XQ+Zv9KRS9GYTwomHFwCpXR2+BMXIG88uez2FYy5//Y=",
+        "rev": "70aaeff99145ef2bdc503e08fcc919a0c7d02b91",
         "type": "tarball",
-        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/5309bc5db74aef6f5246354db054d65cbd78438c.tar.gz"
+        "url": "https://git.sable.moe/api/v1/repos/SableClient/sable-next/archive/70aaeff99145ef2bdc503e08fcc919a0c7d02b91.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -530,26 +547,6 @@
         "owner": "simple-nixos-mailserver",
         "repo": "nixos-mailserver",
         "type": "gitlab"
-      }
-    },
-    "sops-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "type": "github"
       }
     },
     "steam-fetcher": {

@@ -96,7 +96,7 @@
       );
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -112,12 +112,14 @@
     {
       config = optionalAttrs (options ? services.valheim.enable) (
         mkIf config.services.valheim.enable {
-          sops.secrets."valheim/password".sopsFile = ./secrets.yaml;
-          sops.templates."valheim.env".file = (pkgs.formats.keyValue { }).generate "valheim.env.template" {
-            VH_SERVER_PASSWORD = config.sops.placeholder."valheim/password";
-          };
+          security.nix-secrets.secrets."valheim/password" = { };
+          security.nix-secrets.templates."valheim.env".content =
+            (pkgs.formats.keyValue { }).generate "valheim.env.template"
+              {
+                VH_SERVER_PASSWORD = toString config.security.nix-secrets.secrets."valheim/password";
+              };
 
-          services.valheim.passwordEnvFile = config.sops.templates."valheim.env".path;
+          services.valheim.passwordEnvFile = config.security.nix-secrets.templates."valheim.env".path;
         }
       );
     };

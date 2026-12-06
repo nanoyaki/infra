@@ -25,12 +25,24 @@
             extraGroups = [ "wheel" ];
             isNormalUser = true;
           }
-          // (optionalAttrs (options ? sops.secrets && (config ? sops.secrets.thelessone)) {
-            hashedPasswordFile = config.sops.secrets.thelessone.path;
-          })
-          // (optionalAttrs (!(options ? sops.secrets && (config ? sops.secrets.thelessone))) {
-            initialPassword = "veryinsecurepassword";
-          })
+          // (optionalAttrs
+            (
+              options ? security.nix-secrets.secrets && (config ? security.nix-secrets.secrets."users/thelessone")
+            )
+            {
+              hashedPasswordFile = config.security.nix-secrets.secrets."users/thelessone".path;
+            }
+          )
+          // (optionalAttrs
+            (
+              !(
+                options ? security.nix-secrets.secrets && (config ? security.nix-secrets.secrets."users/thelessone")
+              )
+            )
+            {
+              initialPassword = "veryinsecurepassword";
+            }
+          )
         )
         (mkIf config.services.openssh.enable {
           openssh.authorizedKeys.keys = [
@@ -43,10 +55,7 @@
       ];
     };
 
-  modules.nixos.sops = {
-    sops.secrets.thelessone = {
-      sopsFile = ./secrets.yaml;
-      neededForUsers = true;
-    };
+  modules.nixos.nix-secrets = {
+    security.nix-secrets.secrets."users/thelessone".neededForUsers = true;
   };
 }

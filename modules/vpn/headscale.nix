@@ -126,7 +126,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -135,13 +135,10 @@
 
     {
       config = mkIf config.services.headscale.enable {
-        sops.secrets."headscale/oidc-secret" = {
-          owner = config.services.headscale.user;
-          sopsFile = ./secrets.yaml;
-        };
+        security.nix-secrets.secrets."headscale/oidc-secret".owner = config.services.headscale.user;
 
         services.headscale.settings.oidc.client_secret_path =
-          config.sops.secrets."headscale/oidc-secret".path;
+          config.security.nix-secrets.secrets."headscale/oidc-secret".path;
       };
     };
 

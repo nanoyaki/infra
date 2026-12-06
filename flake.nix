@@ -60,6 +60,10 @@
         systems.follows = "systems";
       };
     };
+    nix-secrets = {
+      url = "https://github.com/unnamed-systems/nix-secrets/archive/refs/heads/master.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -73,10 +77,6 @@
     };
     snm = {
       url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     systems = {

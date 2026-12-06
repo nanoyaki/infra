@@ -101,7 +101,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       options,
@@ -116,9 +116,9 @@
     {
       config = optionalAttrs (options ? services.minecraft-servers.enable) (
         mkIf (config.services.minecraft-servers.enable or false) {
-          sops.secrets."minecraft/proxy-secret".sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."minecraft/proxy-secret" = { };
           services.minecraft-servers.secrets = {
-            PROXY_SECRET = config.sops.placeholder."minecraft/proxy-secret";
+            PROXY_SECRET = toString config.security.nix-secrets.secrets."minecraft/proxy-secret";
           };
         }
       );

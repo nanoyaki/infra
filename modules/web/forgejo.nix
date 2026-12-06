@@ -86,7 +86,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -96,29 +96,18 @@
 
     {
       config = mkIf config.services.forgejo.enable {
-        sops.secrets = {
-          "forgejo/oidc-secret" = {
-            sopsFile = ./secrets.yaml;
-            owner = user;
-          };
-          "forgejo/signing" = {
-            sopsFile = ./secrets.yaml;
-            owner = user;
-          };
-          "forgejo/signing.pub" = {
-            sopsFile = ./secrets.yaml;
-            owner = user;
-          };
-          "forgejo/no-reply" = {
-            sopsFile = ./secrets.yaml;
-            owner = user;
-          };
+        security.nix-secrets.secrets = {
+          "forgejo/oidc-secret".owner = user;
+          "forgejo/signing".owner = user;
+          "forgejo/signing.pub".owner = user;
+          "forgejo/no-reply".owner = user;
         };
 
         services.forgejo.settings."repository.signing".SIGNING_KEY =
-          config.sops.secrets."forgejo/signing.pub".path;
+          config.security.nix-secrets.secrets."forgejo/signing.pub".path;
 
-        services.forgejo.secrets.mailer.PASSWD = config.sops.secrets."forgejo/no-reply".path;
+        services.forgejo.secrets.mailer.PASSWD =
+          config.security.nix-secrets.secrets."forgejo/no-reply".path;
 
         systemd.services.forgejo.path = [ config.services.forgejo.package ];
         systemd.services.forgejo.preStart = ''
@@ -127,7 +116,7 @@
               --name "PocketID" \
               --provider "openidConnect" \
               --key "64a97aa0-e8f2-4b22-935e-73ac2d5cf8bc" \
-              --secret "$(cat ${config.sops.secrets."forgejo/oidc-secret".path})" \
+              --secret "$(cat ${config.security.nix-secrets.secrets."forgejo/oidc-secret".path})" \
               --auto-discover-url "https://id.theless.one/.well-known/openid-configuration" \
               --scopes "openid email profile" \
               --icon-url "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/pocket-id.svg" \

@@ -113,7 +113,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -122,13 +122,10 @@
 
     {
       config = mkIf config.services.pocket-id.enable {
-        sops.secrets."pocket-id/${config.networking.hostName}" = {
-          sopsFile = ./secrets.yaml;
-          owner = "pocket-id";
-        };
+        security.nix-secrets.secrets."pocket-id/${config.networking.hostName}".owner = "pocket-id";
 
         services.pocket-id.settings.ENCRYPTION_KEY_FILE =
-          config.sops.secrets."pocket-id/${config.networking.hostName}".path;
+          config.security.nix-secrets.secrets."pocket-id/${config.networking.hostName}".path;
       };
     };
 }

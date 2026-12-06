@@ -86,7 +86,7 @@
     '';
   };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       options,
@@ -103,7 +103,6 @@
         mkIf (config.mailserver.enable or false) (
           let
             mkDKIMSecret = domain: {
-              sopsFile = ./secrets.yaml;
               mode = "400";
               owner = "rspamd";
               group = "rspamd";
@@ -113,54 +112,54 @@
 
           mkMerge [
             (mkIf (config.domains.serdexmethylpheni-date.enable or false) {
-              sops.secrets."dkim/serdexmethylpheni.date" = mkDKIMSecret "serdexmethylpheni.date";
-              sops.secrets."mail/no-reply@serdexmethylpheni.date".sopsFile = ./secrets.yaml;
+              security.nix-secrets.secrets."dkim/serdexmethylpheni.date" = mkDKIMSecret "serdexmethylpheni.date";
+              security.nix-secrets.secrets."mail/no-reply@serdexmethylpheni.date" = { };
 
               mailserver.accounts."no-reply@serdexmethylpheni.date".hashedPasswordFile =
-                config.sops.secrets."mail/no-reply@serdexmethylpheni.date".path;
+                config.security.nix-secrets.secrets."mail/no-reply@serdexmethylpheni.date".path;
             })
             (mkIf (config.domains.nanoyaki-space.enable or false) {
-              sops.secrets = {
+              security.nix-secrets.secrets = {
                 "dkim/nanoyaki.space" = mkDKIMSecret "nanoyaki.space";
-                "mail/abuse@nanoyaki.space".sopsFile = ./secrets.yaml;
-                "mail/meilyne@nanoyaki.space".sopsFile = ./secrets.yaml;
+                "mail/abuse@nanoyaki.space" = { };
+                "mail/meilyne@nanoyaki.space" = { };
               };
 
               mailserver.accounts."abuse@nanoyaki.space".hashedPasswordFile =
-                config.sops.secrets."mail/abuse@nanoyaki.space".path;
+                config.security.nix-secrets.secrets."mail/abuse@nanoyaki.space".path;
               mailserver.accounts."meilyne@nanoyaki.space".hashedPasswordFile =
-                config.sops.secrets."mail/meilyne@nanoyaki.space".path;
+                config.security.nix-secrets.secrets."mail/meilyne@nanoyaki.space".path;
             })
             (mkIf (config.domains.theless-one.enable or false) {
-              sops.secrets = {
+              security.nix-secrets.secrets = {
                 "dkim/theless.one" = mkDKIMSecret "theless.one";
-                "mail/no-reply@theless.one".sopsFile = ./secrets.yaml;
-                "mail/thelessone@theless.one".sopsFile = ./secrets.yaml;
+                "mail/no-reply@theless.one" = { };
+                "mail/thelessone@theless.one" = { };
               };
 
               mailserver.accounts."no-reply@theless.one".hashedPasswordFile =
-                config.sops.secrets."mail/no-reply@theless.one".path;
+                config.security.nix-secrets.secrets."mail/no-reply@theless.one".path;
               mailserver.accounts."thelessone@theless.one".hashedPasswordFile =
-                config.sops.secrets."mail/thelessone@theless.one".path;
+                config.security.nix-secrets.secrets."mail/thelessone@theless.one".path;
             })
             (mkIf (config.domains.hanakretzer-de.enable or false) {
-              sops.secrets."dkim/hanakretzer.de" = mkDKIMSecret "hanakretzer.de";
-              sops.secrets."mail/contact@hanakretzer.de".sopsFile = ./secrets.yaml;
+              security.nix-secrets.secrets."dkim/hanakretzer.de" = mkDKIMSecret "hanakretzer.de";
+              security.nix-secrets.secrets."mail/contact@hanakretzer.de" = { };
 
               mailserver.accounts."contact@hanakretzer.de".hashedPasswordFile =
-                config.sops.secrets."mail/contact@hanakretzer.de".path;
+                config.security.nix-secrets.secrets."mail/contact@hanakretzer.de".path;
             })
             (mkIf (config.domains.aslija-com.enable or false) {
-              sops.secrets = {
+              security.nix-secrets.secrets = {
                 "dkim/aslija.com" = mkDKIMSecret "aslija.com";
-                "mail/business@aslija.com".sopsFile = ./secrets.yaml;
-                "mail/personal@aslija.com".sopsFile = ./secrets.yaml;
+                "mail/business@aslija.com" = { };
+                "mail/personal@aslija.com" = { };
               };
 
               mailserver.accounts."business@aslija.com".hashedPasswordFile =
-                config.sops.secrets."mail/business@aslija.com".path;
+                config.security.nix-secrets.secrets."mail/business@aslija.com".path;
               mailserver.accounts."personal@aslija.com".hashedPasswordFile =
-                config.sops.secrets."mail/personal@aslija.com".path;
+                config.security.nix-secrets.secrets."mail/personal@aslija.com".path;
             })
           ]
         )

@@ -5,7 +5,7 @@
 }:
 
 let
-  inherit (lib) replaceString mkIf mkMerge;
+  inherit (lib) removePrefix mkIf mkMerge;
 in
 
 {
@@ -17,12 +17,15 @@ in
     { config, ... }:
 
     let
-      bindPath = replaceString "unix:" "" config.services.rustical.settings.http.bind;
+      bindPath = removePrefix "unix:" config.services.rustical.settings.http.bind;
     in
 
     {
       config = mkMerge [
-        { services.rustical.enable = true; }
+        {
+          services.rustical.enable = true;
+          services.rustical.settings.frontend.enabled = false;
+        }
         (mkIf config.services.caddy.enable {
           # Based on sodiboo's proprietary code of
           # which i stole a bunch https://github.com/sodiboo/system

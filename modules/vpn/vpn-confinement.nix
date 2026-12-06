@@ -18,7 +18,7 @@
     };
   };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       options,
@@ -32,27 +32,27 @@
 
     {
       config = optionalAttrs (options ? vpnNamespaces) {
-        sops.secrets = {
-          "wireguard/private-key".sopsFile = ./secrets.yaml;
-          "wireguard/address".sopsFile = ./secrets.yaml;
-          "wireguard/dns".sopsFile = ./secrets.yaml;
-          "wireguard/public-key".sopsFile = ./secrets.yaml;
-          "wireguard/endpoint".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets = {
+          "wireguard/private-key" = { };
+          "wireguard/address" = { };
+          "wireguard/dns" = { };
+          "wireguard/public-key" = { };
+          "wireguard/endpoint" = { };
         };
 
-        sops.templates."wireguard.conf".content = ''
+        security.nix-secrets.templates."wireguard.conf".content = ''
           [Interface]
-          PrivateKey = ${config.sops.placeholder."wireguard/private-key"}
-          Address = ${config.sops.placeholder."wireguard/address"}
-          DNS = ${config.sops.placeholder."wireguard/dns"}
+          PrivateKey = ${config.security.nix-secrets.secrets."wireguard/private-key"}
+          Address = ${config.security.nix-secrets.secrets."wireguard/address"}
+          DNS = ${config.security.nix-secrets.secrets."wireguard/dns"}
 
           [Peer]
-          PublicKey = ${config.sops.placeholder."wireguard/public-key"}
+          PublicKey = ${config.security.nix-secrets.secrets."wireguard/public-key"}
           AllowedIPs = 0.0.0.0/0,::/0
-          Endpoint = ${config.sops.placeholder."wireguard/endpoint"}
+          Endpoint = ${config.security.nix-secrets.secrets."wireguard/endpoint"}
         '';
 
-        vpnNamespaces.wg.wireguardConfigFile = config.sops.templates."wireguard.conf".path;
+        vpnNamespaces.wg.wireguardConfigFile = config.security.nix-secrets.templates."wireguard.conf".path;
       };
     };
 }

@@ -160,7 +160,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       config,
@@ -174,34 +174,31 @@
     {
       config = mkIf config.services.kanidm.server.enable (mkMerge [
         {
-          sops.secrets."kanidm/admin".sopsFile = ./secrets.yaml;
-          sops.secrets."kanidm/admin".owner = "kanidm";
-          sops.secrets."kanidm/idm-admin".sopsFile = ./secrets.yaml;
-          sops.secrets."kanidm/idm-admin".owner = "kanidm";
+          security.nix-secrets.secrets."kanidm/admin".owner = "kanidm";
+          security.nix-secrets.secrets."kanidm/idm-admin".owner = "kanidm";
 
           services.kanidm.provision = {
-            adminPasswordFile = config.sops.secrets."kanidm/admin".path;
-            idmAdminPasswordFile = config.sops.secrets."kanidm/idm-admin".path;
+            adminPasswordFile = config.security.nix-secrets.secrets."kanidm/admin".path;
+            idmAdminPasswordFile = config.security.nix-secrets.secrets."kanidm/idm-admin".path;
           };
 
           # Media manager
-          sops.secrets."kanidm/media-manager".sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."kanidm/media-manager" = { };
           services.kanidm.provision.systems.oauth2.media-manager.basicSecretFile =
-            config.sops.secrets."kanidm/media-manager".path;
+            config.security.nix-secrets.secrets."kanidm/media-manager".path;
 
           users.groups.headscale-oidc = { };
-          sops.secrets."kanidm/headscale" = {
-            sopsFile = ./secrets.yaml;
+          security.nix-secrets.secrets."kanidm/headscale" = {
             group = "headscale-oidc";
             mode = "0440";
           };
           systemd.services.kanidm.serviceConfig.SupplementaryGroups = [ "headscale-oidc" ];
           services.kanidm.provision.systems.oauth2.headscale.basicSecretFile =
-            config.sops.secrets."kanidm/headscale".path;
+            config.security.nix-secrets.secrets."kanidm/headscale".path;
 
-          sops.secrets."forgejo/oidc-secret".sopsFile = ../secrets.yaml;
+          security.nix-secrets.secrets."forgejo/oidc-secret" = { };
           services.kanidm.provision.systems.oauth2.forgejo.basicSecretFile =
-            config.sops.secrets."forgejo/oidc-secret".path;
+            config.security.nix-secrets.secrets."forgejo/oidc-secret".path;
         }
       ]);
     };

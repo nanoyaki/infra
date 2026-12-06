@@ -92,7 +92,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     { lib, config, ... }:
 
     let
@@ -101,8 +101,9 @@
 
     {
       config = mkIf config.services.tailscale.enable {
-        sops.secrets."tailscale/${config.networking.hostName}".sopsFile = ./secrets.yaml;
-        services.tailscale.authKeyFile = config.sops.secrets."tailscale/${config.networking.hostName}".path;
+        security.nix-secrets.secrets."tailscale/${config.networking.hostName}" = { };
+        services.tailscale.authKeyFile =
+          config.security.nix-secrets.secrets."tailscale/${config.networking.hostName}".path;
       };
     };
 

@@ -75,7 +75,7 @@
       );
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -89,21 +89,27 @@
 
     {
       config = mkIf config.services.bluesky-pds.enable {
-        sops.secrets = {
-          "pds/jwt".sopsFile = ./secrets.yaml;
-          "pds/admin-password".sopsFile = ./secrets.yaml;
-          "pds/k256-key".sopsFile = ./secrets.yaml;
-          "pds/smtp-dsn".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets = {
+          "pds/jwt" = { };
+          "pds/admin-password" = { };
+          "pds/k256-key" = { };
+          "pds/smtp-dsn" = { };
         };
 
-        sops.templates."bluesky-pds.env".file = (pkgs.formats.keyValue { }).generate "bluesky-pds.env.tpl" {
-          PDS_JWT_SECRET = config.sops.placeholder."pds/jwt";
-          PDS_ADMIN_PASSWORD = config.sops.placeholder."pds/admin-password";
-          PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX = config.sops.placeholder."pds/k256-key";
-          PDS_EMAIL_SMTP_URL = config.sops.placeholder."pds/smtp-dsn";
-        };
+        security.nix-secrets.templates."bluesky-pds.env".content =
+          (pkgs.formats.keyValue { }).generate "bluesky-pds.env.tpl"
+            {
+              PDS_JWT_SECRET = toString config.security.nix-secrets.secrets."pds/jwt";
+              PDS_ADMIN_PASSWORD = toString config.security.nix-secrets.secrets."pds/admin-password";
+              PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX =
+                toString
+                  config.security.nix-secrets.secrets."pds/k256-key";
+              PDS_EMAIL_SMTP_URL = toString config.security.nix-secrets.secrets."pds/smtp-dsn";
+            };
 
-        services.bluesky-pds.environmentFiles = [ config.sops.templates."bluesky-pds.env".path ];
+        services.bluesky-pds.environmentFiles = [
+          config.security.nix-secrets.templates."bluesky-pds.env".path
+        ];
       };
     };
 }

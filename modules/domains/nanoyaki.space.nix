@@ -113,7 +113,7 @@
       };
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -132,15 +132,15 @@
             (config.domains.nanoyaki-space.enable or false) && (config.services.nanoyaki-space.enable or false)
           )
           {
-            sops.secrets."nanoyaki-space/steam-api-key".sopsFile = ./secrets.yaml;
-            sops.templates."nanoyaki-space.env".file =
+            security.nix-secrets.secrets."nanoyaki-space/steam-api-key" = { };
+            security.nix-secrets.templates."nanoyaki-space.env".content =
               (pkgs.formats.keyValue { }).generate "nanoyaki-space.env.tpl"
                 {
-                  STEAM_API_KEY = config.sops.placeholder."nanoyaki-space/steam-api-key";
+                  STEAM_API_KEY = toString config.security.nix-secrets.secrets."nanoyaki-space/steam-api-key";
                 };
 
             systemd.services.nanoyaki-space.serviceConfig.EnvironmentFile =
-              config.sops.templates."nanoyaki-space.env".path;
+              config.security.nix-secrets.templates."nanoyaki-space.env".path;
           };
     };
 

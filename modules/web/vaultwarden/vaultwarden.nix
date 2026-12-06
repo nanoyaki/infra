@@ -33,7 +33,7 @@
     };
   };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -47,16 +47,18 @@
 
     {
       config = mkIf config.services.vaultwarden.enable {
-        sops.secrets."vaultwarden/no-reply".sopsFile = ./secrets.yaml;
-        # sops.secrets."vaultwarden/admin-token".sopsFile = ./secrets.yaml;
+        security.nix-secrets.secrets."vaultwarden/no-reply" = { };
+        # security.nix-secrets.secrets."vaultwarden/admin-token" = { };
 
-        sops.templates."vaultwarden.env".restartUnits = [ "vaultwarden.service" ];
-        sops.templates."vaultwarden.env".file = (pkgs.formats.keyValue { }).generate "vaultwarden.env.tpl" {
-          SMTP_PASSWORD = config.sops.placeholder."vaultwarden/no-reply";
-          # ADMIN_TOKEN= "'${config.sops.placeholder."vaultwarden/admin-token"}'";
-        };
+        security.nix-secrets.templates."vaultwarden.env".restartUnits = [ "vaultwarden.service" ];
+        security.nix-secrets.templates."vaultwarden.env".content =
+          (pkgs.formats.keyValue { }).generate "vaultwarden.env.tpl"
+            {
+              SMTP_PASSWORD = toString config.security.nix-secrets.secrets."vaultwarden/no-reply";
+              # ADMIN_TOKEN= "'${config.security.nix-secrets.secrets."vaultwarden/admin-token"}'";
+            };
 
-        services.vaultwarden.environmentFile = config.sops.templates."vaultwarden.env".path;
+        services.vaultwarden.environmentFile = config.security.nix-secrets.templates."vaultwarden.env".path;
       };
     };
 

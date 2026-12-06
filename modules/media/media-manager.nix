@@ -401,7 +401,7 @@
       );
     };
 
-  modules.nixos.sops =
+  modules.nixos.nix-secrets =
     {
       lib,
       pkgs,
@@ -429,30 +429,36 @@
       config = optionalAttrs (options ? services.media-manager.enable) (
         mkIf config.services.media-manager.enable (mkMerge [
           {
-            sops.secrets."media-manager/oidc-secret".sopsFile = ./secrets.yaml;
+            security.nix-secrets.secrets."media-manager/oidc-secret" = { };
             services.media-manager.secrets.MEDIAMANAGER_AUTH__OPENID_CONNECT__CLIENT_SECRET =
-              config.sops.placeholder."media-manager/oidc-secret";
+              toString
+                config.security.nix-secrets.secrets."media-manager/oidc-secret";
 
-            sops.templates."media-manager.env".file =
+            security.nix-secrets.templates."media-manager.env".content =
               (pkgs.formats.keyValue { }).generate "media-manager.env.tpl"
                 config.services.media-manager.secrets;
 
-            services.media-manager.environmentFile = config.sops.templates."media-manager.env".path;
+            services.media-manager.environmentFile =
+              config.security.nix-secrets.templates."media-manager.env".path;
           }
           (mkIf config.services.transmission.enable {
             services.media-manager.secrets.MEDIAMANAGER_TORRENTS__TRANSMISSION__USERNAME =
-              config.sops.placeholder."transmission/username";
+              toString
+                config.security.nix-secrets.secrets."transmission/username";
             services.media-manager.secrets.MEDIAMANAGER_TORRENTS__TRANSMISSION__PASSWORD =
-              config.sops.placeholder."transmission/password";
+              toString
+                config.security.nix-secrets.secrets."transmission/password";
           })
           (mkIf config.services.sabnzbd.enable {
             services.media-manager.secrets.MEDIAMANAGER_TORRENTS__SABNZBD__API_KEY =
-              config.sops.placeholder."sabnzbd/api-key";
+              toString
+                config.security.nix-secrets.secrets."sabnzbd/api-key";
           })
           (mkIf config.services.prowlarr.enable {
-            sops.secrets."media-manager/prowlarr".sopsFile = ./secrets.yaml;
+            security.nix-secrets.secrets."media-manager/prowlarr" = { };
             services.media-manager.secrets.MEDIAMANAGER_INDEXERS__PROWLARR__API_KEY =
-              config.sops.placeholder."media-manager/prowlarr";
+              toString
+                config.security.nix-secrets.secrets."media-manager/prowlarr";
           })
         ])
       );
