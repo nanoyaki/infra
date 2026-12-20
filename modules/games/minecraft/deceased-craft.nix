@@ -29,7 +29,7 @@
             modpack = pkgs.fetchzip {
               url = "https://mediafilez.forgecdn.net/files/8448/977/DeceasedCraft_Server_Beta_5.10.17.zip";
               hash = "sha256-sRhdWugpn0XTiOMXDuPwA7ihRqg4CMrReQ/RfIMIFzk=";
-              stripRoot = true;
+              stripRoot = false;
             };
           in
 

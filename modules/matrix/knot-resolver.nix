@@ -22,23 +22,32 @@
       services.knot-resolver = {
         enable = true;
 
-        settings.workers = "auto";
-        settings.views = [
-          {
-            subnets = [
-              "0.0.0.0/0"
-              "::/0"
-            ];
-            answer = "refused";
-          }
-          {
-            subnets = [
-              "127.0.0.0/24"
-              "::1/128"
-            ];
-            answer = "allow";
-          }
-        ];
+        settings = {
+          workers = 4;
+
+          cache = {
+            storage = "/var/cache/knot-resolver";
+            size-max = "12G";
+            prefetch.expiring = true;
+          };
+
+          views = [
+            {
+              subnets = [
+                "0.0.0.0/0"
+                "::/0"
+              ];
+              answer = "refused";
+            }
+            {
+              subnets = [
+                "127.0.0.0/24"
+                "::1/128"
+              ];
+              answer = "allow";
+            }
+          ];
+        };
       };
     };
 
