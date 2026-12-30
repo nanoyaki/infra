@@ -1,25 +1,4 @@
 {
-  "fabric": {
-    "26_3": {
-      "latest": {
-        "name": "architectury-fabric-22.0.1.jar",
-        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/q66myQEq/architectury-fabric-22.0.1.jar",
-        "sha512": "9b76e76ce2a919c55d26abb06054f5b97eaba75e25b06e9349f93974f77d38e1b6f007706bb4323654523924c0e5a06635aed1203ed5cad5c1bd0c7ac58a5896"
-      },
-      "22_0_1_fabric": {
-        "name": "architectury-fabric-22.0.1.jar",
-        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/q66myQEq/architectury-fabric-22.0.1.jar",
-        "sha512": "9b76e76ce2a919c55d26abb06054f5b97eaba75e25b06e9349f93974f77d38e1b6f007706bb4323654523924c0e5a06635aed1203ed5cad5c1bd0c7ac58a5896"
-      }
-    },
-    "1_21_11": {
-      "latest": {
-        "name": "architectury-19.0.1-fabric.jar",
-        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/uNdfrcQ8/architectury-19.0.1-fabric.jar",
-        "sha512": "7ca532844a0ed3d35e8515e13d1e84f8eadfceaae93281b79ad6b4dac253f4634e3dfcc7592f9543871dec117e1a3092c196ba5eae33735162de223be19dc4ad"
-      }
-    }
-  },
   "neoforge": {
     "1_21_1": {
       "latest": {
@@ -43,6 +22,27 @@
         "name": "architectury-13.0.11-neoforge.jar",
         "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1IiqEQGl/architectury-13.0.11-neoforge.jar",
         "sha512": "d9f7c3bb8162577dfb461ffdf04bd6a3563c7586934a0e2a744c14421beffb8286f0d88d4c758317003f20f99fe8072a39b9d675af061e036970d36db36027f0"
+      }
+    }
+  },
+  "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "architectury-fabric-22.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/q66myQEq/architectury-fabric-22.0.1.jar",
+        "sha512": "9b76e76ce2a919c55d26abb06054f5b97eaba75e25b06e9349f93974f77d38e1b6f007706bb4323654523924c0e5a06635aed1203ed5cad5c1bd0c7ac58a5896"
+      },
+      "22_0_1_fabric": {
+        "name": "architectury-fabric-22.0.1.jar",
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/q66myQEq/architectury-fabric-22.0.1.jar",
+        "sha512": "9b76e76ce2a919c55d26abb06054f5b97eaba75e25b06e9349f93974f77d38e1b6f007706bb4323654523924c0e5a06635aed1203ed5cad5c1bd0c7ac58a5896"
+      }
+    },
+    "1_21_11": {
+      "latest": {
+        "name": "architectury-19.0.1-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/uNdfrcQ8/architectury-19.0.1-fabric.jar",
+        "sha512": "7ca532844a0ed3d35e8515e13d1e84f8eadfceaae93281b79ad6b4dac253f4634e3dfcc7592f9543871dec117e1a3092c196ba5eae33735162de223be19dc4ad"
       }
     }
   }

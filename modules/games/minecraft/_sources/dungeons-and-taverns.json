@@ -1,25 +1,4 @@
 {
-  "datapack": {
-    "26_3": {
-      "latest": {
-        "name": "Dungeons-and-Taverns-v6.zip",
-        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
-        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
-      },
-      "6": {
-        "name": "Dungeons-and-Taverns-v6.zip",
-        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
-        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
-      }
-    },
-    "1_21_11": {
-      "latest": {
-        "name": "Dungeons-and-Taverns-v5.1.0.zip",
-        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/HLvm1mCw/Dungeons%20and%20Taverns%20v5.1.0.zip",
-        "sha512": "058387fa05510973f041b4c6dc0f57294d5b0bf284fe917517ea662d5c8c6cf93e8f489f5790203cd9f2ef33c1b28d229faeeb23053fb040e4cde4d785de9914"
-      }
-    }
-  },
   "neoforge": {
     "1_21_1": {
       "latest": {
@@ -43,6 +22,34 @@
         "name": "dungeons-and-taverns-v4.4.4.jar",
         "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/BYUUUeZA/dungeons-and-taverns-v4.4.4.jar",
         "sha512": "83069dc336bcc212059f753923373d9522aa5953bf4b4fe2a8cfa666b4e28d2d017daa66c4b35e315c3be8d1ad60c2872879dd47cc1f47665ebbfd102da76976"
+      }
+    }
+  },
+  "datapack": {
+    "26_4": {
+      "latest": {
+        "name": "Dungeons-and-Taverns-v6.2.0.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/oEMI4EMf/Dungeons%20and%20Taverns%20v6.2.0.zip",
+        "sha512": "baadb520b0c5b8c6265291841927ad0ff7de58c814b7592e219ce7d6fa72ddb5a67f5e657413eeaa5818c3146e16087712976dae9b3dfa0d3cbae9e3672d072b"
+      }
+    },
+    "26_3": {
+      "latest": {
+        "name": "Dungeons-and-Taverns-v6.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
+        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
+      },
+      "6": {
+        "name": "Dungeons-and-Taverns-v6.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/ix4TUEbC/Dungeons%20and%20Taverns%20v6.zip",
+        "sha512": "960b10c9368c4502b5e05d47e30f95aeca7822951d114cc4d2a07d09f8194ae79fec84cd22edc531900e8ec9419b928795a7da3fb073bd9d84bb89d97552493c"
+      }
+    },
+    "1_21_11": {
+      "latest": {
+        "name": "Dungeons-and-Taverns-v5.1.0.zip",
+        "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/HLvm1mCw/Dungeons%20and%20Taverns%20v5.1.0.zip",
+        "sha512": "058387fa05510973f041b4c6dc0f57294d5b0bf284fe917517ea662d5c8c6cf93e8f489f5790203cd9f2ef33c1b28d229faeeb23053fb040e4cde4d785de9914"
       }
     }
   }

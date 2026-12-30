@@ -1,25 +1,4 @@
 {
-  "fabric": {
-    "26_3": {
-      "latest": {
-        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
-        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
-        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
-      },
-      "3_9_6_26_3_fabric": {
-        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
-        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
-        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
-      }
-    },
-    "1_21_11": {
-      "latest": {
-        "name": "yet_another_config_lib_v3-3.8.1+1.21.11-fabric.jar",
-        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/NWFsMIGn/yet_another_config_lib_v3-3.8.1%2B1.21.11-fabric.jar",
-        "sha512": "3a4f015644454dffd423272a8b066e6b94d0f982184ca8c492d996a4f30eb8247b1648fe936413e178d4da3c9266c00e9b864eb9a91f0815348ba5662596986c"
-      }
-    }
-  },
   "neoforge": {
     "1_21_1": {
       "latest": {
@@ -43,6 +22,27 @@
         "name": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
         "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
         "sha512": "583de19b927ce8050c2b7d5e60b75accc69e325e5aac85c27994c82a9dec2e4e078343fa1d4c3a10d4bd7e0e524e0b3b246a18cf03db01e363a1e6f865adcf48"
+      }
+    }
+  },
+  "fabric": {
+    "26_3": {
+      "latest": {
+        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
+        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
+      },
+      "3_9_6_26_3_fabric": {
+        "name": "yet_another_config_lib_v3-3.9.6+26.3-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/rSnhz5tr/yet_another_config_lib_v3-3.9.6%2B26.3-fabric.jar",
+        "sha512": "e858b30a27621e56fbe68f181cf5dcba156ce54fd39c92d2f10409051952f4f0d506ff48cd1d25b3915489dd2058275abb3aea362faa5aaff0d1dce4a2415d5b"
+      }
+    },
+    "1_21_11": {
+      "latest": {
+        "name": "yet_another_config_lib_v3-3.8.1+1.21.11-fabric.jar",
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/NWFsMIGn/yet_another_config_lib_v3-3.8.1%2B1.21.11-fabric.jar",
+        "sha512": "3a4f015644454dffd423272a8b066e6b94d0f982184ca8c492d996a4f30eb8247b1648fe936413e178d4da3c9266c00e9b864eb9a91f0815348ba5662596986c"
       }
     }
   }

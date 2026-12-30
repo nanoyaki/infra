@@ -1,5 +1,19 @@
 {
   "fabric": {
+    "26_4_1": {
+      "latest": {
+        "name": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+        "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+        "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7"
+      }
+    },
+    "26_4": {
+      "latest": {
+        "name": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+        "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+        "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7"
+      }
+    },
     "26_3": {
       "latest": {
         "name": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar",

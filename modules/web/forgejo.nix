@@ -36,13 +36,6 @@
           type = "postgres";
         };
 
-        dump = {
-          enable = true;
-          interval = "hourly";
-          file = "forgejo-backup-dump";
-          type = "tar";
-        };
-
         settings = {
           server.HTTP_PORT = 8004;
           server.DISABLE_SSH = false;
