@@ -1,18 +1,36 @@
 { config, ... }:
 
 {
-  configurations.nixos.sumire = {
-    services.coturn.listening-ips = [
-      "5.175.180.4"
-      "2a0f:6284:4300:101::110d"
-    ];
+  configurations.nixos.sumire =
+    { config, ... }:
 
-    services.coturn.extraConfig = ''
-      # special case the turn server itself so that client->TURN->TURN->client flows work
-      allowed-peer-ip=5.175.180.4
-      allowed-peer-ip=2a0f:6284:4300:101::110d
-    '';
-  };
+    let
+      uid = toString config.users.users.turnserver.uid;
+      coturn = "${toString config.services.coturn.min-port}-${toString config.services.coturn.max-port}";
+      livekit = "${toString config.services.livekit.settings.rtc.port_range_start}-${toString config.services.livekit.settings.rtc.port_range_end}";
+    in
+
+    {
+      services.coturn.listening-ips = [
+        "5.175.180.4"
+        "2a0f:6284:4300:101::110d"
+      ];
+
+      services.coturn.extraConfig = ''
+        # special case the turn server itself so that client->TURN->TURN->client flows work
+        allowed-peer-ip=5.175.180.4
+        allowed-peer-ip=2a0f:6284:4300:101::110d
+      '';
+
+      networking.nftables.tables.coturn-egress.family = "inet";
+      networking.nftables.tables.coturn-egress.content = ''
+        chain output {
+          type filter hook output priority filter; policy accept;
+          meta skuid ${uid} ct direction original ip daddr 5.175.180.4 udp dport != { ${livekit}, ${coturn} } drop
+          meta skuid ${uid} ct direction original ip6 daddr 2a0f:6284:4300:101::110d udp dport != { ${livekit}, ${coturn} } drop
+        }
+      '';
+    };
 
   modules.nixos.matrix = {
     imports = [ config.modules.nixos.coturn ];

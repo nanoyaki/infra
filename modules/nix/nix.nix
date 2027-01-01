@@ -53,10 +53,7 @@
             "nix-command"
             "flakes"
           ];
-          trusted-users = [
-            "root"
-            "@wheel"
-          ];
+          trusted-users = [ "root" ];
 
           nix-path = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
         };

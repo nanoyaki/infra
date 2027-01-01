@@ -146,18 +146,6 @@
             services.livekit.settings.rtc.turn_servers = [
               {
                 host = "turn.serdexmethylpheni.date";
-                port = 3478;
-                protocol = "udp";
-                secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;
-              }
-              {
-                host = "turn.serdexmethylpheni.date";
-                port = 3478;
-                protocol = "tcp";
-                secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;
-              }
-              {
-                host = "turn.serdexmethylpheni.date";
                 port = 5349;
                 protocol = "tls";
                 secret_file = config.security.nix-secrets.secrets."coturn/auth-secret".path;

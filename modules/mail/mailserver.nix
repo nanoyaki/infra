@@ -69,20 +69,14 @@
       };
     };
 
-    services.rspamd.locals."multimap.conf".text = ''
-      NIXOS_CONFIG_WHITELIST {
-        type = "from";
-        filter = "email:domain";
-        map = "/etc/rspamd/local.d/domain_whitelist.map";
-        action = "accept";
-        description = "Whitelisted domains in the nixos configuration";
+    services.rspamd.locals."whitelist.conf".text = ''
+      rules {
+        NIXOS_CONFIG_WHITELIST {
+          valid_dmarc = true;
+          domains = ["gryphline.com", "tangled.org", "notifs.tangled.org"];
+          score = -10.0;
+        }
       }
-    '';
-
-    services.rspamd.locals."domain_whitelist.map".text = ''
-      gryphline.com
-      tangled.org
-      notifs.tangled.org
     '';
   };
 

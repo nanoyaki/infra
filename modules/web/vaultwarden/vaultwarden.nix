@@ -18,7 +18,7 @@
         SMTP_HOST = "mail.nanoyaki.space";
         SMTP_PORT = 465;
         SMTP_SECURITY = "force_tls";
-        SMTP_DEBUG = true;
+        SMTP_DEBUG = false;
 
         SMTP_USERNAME = "no-reply@theless.one";
         SMTP_FROM = "no-reply@theless.one";

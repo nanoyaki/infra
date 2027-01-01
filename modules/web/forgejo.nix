@@ -60,7 +60,7 @@
             DEFAULT_ACTIONS_URL = "github";
           };
 
-          webhook.ALLOWED_HOST_LIST = "external,loopback";
+          webhook.ALLOWED_HOST_LIST = "external";
 
           mailer = {
             ENABLED = true;
