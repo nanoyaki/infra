@@ -53,8 +53,8 @@
             "AF_UNIX"
           ];
           ProtectSystem = "strict";
-          ReadOnlyPaths = [ "/mnt/raid/download" ];
-          ReadWritePaths = [
+          BindPaths = [
+            "/mnt/raid/download"
             "/mnt/raid/arr-stack/libraries/music"
             config.services.lidarr.dataDir
           ];

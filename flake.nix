@@ -38,7 +38,7 @@
       };
     };
     nanoyaki-space = {
-      url = "git+https://git.theless.one/nanoyaki/nanoyaki.space.git?ref=refs/tags/v1.0.0";
+      url = "https://git.theless.one/nanoyaki/nanoyaki.space/archive/main.tar.gz";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";

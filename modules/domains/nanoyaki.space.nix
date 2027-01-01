@@ -1,7 +1,7 @@
 { self, config, ... }:
 
 {
-  flake-file.inputs.nanoyaki-space.url = "git+https://git.theless.one/nanoyaki/nanoyaki.space.git?ref=refs/tags/v1.0.0";
+  flake-file.inputs.nanoyaki-space.url = "https://git.theless.one/nanoyaki/nanoyaki.space/archive/main.tar.gz";
 
   configurations.dns."nanoyaki.space" = _: {
     imports = [ config.modules.dns.dnscontrol ];
